@@ -1,0 +1,286 @@
+// Playbook chapter: AP Statistics Unit 3 (2026–27 framework)
+// Inference for Categorical Data: Proportions. Arena/locus: The Hawks Nest.
+export default {
+  unitId: 'stats-3',
+  hook: 'THE BLEACHERS IN THE HAWKS NEST ARE SHAKING. The P-Hat Phantom swears its sample proportion IS the truth. Your job: net the real p, and only overturn the call on the field when the evidence is loud enough.',
+  bigIdea: 'A sample proportion p̂ varies from sample to sample in a predictable, approximately normal way, so we can build confidence intervals to estimate a population proportion (or a difference of two) and run significance tests that measure how surprising our data would be if a claimed value were true.',
+  concepts: [
+    {
+      id: 'sampling-dist-phat',
+      title: 'The Sampling Distribution of p̂',
+      core: 'A sample proportion p̂ = x/n is a statistic: it changes from one random sample to the next. The sampling distribution of p̂ is the distribution of p̂ over all possible random samples of size n. Its mean is p, so p̂ is an unbiased estimator. Its standard deviation is √(p(1 − p)/n), valid when the sample is at most 10% of the population. It is approximately normal when np ≥ 10 and n(1 − p) ≥ 10 (Large Counts). Because the spread shrinks with √n, you need four times the sample to cut the spread in half. When p is unknown we plug in p̂ and call the result the standard error, SE = √(p̂(1 − p̂)/n).',
+      keyTerms: [
+        ['parameter p', 'the true population proportion; fixed but usually unknown'],
+        ['statistic p̂', 'the sample proportion x/n; varies from sample to sample'],
+        ['sampling distribution', 'the distribution of a statistic over all possible samples of size n'],
+        ['standard error', 'the estimated standard deviation of a statistic, √(p̂(1 − p̂)/n) for p̂'],
+        ['unbiased estimator', 'a statistic whose sampling distribution is centered at the parameter'],
+      ],
+      casino: {
+        analogy: 'The sign on the Emerald Reel says the bonus hits on, say, 10% of spins: that is p, the machine\'s true RTP-style rate. Log 400 random spins and your hit rate is p̂. Log another 400 and you get a slightly different p̂. The paytable of all those possible session hit rates, centered at 10% with spread √(0.10·0.90/400) = 0.015, is the sampling distribution.',
+        breaks: 'Breaks: a real machine\'s rate is printed on a spec sheet, but a real population proportion has no spec sheet; you only ever see one sample, and you never see p.',
+      },
+      hawks: {
+        analogy: 'Picture a scout charting what fraction of snaps a defense blitzes, from a random batch of film. Each new batch of film gives a different blitz rate (p̂), but they cluster around the defense\'s true tendency (p), and bigger batches cluster tighter.',
+        breaks: 'Breaks: football snaps are not independent, identical trials; game plans and down-and-distance change the blitz chance from snap to snap, so a real defense does not have one fixed p.',
+      },
+      table: {
+        caption: 'PAYTABLE: the shape, center, and spread of p̂',
+        cols: ['Feature', 'Value', 'Condition to check'],
+        rows: [
+          ['Center (mean)', 'μ_p̂ = p', 'Always true for random samples'],
+          ['Spread (SD)', 'σ_p̂ = √(p(1 − p)/n)', '10%: n ≤ 0.10N'],
+          ['Shape', 'Approximately normal', 'Large Counts: np ≥ 10 and n(1 − p) ≥ 10'],
+          ['Estimated spread', 'SE = √(p̂(1 − p̂)/n)', 'Used when p is unknown'],
+        ],
+      },
+      mnemonic: 'CSS for p̂: Center = p, Spread = √(pq/n), Shape = normal if counts ≥ 10. "Quad the n to halve the spread" (4× sample, ½ spread).',
+      palace: 'In the Hawks Nest, the P-Hat Phantom pours hundreds of tiny p̂ ping-pong balls down the metal bleachers; they clatter into a bell-shaped pile centered on a glowing "p" painted on the rail. Each time a new row of fans joins, the pile gets skinnier, but only by the square root, so it takes four rows to squeeze it in half.',
+      apply: [
+        'Name the parameter (p, in context) and the statistic (p̂ = x/n).',
+        'Check 10% (n ≤ 0.10N) before using √(p(1 − p)/n); check Large Counts before using a normal model.',
+        'Compute the mean (p) and SD (√(p(1 − p)/n)); for a probability question, standardize with z = (p̂ − p)/σ_p̂.',
+        'Use normCdf-style area (calculator normalcdf) for P(p̂ > value) and answer in context.',
+      ],
+      traps: [
+        'Using n ≥ 30 as the normality check: for proportions it is Large Counts (np ≥ 10, n(1 − p) ≥ 10).',
+        'Thinking doubling n halves the spread: it takes 4 times n.',
+        'Mixing up the 10% condition (independence) with Large Counts (normal shape).',
+        'Believing a bigger sample fixes bias: it only reduces variability.',
+      ],
+    },
+    {
+      id: 'inference-conditions',
+      title: 'Conditions: Random, 10%, Large Counts',
+      core: 'Every inference procedure for proportions comes with conditions, and on the AP exam you must check them explicitly in context. Random: the data come from a random sample or a randomized experiment; without it, the results cannot be trusted no matter the sample size. 10%: when sampling without replacement, n ≤ 0.10N so observations are close to independent and the SD formula is accurate. Large Counts: the numbers of successes and failures must be at least 10 so p̂ is approximately normal. For a confidence interval, use the observed counts np̂ and n(1 − p̂); for a test, use the expected counts np₀ and n(1 − p₀). For two proportions, check each sample, all four counts, and that the two samples or groups are independent of each other. Random sampling lets you generalize to a population; random assignment lets you conclude cause and effect.',
+      keyTerms: [
+        ['Random condition', 'data come from a random sample or random assignment'],
+        ['10% condition', 'n ≤ 0.10N when sampling without replacement; protects independence'],
+        ['Large Counts', 'at least 10 successes and 10 failures; protects the normal shape'],
+        ['independent groups', 'the two samples are separate and do not affect each other'],
+      ],
+      casino: {
+        analogy: 'Before trusting any payout claim you check the game\'s house rules, like reading the fine print at the bottom of a paytable. Random means the spins you logged were chosen by chance, not the ones the floor manager liked. 10% means you did not log so much of a small batch that each spin changes what is left. Large Counts means you saw at least 10 hits and 10 misses, enough for the normal model to be fair.',
+        breaks: 'Breaks: a slot\'s spins are generated independently by software, so 10% rarely bites there; with people sampled from a finite population, it really does.',
+      },
+      hawks: {
+        analogy: 'A replay review only counts if the footage is legit: the right camera angles (Random), not the same angle shown twice (independence), and enough frames to see the ball clearly (Large Counts). Bad footage means you cannot overturn the call, however loud the crowd is.',
+        breaks: 'Breaks: a replay official judges footage by eye, but statistical conditions are specific checks with numbers, and you must write each one out.',
+      },
+      table: {
+        caption: 'HOUSE RULES: which counts to check',
+        cols: ['Procedure', 'Large Counts uses', 'Other checks'],
+        rows: [
+          ['1-prop z interval', 'np̂ ≥ 10 and n(1 − p̂) ≥ 10', 'Random; n ≤ 10% of N'],
+          ['1-prop z test', 'np₀ ≥ 10 and n(1 − p₀) ≥ 10', 'Random; n ≤ 10% of N'],
+          ['2-prop z interval', 'n₁p̂₁, n₁(1 − p̂₁), n₂p̂₂, n₂(1 − p̂₂) ≥ 10', 'Random for both; 10% each; independent groups'],
+          ['2-prop z test', 'counts using the pooled p̂c (or the observed counts) ≥ 10', 'Random for both; 10% each; independent groups'],
+        ],
+      },
+      mnemonic: 'R-T-L, "Really Ten Large": Random, Ten percent, Large counts. Say it before every interval and every test.',
+      palace: 'At the Hawks Nest entrance three bouncers block the stairs: one shuffles a deck to pick fans (Random), one holds a sign reading "no more than 1 in 10" (10%), and one counts out at least ten flag-wavers and ten sitters before letting the Phantom start its megaphone count (Large Counts).',
+      apply: [
+        'Write all three conditions, each with a number or a fact from the stem.',
+        'For Random, quote how the sample or assignment was done; flag voluntary or convenience samples.',
+        'For 10%, write n ≤ 0.10N with the actual numbers (skip it for a randomized experiment that did not sample a population).',
+        'For Large Counts, show the actual products (e.g., 400·0.33 = 132 ≥ 10); use p₀ for a test and p̂ for an interval.',
+        'If a condition fails, say what it threatens: bias (Random), the SD formula (10%), or the normal model (Large Counts).',
+      ],
+      traps: [
+        'Saying "n ≥ 30" for proportions.',
+        'Reversing 10%: the sample must be SMALL relative to the population.',
+        'Writing "Large Counts met" with no numbers shown.',
+        'Using two-proportion procedures on before-and-after data from the same people.',
+      ],
+    },
+    {
+      id: 'one-prop-interval',
+      title: 'One-Proportion z Interval and Margin of Error',
+      core: 'A confidence interval gives a range of plausible values for p: p̂ ± z*·√(p̂(1 − p̂)/n). The point estimate is p̂ and the margin of error is ME = z*·SE. Critical values: z* = 1.645 for 90%, 1.96 for 95%, 2.576 for 99%. A higher confidence level gives a wider interval; a larger n gives a narrower one, in proportion to 1/√n. The interpretation is: "We are C% confident that the interval from __ to __ captures the true proportion of [context]." The confidence level describes the method: in repeated random sampling, about C% of intervals built this way capture p. The margin of error covers only random sampling variability, not bias from poor sampling or wording. To plan a study, solve n ≥ (z*/ME)²·p*(1 − p*), using p* = 0.5 when there is no prior estimate, and always round up. An interval also works as a two-sided test: values outside a C% interval would be rejected at α = 1 − C.',
+      keyTerms: [
+        ['point estimate', 'the single best guess for the parameter, here p̂'],
+        ['margin of error', 'z* times the standard error; half the interval\'s width'],
+        ['critical value z*', 'the z with central area C between −z* and z*'],
+        ['confidence level', 'the long-run capture rate of the method'],
+        ['p*', 'a planning guess for p when choosing n; 0.5 is the safe default'],
+      ],
+      casino: {
+        analogy: 'Read the interval like a paytable range: "this machine\'s true bonus rate is somewhere from 8.9% to 12.1%." Choosing 99% instead of 95% is like demanding a bigger bankroll cushion: safer coverage, but a wider band. Playing four times as many logged spins halves the band, because the margin scales with 1/√n.',
+        breaks: 'Breaks: 95% is not the chance that THIS band holds the true rate; once computed, it either does or does not. The 95% is the hit rate of the method over many sessions.',
+      },
+      hawks: {
+        analogy: 'A punter\'s target zone: instead of calling one exact yard line, the coach says "we\'re confident the ball lands between the 10 and the 20." Ask for more confidence and the zone has to widen; collect more film on the punter and you can tighten it.',
+        breaks: 'Breaks: a punt zone is about where one future kick lands, but a confidence interval is about a fixed, unknown parameter, not about individual outcomes.',
+      },
+      table: {
+        caption: 'CRITICAL VALUE PAYTABLE (two-sided)',
+        cols: ['Confidence level', 'z*', 'Matching two-sided α'],
+        rows: [
+          ['80%', '1.282', '0.20'],
+          ['90%', '1.645', '0.10'],
+          ['95%', '1.960', '0.05'],
+          ['98%', '2.326', '0.02'],
+          ['99%', '2.576', '0.01'],
+        ],
+      },
+      mnemonic: '"Stat ± Crit × SE" (Statistic plus-or-minus Critical value times Standard Error). Interpretation chant: "We are C% CONFIDENT the interval CAPTURES the TRUE proportion of CONTEXT" (the four Cs and a T).',
+      palace: 'The Phantom in the Hawks Nest flings a fishing net over the crowd; the net\'s width is printed with "z* × SE." When it shrieks "99%!" the net balloons and smacks the bleacher rails; when four times as many fans pile in, the net shrinks to half size with a wet slap.',
+      apply: [
+        'STATE: the parameter in words (p = true proportion of all __ who __) and the confidence level.',
+        'PLAN: name the procedure (one-proportion z interval) and check Random, 10%, Large Counts with p̂.',
+        'DO: p̂ = x/n, SE = √(p̂(1 − p̂)/n), ME = z*·SE, interval = p̂ ± ME.',
+        'CONCLUDE: "We are C% confident that the interval from __ to __ captures the true proportion of __."',
+        'If asked about a claim, check whether the claimed value is inside (plausible) or outside (not plausible).',
+      ],
+      traps: [
+        'Saying "95% probability p is in this interval" or "95% of fans are in the interval."',
+        'Using 1.645 for 95% (that is the one-tail value; 95% two-sided uses 1.96).',
+        'Rounding a required sample size down instead of up.',
+        'Thinking the margin of error covers bias from voluntary response or undercoverage.',
+      ],
+    },
+    {
+      id: 'one-prop-test',
+      title: 'One-Proportion z Test and p-Values',
+      core: 'A significance test asks whether data give convincing evidence against a claim. H₀: p = p₀ is the claim of no change; Hₐ is p > p₀, p < p₀, or p ≠ p₀, chosen from the research question before seeing the data. Assuming H₀, the test statistic is z = (p̂ − p₀)/√(p₀(1 − p₀)/n); the SE uses p₀ because the test assumes H₀ is true. The p-value is the probability, assuming H₀ is true, of getting a statistic at least as extreme as the one observed, in the direction of Hₐ (both tails for ≠). If p-value < α, reject H₀ and say there is convincing evidence for Hₐ in context; otherwise fail to reject H₀ and say there is not convincing evidence. We never "accept" H₀ or "prove" anything. A statistically significant result is not automatically large enough to matter in practice.',
+      keyTerms: [
+        ['null hypothesis H₀', 'the claim of no effect or no change, p = p₀'],
+        ['alternative Hₐ', 'what we seek evidence for: p > p₀, p < p₀, or p ≠ p₀'],
+        ['test statistic', 'z = (p̂ − p₀)/√(p₀(1 − p₀)/n); how many SDs p̂ is from p₀'],
+        ['p-value', 'P(statistic this extreme or more | H₀ true)'],
+        ['significance level α', 'the cutoff for "convincing," set before collecting data'],
+      ],
+      casino: {
+        analogy: 'The sign says the Emerald Reel triggers the bonus on, say, 10% of spins: that is H₀. You log 500 random spins and see 7.6%. The p-value answers: if the sign were honest, how often would a fair session look this stingy or stingier? If that happens less than α of the time, you have convincing evidence the sign overstates the rate.',
+        breaks: 'Breaks: a small p-value is not the probability the casino is lying; it is the probability of data this extreme assuming the sign is true.',
+      },
+      hawks: {
+        analogy: 'The call on the field is the null hypothesis. The replay official only overturns it when the footage would be very surprising if the call were right (small p-value). If the footage is inconclusive, the call "stands," which is not the same as "confirmed."',
+        breaks: 'Breaks: a replay is judged by eye on one play, while a test uses a calculated probability, and "fail to reject" never means the null was proven correct.',
+      },
+      table: {
+        caption: 'p-VALUE PAYTABLE: which tail to read',
+        cols: ['Hₐ', 'p-value', 'Reject H₀ when'],
+        rows: [
+          ['p > p₀', 'P(Z ≥ z)', 'p-value < α'],
+          ['p < p₀', 'P(Z ≤ z)', 'p-value < α'],
+          ['p ≠ p₀', '2·P(Z ≥ |z|)', 'p-value < α'],
+        ],
+      },
+      mnemonic: '"If the p is low, H₀ must go; if the p is high, H₀ stays (but is not proven)." 4-step SPDC: State, Plan, Do, Conclude.',
+      palace: 'A referee in the Hawks Nest wears a cloak stitched with a tiny zero (H₀). The Phantom shrieks the observed count through its megaphone, and the referee asks the whole section: "How surprising would that be if nothing changed?" When the answer is "almost never" the cloak rips off with a loud tear and the bleachers boom.',
+      apply: [
+        'STATE: H₀: p = p₀ and Hₐ (in symbols), define p in context, and give α.',
+        'PLAN: one-proportion z test; check Random, 10%, Large Counts with np₀ and n(1 − p₀).',
+        'DO: p̂ = x/n; z = (p̂ − p₀)/√(p₀(1 − p₀)/n); find the p-value in Hₐ\'s direction.',
+        'CONCLUDE: compare p-value to α, then "Because p-value = __ < α = __, we reject H₀. There is convincing evidence that [Hₐ in context]."',
+      ],
+      traps: [
+        'Writing hypotheses about p̂ instead of p.',
+        'Using p̂ in the test\'s standard error (that is the interval formula).',
+        'Calling the p-value "the probability H₀ is true."',
+        'Saying "accept H₀" or "the data prove Hₐ."',
+      ],
+    },
+    {
+      id: 'two-prop-inference',
+      title: 'Two-Proportion z Intervals and Tests',
+      core: 'To compare two populations or treatments, estimate p₁ − p₂ with p̂₁ − p̂₂. The interval is (p̂₁ − p̂₂) ± z*·√(p̂₁(1 − p̂₁)/n₁ + p̂₂(1 − p̂₂)/n₂); variances add, so the SE uses a plus sign even for a difference. If the interval contains 0, "no difference" is plausible; if it is entirely above or below 0, there is convincing evidence of a difference in that direction. The test uses H₀: p₁ = p₂ (equivalently p₁ − p₂ = 0). Because H₀ says the proportions are equal, the test pools the data: p̂c = (x₁ + x₂)/(n₁ + n₂), SE = √(p̂c(1 − p̂c)(1/n₁ + 1/n₂)), and z = (p̂₁ − p̂₂)/SE. Conditions: random samples or random assignment for both groups, 10% for each sample, Large Counts in each group, and the two groups independent of each other. With random assignment, a significant result supports a cause-and-effect conclusion.',
+      keyTerms: [
+        ['p₁ − p₂', 'the difference in true proportions; the parameter of interest'],
+        ['pooled proportion p̂c', '(x₁ + x₂)/(n₁ + n₂), used only in the test\'s SE'],
+        ['unpooled SE', '√(p̂₁(1 − p̂₁)/n₁ + p̂₂(1 − p̂₂)/n₂), used in the interval'],
+        ['independent groups', 'two separate samples or randomly assigned groups'],
+      ],
+      casino: {
+        analogy: 'Compare two machines\' bonus rates like comparing two paytables side by side: log random spins on each, then ask whether the gap between their hit rates is bigger than chance would produce. Each machine\'s variability adds to the uncertainty of the gap, the way two volatile games in one session make your bankroll swing more, not less.',
+        breaks: 'Breaks: the casino could print both true rates on spec sheets; in real two-group studies nobody knows either p, which is exactly why we need the interval or test.',
+      },
+      hawks: {
+        analogy: 'Two defensive schemes: in random weeks the coaches run Scheme A or Scheme B in practice, and you record the share of drills where the offense is stopped. The question "do the stop rates differ?" is a two-proportion test; "by how much?" is a two-proportion interval.',
+        breaks: 'Breaks: practice drills involve the same players learning over time, so the groups may not be truly independent, which the procedure requires.',
+      },
+      table: {
+        caption: 'PAYTABLE: pooled vs unpooled',
+        cols: ['Procedure', 'Standard error', 'Why'],
+        rows: [
+          ['2-prop interval', '√(p̂₁q̂₁/n₁ + p̂₂q̂₂/n₂)', 'No assumption that p₁ = p₂'],
+          ['2-prop test', '√(p̂c(1 − p̂c)(1/n₁ + 1/n₂))', 'H₀ assumes p₁ = p₂, so pool'],
+        ],
+      },
+      mnemonic: '"Test? Pool the rest. Interval? Keep them separate." And "Variances ADD, even when you subtract."',
+      palace: 'Two P-Hat Phantoms hover over opposite ends of the Hawks Nest, each counting its own section\'s flag-wavers. For a test they dump their counts into one giant shared bucket (the pool), which sloshes and smells like rain; for an interval they keep separate buckets and the net is stretched between them.',
+      apply: [
+        'STATE: define p₁ and p₂ in context; for a test, H₀: p₁ − p₂ = 0 with the right Hₐ.',
+        'PLAN: two-proportion z interval or test; Random for both, 10% for each, Large Counts in each group, independent groups.',
+        'DO: interval uses unpooled SE; test uses pooled p̂c in the SE; compute z and the p-value.',
+        'CONCLUDE in context; for an interval, note whether 0 is inside; for an experiment, a significant result supports causation.',
+      ],
+      traps: [
+        'Using the pooled SE in an interval or the unpooled SE in a test.',
+        'Subtracting variances in the SE because the parameter is a difference.',
+        'Applying two-sample methods to paired, before-and-after data.',
+        'Claiming causation from two random samples (observational) instead of random assignment.',
+      ],
+    },
+    {
+      id: 'errors-power',
+      title: 'Type I and Type II Errors and Power',
+      core: 'Every test decision can be wrong in one of two ways. A Type I error rejects H₀ when H₀ is actually true (a false alarm); its probability is α. A Type II error fails to reject H₀ when Hₐ is actually true (a miss); its probability is called β. Power = 1 − β is the probability of correctly rejecting H₀ when a specific alternative is true. Power increases with a larger sample size, a larger α, and an alternative farther from p₀. Lowering α reduces Type I errors but makes Type II errors more likely. On the exam, describe errors in context and name the consequence of each, then choose α based on which error is worse.',
+      keyTerms: [
+        ['Type I error', 'rejecting a true H₀; probability α'],
+        ['Type II error', 'failing to reject a false H₀; probability β'],
+        ['power', '1 − β; probability of rejecting H₀ when a specific alternative is true'],
+        ['significance level α', 'the Type I error probability you are willing to accept'],
+      ],
+      casino: {
+        analogy: 'Think of an auditor deciding whether a machine is rigged. A Type I error is accusing an honest machine (fine paid, reputation burned). A Type II error is clearing a stingy machine (players keep losing extra). Power is like the auditor\'s bankroll of evidence: more logged spins buy more power to catch a bad machine, especially one that is far off its sign.',
+        breaks: 'Breaks: in the analogy you might later learn the truth from a spec sheet; in a real test you never find out whether you made an error.',
+      },
+      hawks: {
+        analogy: 'Replay booth again: overturning a correct call is a Type I error; letting a wrong call stand is a Type II error. Better camera angles (bigger sample) raise the booth\'s power to catch truly wrong calls, and obvious blown calls (alternatives far from H₀) are easier to catch than close ones.',
+        breaks: 'Breaks: a real replay booth can get more footage mid-review; a test\'s α and sample size are fixed before the data are collected.',
+      },
+      table: {
+        caption: 'DECISION PAYTABLE',
+        cols: ['Decision', 'H₀ actually true', 'Hₐ actually true'],
+        rows: [
+          ['Reject H₀', 'Type I error (prob α)', 'Correct (prob = power)'],
+          ['Fail to reject H₀', 'Correct (prob 1 − α)', 'Type II error (prob β = 1 − power)'],
+        ],
+      },
+      mnemonic: '"Type I = I see a ghost that is not there (false alarm). Type II = I missed the ghost that WAS there." Power boosters "BAN": Bigger n, larger Alpha, Null far from the truth.',
+      palace: 'In the Hawks Nest the Phantom points at an empty seat and screams that it found something (Type I shriek), while behind it a real ghost tiptoes past unseen (Type II). A row of fans holding a giant magnifying glass labeled POWER grows longer and longer as more fans join, and the glass gets brighter.',
+      apply: [
+        'Translate each error into context: "Type I: concluding [Hₐ] when actually [H₀]."',
+        'State a consequence for each error in context.',
+        'For "which α?", pick a smaller α if a Type I error is worse, a larger α if a Type II error is worse.',
+        'For "how to increase power?", answer: increase n (best), raise α, or study an alternative farther from p₀.',
+        'Remember β = 1 − power and P(Type I) = α.',
+      ],
+      traps: [
+        'Swapping Type I and Type II.',
+        'Saying power = 1 − α.',
+        'Thinking lowering α increases power.',
+        'Describing errors without context, or as "the test was done wrong."',
+      ],
+    },
+  ],
+  strategy: {
+    memorize: [
+      'Day 1, 3, 7 spaced reviews: redo the z* paytable (80/90/95/98/99%) from memory until it takes under 20 seconds.',
+      'Chunk the unit into three formulas: SE for one p̂, pooled SE, unpooled SE. Write all three from memory before each session.',
+      'Walk the Hawks Nest palace: bouncers (conditions), ping-pong pile (sampling distribution), fishing net (interval), referee cloak (test), shrieking Phantom (errors).',
+      'Flashcard the interpretation sentences verbatim: confidence interval, confidence level, p-value, and test conclusion.',
+      'Retrieval cue "p₀ in the test, p̂ in the interval": say it aloud every time you write an SE.',
+    ],
+    apply: [
+      'Every FRQ inference answer follows State, Plan, Do, Conclude; label each step so readers find it.',
+      'Show the formula with numbers substituted, not just the calculator output.',
+      'End every conclusion with the parameter in context: "the true proportion of all __ who __."',
+      'Check whether the question asks for an interval (estimate) or a test (evidence about a claim) before choosing a procedure.',
+      'When comparing to α, write the inequality ("0.018 < 0.05") and then the decision.',
+      'For error questions, write both the error in context and its consequence.',
+    ],
+  },
+}

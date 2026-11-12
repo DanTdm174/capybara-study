@@ -1,0 +1,287 @@
+// Playbook chapter: AP Statistics Unit 4 (2026–27 framework)
+// Inference for Quantitative Data: Means. Arena/locus: The 12 Flag Deck.
+export default {
+  unitId: 'stats-4',
+  hook: 'UP ON THE 12 FLAG DECK THE ROPE IS WET AND THE POLE IS WHIPPING. Tailgate the t-Titan says you can use z without knowing sigma. Every extra hand on the rope says otherwise.',
+  bigIdea: 'When we estimate a population mean we do not know σ, so we use s and the heavier-tailed t-distribution with n − 1 degrees of freedom to build intervals and tests for one mean, a mean difference from paired data, and a difference between two independent means.',
+  concepts: [
+    {
+      id: 't-distribution',
+      title: 'Why t? Degrees of Freedom and t*',
+      core: 'If we knew σ, the standardized sample mean (x̄ − μ)/(σ/√n) would follow (at least approximately, when the Normal/Large Sample condition holds) a standard normal model. In practice σ is unknown, so we use s, and the statistic t = (x̄ − μ)/(s/√n) follows a t-distribution with df = n − 1. Every t-distribution is symmetric, single-peaked, and centered at 0, but it has heavier tails than the standard normal because s adds extra variability. As df grows, the t-distribution gets closer to the standard normal. So t* is always larger than z* at the same confidence level, and the gap shrinks as n grows. Read t* from the t-table using the df row and the upper-tail area (1 − C)/2: for 95% with df = 14, t* = 2.145. If your df is not in the table, use the next smaller df (conservative) or technology.',
+      keyTerms: [
+        ['t-distribution', 'symmetric, centered at 0, heavier tails than normal; one for each df'],
+        ['degrees of freedom', 'df = n − 1 for one sample or paired data'],
+        ['t*', 'critical value with area C between −t* and t*'],
+        ['standard error of x̄', 's/√n, the estimated SD of x̄'],
+      ],
+      casino: {
+        analogy: 'Read t* like a volatility surcharge on a paytable. A low-volatility game with a known spec sheet (σ known) uses the plain z table. When you have to estimate the volatility from your own short session (s), the house adds a cushion: with df = 4, a 95% cushion is t* = 2.776 instead of 1.96. Log more spins and the cushion shrinks toward 1.96.',
+        breaks: 'Breaks: a longer session narrows your estimate of the average payout; it does not pull results back toward even or make a win more likely on the next spin.',
+      },
+      hawks: {
+        analogy: 'Judging a new running back\'s average gain after only 5 carries means your estimate of his consistency (s) is shaky, so your honest range must be wide (heavy tails). After 60 carries, your estimate of spread is solid and the range behaves almost like the normal model.',
+        breaks: 'Breaks: carries in a real game are not a random sample; down, distance, and opponent change each one, so the t conditions would not actually hold.',
+      },
+      table: {
+        caption: 't* PAYTABLE (illustrative rows from the t-table)',
+        cols: ['df', '90% (tail .05)', '95% (tail .025)', '99% (tail .005)'],
+        rows: [
+          ['4', '2.132', '2.776', '4.604'],
+          ['9', '1.833', '2.262', '3.250'],
+          ['14', '1.761', '2.145', '2.977'],
+          ['29', '1.699', '2.045', '2.756'],
+          ['60', '1.671', '2.000', '2.660'],
+          ['z* (∞)', '1.645', '1.960', '2.576'],
+        ],
+      },
+      mnemonic: '"Sigma unknown? t is shown." And "Fat tails, few hands": small df, fat tails, big t*. df = n − 1 ("one hand holds the mean in place").',
+      palace: 'On the 12 Flag Deck the stone titan hauls the flag; with only four fans on the wet rope the pole whips wildly and the flag\'s tails flop far out (heavy tails, big t*). Each new fan grabbing the cold rope is one more degree of freedom, and the pole stiffens until it stands nearly as steady as the normal curve painted on the wall.',
+      apply: [
+        'Ask: is the parameter a mean, and is σ unknown? Then use t, not z.',
+        'Find df: n − 1 (one sample or pairs); for two samples, use technology\'s df or the conservative (smaller n) − 1.',
+        'Read t* using the upper-tail area (1 − C)/2; if df is not listed, round DOWN to the next row.',
+        'Remember t* > z* for the same C, so t intervals are a bit wider.',
+      ],
+      traps: [
+        'Using z* for means because n is large.',
+        'Using df = n.',
+        'Reading the one-tail column (e.g., 1.761 instead of 2.145 for 95%, df = 14).',
+        'Thinking t-distributions are skewed or centered at x̄.',
+      ],
+    },
+    {
+      id: 'one-sample-t-interval',
+      title: 'One-Sample t Interval for μ',
+      core: 'A confidence interval for a population mean is x̄ ± t*·s/√n with df = n − 1. The point estimate is x̄; the standard error is s/√n; the margin of error is t*·s/√n. The interval gets narrower with a larger n or a smaller confidence level, and wider with more variable data. Interpret it as: "We are C% confident that the interval from __ to __ captures the true mean [variable] of all [population]." The confidence level means that in repeated random sampling about C% of such intervals capture μ. The interval estimates the mean, not individual values, so it does not tell you where most data values fall. Margin of error covers only sampling variability, never bias.',
+      keyTerms: [
+        ['x̄', 'the sample mean; the point estimate for μ'],
+        ['s', 'the sample standard deviation; estimates σ'],
+        ['SE = s/√n', 'estimated standard deviation of x̄'],
+        ['margin of error', 't*·s/√n'],
+      ],
+      casino: {
+        analogy: 'Estimate a machine\'s average payout per session from 20 random sessions: average them (x̄), measure the swing (s), and widen by t* to cover estimation risk. High volatility (large s) and a short log (small n) make the band wide; more sessions shrink the standard error like a bigger bankroll smooths a graph.',
+        breaks: 'Breaks: the interval is about the long-run average payout, not about what your next session will pay.',
+      },
+      hawks: {
+        analogy: 'Estimating average yards per carry from a sample of runs: the coach reports "say, 3.9 to 5.1 yards" rather than one number, because a different set of carries would give a different average.',
+        breaks: 'Breaks: game carries are not a random sample from a fixed population; defenses adapt, so the inference assumptions are only a picture.',
+      },
+      table: {
+        caption: 'PAYTABLE: what moves the margin of error',
+        cols: ['Change', 'Effect on ME', 'Why'],
+        rows: [
+          ['n goes up', 'Smaller', 's/√n shrinks and t* shrinks'],
+          ['C goes up', 'Larger', 'Larger t*'],
+          ['s goes up', 'Larger', 'More variable data'],
+          ['Quadruple n', 'About half', '√4 = 2'],
+        ],
+      },
+      mnemonic: '"Stat ± crit × SE" again: x̄ ± t*·s/√n. Interpretation: "C% confident the interval captures the TRUE MEAN of ALL [context]."',
+      palace: 'On the 12 Flag Deck, the titan\'s flag has a giant x̄ stitched on; two streamers hang left and right, each labeled "t* s over root n." When the wind (s) picks up the streamers get longer; when more fans grab the rope (n) they shrink.',
+      apply: [
+        'STATE: μ = true mean __ of all __; confidence level.',
+        'PLAN: one-sample t interval; check Random, 10%, Normal/Large Sample (n ≥ 30 or no strong skew/outliers).',
+        'DO: df = n − 1, t*, SE = s/√n, x̄ ± t*·SE.',
+        'CONCLUDE: "We are C% confident that the interval from __ to __ captures the true mean __."',
+      ],
+      traps: [
+        'Saying 95% of data values are in the interval.',
+        'Forgetting the √n in the SE.',
+        'Using z* because n ≥ 30.',
+        'Thinking a bigger sample removes bias.',
+      ],
+    },
+    {
+      id: 'one-sample-t-test',
+      title: 'One-Sample t Test for μ',
+      core: 'To test a claim about a mean, write H₀: μ = μ₀ and an alternative μ > μ₀, μ < μ₀, or μ ≠ μ₀, with μ defined in context. Assuming H₀, t = (x̄ − μ₀)/(s/√n) with df = n − 1. The p-value is the probability, under H₀, of a t at least as extreme as the observed one in the direction of Hₐ (both tails for ≠); find it with technology from the t-distribution. If p-value < α, reject H₀: there is convincing evidence for Hₐ. Otherwise fail to reject H₀: there is not convincing evidence. A two-sided test at α agrees with whether μ₀ lies inside a (1 − α) confidence interval. Statistical significance does not mean practical importance.',
+      keyTerms: [
+        ['μ₀', 'the null (claimed) value of the mean'],
+        ['t statistic', '(x̄ − μ₀)/(s/√n); how many SEs x̄ is from μ₀'],
+        ['p-value', 'probability of results this extreme assuming H₀'],
+        ['α', 'significance level, chosen before collecting data'],
+      ],
+      casino: {
+        analogy: 'The casino advertises that slot sessions average, say, 45 minutes (H₀). You time 22 random sessions and get 52 minutes. The p-value reads like the odds column on a paytable: assuming the ad is honest, how often would a random 22-session log average 52 or more just by chance?',
+        breaks: 'Breaks: a small p-value is not the probability the ad is false; it is the probability of data this extreme if the ad were true.',
+      },
+      hawks: {
+        analogy: 'The scouting report claims a kicker averages 45 yards on practice makes (H₀). If a random sample of his makes averages much more, with a p-value under α, you overturn the report; if not, the report stands, unproven.',
+        breaks: 'Breaks: practice kicks are not independent trials; wind and fatigue change from kick to kick.',
+      },
+      table: {
+        caption: 'DECISION PAYTABLE',
+        cols: ['Result', 'Decision', 'Conclusion wording'],
+        rows: [
+          ['p-value < α', 'Reject H₀', 'Convincing evidence that [Hₐ in context]'],
+          ['p-value ≥ α', 'Fail to reject H₀', 'Not convincing evidence that [Hₐ in context]'],
+        ],
+      },
+      mnemonic: '"Low p, let it go (H₀); high p, let it be (but not proven)." Steps SPDC: State, Plan, Do, Conclude.',
+      palace: 'A referee on the 12 Flag Deck holds a wet flag reading μ₀. The titan plants the x̄ flag some distance away and the referee counts how many SE-length rope segments lie between them (t). The farther apart, the louder the crowd roars and the smaller the p-value.',
+      apply: [
+        'STATE: H₀: μ = μ₀, Hₐ, define μ in context, α.',
+        'PLAN: one-sample t test; Random, 10%, Normal/Large Sample.',
+        'DO: t = (x̄ − μ₀)/(s/√n), df = n − 1, p-value from technology.',
+        'CONCLUDE: compare to α and state the conclusion about μ in context.',
+      ],
+      traps: [
+        'Writing H₀ about x̄.',
+        'Sign errors: compute x̄ − μ₀, and keep the sign to read the tail.',
+        '"Accepting" H₀.',
+        'Confusing significance with importance.',
+      ],
+    },
+    {
+      id: 'paired-t',
+      title: 'Paired Data: Analyze the Differences',
+      core: 'Paired (matched-pairs) data come from measuring the same subjects twice (before/after, two conditions) or from deliberately matched pairs such as twins. The two measurements in a pair are dependent, so do not treat them as two independent samples. Instead, compute the difference for each pair, then use one-sample t procedures on the differences: parameter μ_d, statistic x̄_d, SE = s_d/√n, df = n − 1 where n is the number of pairs. Check Normal/Large Sample on the differences. Pairing often shrinks the SE because it removes subject-to-subject variability. Define the order of subtraction clearly and interpret the sign.',
+      keyTerms: [
+        ['paired data', 'two dependent measurements per subject or matched pair'],
+        ['difference d', 'one measurement minus the other, in a fixed order'],
+        ['μ_d', 'true mean difference for the population'],
+        ['s_d', 'standard deviation of the sample differences'],
+      ],
+      casino: {
+        analogy: 'Compare one group of players on a regular night and on a promo night, player by player. Each player\'s own bankroll style cancels out when you look at their personal difference, the way reading the same paytable twice isolates the one rule that changed.',
+        breaks: 'Breaks: in a real study the order of the two nights could matter (players learn or tire), which a randomized order helps control; the analogy hides that.',
+      },
+      hawks: {
+        analogy: 'Time each camp invitee\'s 40-yard dash before and after a speed program. Fast players stay fast and slow ones stay slow, so comparing each player to himself shows the program\'s effect far more clearly than comparing two separate groups.',
+        breaks: 'Breaks: a real camp group is not a random sample of all players, so the inference would only describe similar invitees.',
+      },
+      table: {
+        caption: 'PAIRED vs TWO-SAMPLE',
+        cols: ['Feature', 'Paired t', 'Two-sample t'],
+        rows: [
+          ['Data structure', 'Same subjects twice / matched pairs', 'Two independent groups'],
+          ['Parameter', 'μ_d', 'μ₁ − μ₂'],
+          ['SE', 's_d/√n', '√(s₁²/n₁ + s₂²/n₂)'],
+          ['df', 'pairs − 1', 'technology or (smaller n) − 1'],
+        ],
+      },
+      mnemonic: '"Same face? Subtract in place." Pair, subtract, then treat it as one sample.',
+      palace: 'On the 12 Flag Deck, every fan on the rope is chained to a twin; the titan ignores the twins\' heights and only reads the tiny tag between each pair that shows their difference. The chains clank and the tags flutter in the rain.',
+      apply: [
+        'Spot pairing: same subjects measured twice, or a clear matching design.',
+        'Define d = (one) − (other) and μ_d in context.',
+        'Check conditions on the differences (Random, 10%, n ≥ 30 or no strong skew/outliers in the differences).',
+        'Run a one-sample t on the differences: t = (x̄_d − 0)/(s_d/√n), df = n − 1.',
+        'Interpret the sign of x̄_d using your subtraction order.',
+      ],
+      traps: [
+        'Running a two-sample t on paired data.',
+        'Checking normality on the original columns instead of the differences.',
+        'Using df = 2n − 2.',
+        'Losing track of the subtraction order when stating the conclusion.',
+      ],
+    },
+    {
+      id: 'two-sample-t',
+      title: 'Two-Sample t Procedures for μ₁ − μ₂',
+      core: 'To compare the means of two independent groups, estimate μ₁ − μ₂ with x̄₁ − x̄₂. The standard error is √(s₁²/n₁ + s₂²/n₂); variances add even though the parameter is a difference. The interval is (x̄₁ − x̄₂) ± t*·SE and the test statistic for H₀: μ₁ − μ₂ = 0 is t = (x̄₁ − x̄₂)/SE. Use technology\'s df, or the conservative df = (smaller n) − 1, which gives a slightly larger t*. If a confidence interval for μ₁ − μ₂ contains 0, no difference is plausible; if it is entirely on one side of 0, there is convincing evidence of a difference. Conditions: random samples or random assignment, 10% for each sample, Normal/Large Sample in each group, and independent groups. With random assignment, a significant difference supports cause and effect.',
+      keyTerms: [
+        ['μ₁ − μ₂', 'difference in true means'],
+        ['SE', '√(s₁²/n₁ + s₂²/n₂)'],
+        ['conservative df', '(smaller n) − 1'],
+        ['independent samples', 'no pairing or matching between the groups'],
+      ],
+      casino: {
+        analogy: 'Compare average session length on two machines from separate random logs. Each machine\'s volatility (its s²/n) adds to the uncertainty of the gap, the same way playing two high-variance games in one night makes your bankroll swing more, not less.',
+        breaks: 'Breaks: a casino could look up each machine\'s spec, but real populations have no spec sheet, which is exactly why we estimate.',
+      },
+      hawks: {
+        analogy: 'Compare mean gate wait times at the north and south gates from two separate random samples of fans. The question is whether the gap in sample means is bigger than the noise from both gates combined.',
+        breaks: 'Breaks: on a real game day the two gates share the same weather and kickoff rush, so their waits may not be truly independent.',
+      },
+      table: {
+        caption: 'TWO-SAMPLE PAYTABLE',
+        cols: ['Piece', 'Formula'],
+        rows: [
+          ['Estimate', 'x̄₁ − x̄₂'],
+          ['SE', '√(s₁²/n₁ + s₂²/n₂)'],
+          ['Interval', '(x̄₁ − x̄₂) ± t*·SE'],
+          ['Test statistic', 't = (x̄₁ − x̄₂ − 0)/SE'],
+          ['df', 'technology, or (smaller n) − 1'],
+        ],
+      },
+      mnemonic: '"Variances ADD, even when means SUBTRACT." And "zero in = no win": if 0 is in the interval, no convincing difference.',
+      palace: 'Two titans stand at opposite ends of the 12 Flag Deck, each hauling its own flag (x̄₁ and x̄₂). The rope between them is braided from both of their wobbles added together, never subtracted, and it groans under the combined weight.',
+      apply: [
+        'Confirm the groups are independent (not paired).',
+        'STATE μ₁, μ₂ in context; PLAN two-sample t; check conditions for EACH group.',
+        'DO: SE = √(s₁²/n₁ + s₂²/n₂); interval or t statistic; df from technology or conservative.',
+        'CONCLUDE in context; for an interval, check whether 0 is inside.',
+        'For causation, require random assignment.',
+      ],
+      traps: [
+        'Adding standard errors instead of variances.',
+        'Using a two-sample t for before/after data.',
+        'Claiming μ₁ > μ₂ when the interval contains 0.',
+        'Inferring cause and effect from an observational comparison.',
+      ],
+    },
+    {
+      id: 'means-conditions',
+      title: 'Conditions for t Procedures',
+      core: 'Three conditions, checked in context. Random: a random sample or random assignment. 10%: when sampling without replacement, n ≤ 0.10N. Normal/Large Sample: either the population is approximately normal, or n ≥ 30 (Central Limit Theorem), or, for n < 30, a graph of the sample data (dotplot, boxplot, histogram, or normal probability plot) shows no strong skewness or outliers. For paired data, check the differences; for two samples, check each sample separately and confirm the groups are independent. The CLT is about the sampling distribution of x̄, not the population: a large sample does not make the data normal. No condition can rescue a biased (non-random) sample.',
+      keyTerms: [
+        ['Random', 'random sample or random assignment'],
+        ['10% condition', 'n ≤ 0.10N when sampling without replacement'],
+        ['Normal/Large Sample', 'normal population, n ≥ 30, or no strong skew/outliers in a small sample'],
+        ['Central Limit Theorem', 'for large n, x̄ is approximately normal whatever the population shape'],
+      ],
+      casino: {
+        analogy: 'Before trusting an average-payout estimate, read the house rules: were sessions picked at random? Did you log under 10% of a small batch? With a short log, is there one monster jackpot session (an outlier) dominating the average? A single outlier in a 10-session log is like one huge win distorting your whole bankroll graph.',
+        breaks: 'Breaks: a jackpot is part of the machine\'s real payout distribution; with small n it is the reliability of the t procedure, not the jackpot\'s legitimacy, that is in question.',
+      },
+      hawks: {
+        analogy: 'A scout\'s report only counts if the film is a fair sample (Random), if it isn\'t most of the season\'s snaps from a tiny pool (10%), and if, with only a few clips, no single freak play warps the average (Normal/Large Sample).',
+        breaks: 'Breaks: game film is never a true random sample, so in real scouting the conditions are a reminder of what to worry about, not something you could fully satisfy.',
+      },
+      table: {
+        caption: 'NORMAL/LARGE SAMPLE CHECK',
+        cols: ['Sample size', 'What to check', 'OK if'],
+        rows: [
+          ['n ≥ 30', 'Nothing more (CLT)', 'Always (if Random holds)'],
+          ['n < 30', 'Graph of the sample data', 'No strong skewness or outliers'],
+          ['Paired', 'Graph of the differences', 'Same rules on the differences'],
+          ['Two samples', 'Each sample separately', 'Each passes'],
+        ],
+      },
+      mnemonic: '"R-T-N": Random, Ten percent, Normal/large. For small n: "Sketch it, check it" (graph the sample, look for strong skew or outliers).',
+      palace: 'On the 12 Flag Deck, three gatekeepers guard the flagpole: a dealer shuffling fans onto the rope (Random), a sign reading "max 1 in 10" (10%), and a titan squinting at a dotplot chalked on the deck, ready to smash any flag with a wildly long tail (Normal/Large Sample).',
+      apply: [
+        'Write all three conditions with evidence from the stem.',
+        'For n < 30, say what graph you would check and what you see ("no strong skewness or outliers").',
+        'For n ≥ 30, cite the CLT for the sampling distribution of x̄.',
+        'For paired data, check the differences; for two samples, check each and state the groups are independent.',
+      ],
+      traps: [
+        'Saying the CLT makes the population normal.',
+        'Using Large Counts (np ≥ 10) for means.',
+        'Ignoring an outlier in a sample of 10.',
+        'Thinking a big sample fixes a voluntary-response bias.',
+      ],
+    },
+  ],
+  strategy: {
+    memorize: [
+      'Spaced review on days 1, 3, 7, 14: write the three SE formulas (s/√n, s_d/√n, √(s₁²/n₁ + s₂²/n₂)) from memory.',
+      'Chunk the unit by data structure: one sample, paired, two independent samples. Each chunk has its own SE and df.',
+      'Practice reading the t-table: for 95%, find the .025 column; for 90%, the .05 column; drill five df values per session.',
+      'Walk the 12 Flag Deck palace in order: whipping pole (t), x̄ flag streamers (interval), referee (test), chained twins (paired), two titans (two-sample), gatekeepers (conditions).',
+      'Retrieval cue: "Same subjects? Subtract first."',
+    ],
+    apply: [
+      'Before any calculation, decide: mean or proportion? One sample, paired, or two samples?',
+      'Use State, Plan, Do, Conclude; name the procedure exactly ("paired t interval for μ_d").',
+      'Always show df and t* (or the p-value) and the formula with numbers substituted.',
+      'For small samples, explicitly reference the graph when checking Normal/Large Sample.',
+      'Conclude about the parameter (μ, μ_d, or μ₁ − μ₂) in context, never about x̄.',
+      'If an interval and a test appear together, use the interval-test link: 0 (or μ₀) inside means fail to reject at the matching α.',
+    ],
+  },
+}
