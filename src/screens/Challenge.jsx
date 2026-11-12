@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import confetti from 'canvas-confetti'
-import { UNITS } from '../data/units.js'
+import { builtinCourses } from '../data/courses.js'
 import { WORLD } from '../data/theme.js'
 import { nextQuestion, fingerprint } from '../gen/index.js'
-import { encodeChallenge, decodeChallenge, challengeQuestions, scopeLabel, shareText, fmtSecs, COUNTS } from '../lib/challenge.js'
+import { encodeChallenge, decodeChallenge, challengeQuestions, scopeLabel, shareText, fmtSecs, COUNTS, ALL, CODE_LENGTH } from '../lib/challenge.js'
 import { recordAnswer, challengeFinish, bestOnCode, CAMP_CHIPS } from '../lib/engine.js'
-import { Box, Title } from '../components/ui.jsx'
+import { Box, Title, CoursePicker, UnitSelect } from '../components/ui.jsx'
 import { QuestionCard } from '../components/QuestionCard.jsx'
 import * as sfx from '../lib/audio.js'
 import { copyText } from '../lib/native.js'
@@ -38,7 +38,9 @@ export default function Challenge({ save, setSave, setLocked, incoming, clearInc
 }
 
 function Lobby({ save, begin, incoming }) {
-  const [scope, setScope] = useState(save.settings.subject === 'both' ? 'both' : save.settings.subject)
+  const courses = builtinCourses() // only courses both players have can be shared
+  const units = courses.flatMap((c) => c.units)
+  const [scope, setScope] = useState(ALL)
   const [count, setCount] = useState(10)
   const [made, setMade] = useState(null)
   const [typed, setTyped] = useState(incoming?.code || '')
@@ -54,7 +56,7 @@ function Lobby({ save, begin, incoming }) {
   return (
     <>
       <Box tone="nes-rarity-epic">
-        <Title color="#b45cff">🤝 HEAD-TO-HEAD CHALLENGES</Title>
+        <Title color="#b79cf2">🤝 HEAD-TO-HEAD CHALLENGES</Title>
         <p className="prose-study mt-2">A challenge code rebuilds the exact same questions on any device, with no account and no server. Make one, send it to a friend, and race the same set. Most correct wins; time breaks ties.</p>
       </Box>
 
@@ -62,12 +64,12 @@ function Lobby({ save, begin, incoming }) {
         <Title className="text-[11px]">PLAY A CODE</Title>
         {target && <p className="term mt-2 text-xl text-gold">Score to beat: {target.score} correct{target.secs != null ? ` in ${fmtSecs(target.secs)}` : ''}.</p>}
         <div className="mt-2 flex flex-wrap gap-2">
-          <input value={typed} onChange={(e) => setTyped(e.target.value.toUpperCase())} placeholder="XXXX-XXXX-XXX" spellCheck={false} autoComplete="off" maxLength={16}
-            className="pixel min-w-0 flex-1 bg-ink px-3 py-2 text-sm tracking-widest" style={{ boxShadow: `0 0 0 3px ${typed && !decoded ? '#e63946' : '#eef3f7'}` }} />
+          <input value={typed} onChange={(e) => setTyped(e.target.value.toUpperCase())} placeholder="XXXX-XXXXX-XXXX" spellCheck={false} autoComplete="off" maxLength={CODE_LENGTH + 6}
+            className="pixel min-w-0 flex-1 bg-ink px-3 py-2 text-sm tracking-widest" style={{ boxShadow: `0 0 0 3px ${typed && !decoded ? '#e8604c' : '#f3ead7'}` }} />
           <button className="btn btn-gold" disabled={!decoded} onClick={() => begin(encodeChallenge(decoded), target)}>▶ PLAY</button>
         </div>
         <p className="term mt-2 text-lg text-white/60">
-          {!typed ? 'Paste or type the 11-character code. Dashes and lowercase are fine.' : !decoded ? 'That code does not check out. Look for a typo.' : `${decoded.count} questions · ${scopeLabel(decoded.scope)}`}
+          {!typed ? `Paste or type the ${CODE_LENGTH}-character code. Dashes and lowercase are fine.` : !decoded ? 'That code does not check out. Look for a typo.' : `${decoded.count} questions · ${scopeLabel(decoded.scope)}`}
         </p>
         {mismatch && <p className="term text-lg text-gold">⚠ This code was made on a different version of the question bank, so your questions may not match your friend’s. Both of you updating fixes it.</p>}
         {decoded && bestOnCode(save, encodeChallenge(decoded)) && <p className="term text-lg text-white/60">Your best on this code: {bestOnCode(save, encodeChallenge(decoded)).score}/{decoded.count} in {fmtSecs(bestOnCode(save, encodeChallenge(decoded)).secs)}.</p>}
@@ -76,20 +78,16 @@ function Lobby({ save, begin, incoming }) {
       <Box>
         <Title className="text-[11px]">MAKE A CODE</Title>
         <div className="mt-3 flex flex-wrap gap-1">
-          {[['both', 'Stats+Bio'], ['stats', 'Stats'], ['bio', 'Bio']].map(([id, label]) => (
-            <button key={id} className={`btn btn-sm ${scope === id ? 'btn-blue' : 'btn-dark'}`} onClick={() => { setScope(id); setMade(null) }}>{label}</button>
-          ))}
-          <select className="term bg-ink px-2 text-lg" style={{ boxShadow: '0 0 0 3px #eef3f7' }} value={UNITS.some((u) => u.id === scope) ? scope : ''} onChange={(e) => { setScope(e.target.value || 'both'); setMade(null) }}>
-            <option value="">One unit…</option>
-            {UNITS.map((u) => <option key={u.id} value={u.id}>{u.subject === 'stats' ? 'Stats' : 'Bio'} U{u.num}: {u.name}</option>)}
-          </select>
+          <CoursePicker value={scope} onChange={(id) => { setScope(id); setMade(null) }} courses={courses} allLabel={courses.length > 1 ? scopeLabel(ALL) : 'Whole course'} showAll={courses.length > 1} />
+          <UnitSelect units={units} value={units.some((u) => u.id === scope) ? scope : ''} placeholder="One unit…" onChange={(v) => { setScope(v || (courses.length > 1 ? ALL : courses[0].id)); setMade(null) }} />
         </div>
         <div className="mt-2 flex flex-wrap gap-1">
           {COUNTS.map((n) => <button key={n} className={`btn btn-sm ${count === n ? 'btn-blue' : 'btn-dark'}`} onClick={() => { setCount(n); setMade(null) }}>{n} Qs</button>)}
         </div>
         <button className="btn btn-gold mt-3" onClick={make}>🎲 GENERATE CODE</button>
+        <p className="term mt-2 text-base text-white/50">Codes cover the built-in courses. A course you made yourself lives only on this device, so a friend’s copy could not rebuild its questions.</p>
         {made && (
-          <div className="pop mt-3 bg-ink p-3 text-center" style={{ boxShadow: '0 0 0 3px #b45cff' }}>
+          <div className="pop mt-3 bg-ink p-3 text-center" style={{ boxShadow: '0 0 0 3px #b79cf2' }}>
             <div className="pixel text-lg tracking-widest text-gold">{made}</div>
             <div className="term text-lg text-white/60">{count} questions · {scopeLabel(scope)}</div>
             <div className="mt-2 flex flex-wrap justify-center gap-2">
@@ -135,7 +133,7 @@ function Run({ run, setRun, setSave, onDone }) {
     if (!last) { setRun((r) => ({ ...r, i: r.i + 1, answered: false })); window.scrollTo({ top: 0 }); return }
     const secs = (Date.now() - run.start) / 1000
     setSave((s) => challengeFinish(s, { code: run.code, score: run.score, count: run.qs.length, secs }, Date.now()).save)
-    if (run.score >= run.qs.length * 0.8) { sfx.playVictory(); confetti({ particleCount: 120, spread: 100, colors: ['#b45cff', '#ffd23f', '#fff'], shapes: ['square'], zIndex: 9999 }) }
+    if (run.score >= run.qs.length * 0.8) { sfx.playVictory(); confetti({ particleCount: 120, spread: 100, colors: ['#b79cf2', '#f6c945', '#fff'], shapes: ['square'], zIndex: 9999 }) }
     onDone({ code: run.code, score: run.score, count: run.qs.length, secs, target: run.target })
   }
 
@@ -148,10 +146,10 @@ function Run({ run, setRun, setSave, onDone }) {
             <div className="term text-lg text-white/60">{scopeLabel(run.d.scope)}{run.target ? ` · to beat: ${run.target.score}${run.target.secs != null ? ` in ${fmtSecs(run.target.secs)}` : ''}` : ''}</div>
           </div>
           <div className="pixel text-sm">Q {run.i + 1}/{run.qs.length}</div>
-          <div className="pixel text-sm text-hawk">✓ {run.score}</div>
+          <div className="pixel text-sm text-moss">✓ {run.score}</div>
           <div className="pixel text-sm text-white/70">⏱ {fmtSecs((now - run.start) / 1000)}</div>
         </div>
-        <div className="mt-2 flex gap-1">{run.qs.map((_, i) => <i key={i} className="h-2 flex-1" style={{ background: i < run.i || (i === run.i && run.answered) ? '#b45cff' : 'rgba(238,243,247,.15)' }} />)}</div>
+        <div className="mt-2 flex gap-1">{run.qs.map((_, i) => <i key={i} className="h-2 flex-1" style={{ background: i < run.i || (i === run.i && run.answered) ? '#b79cf2' : 'rgba(243,234,215,.15)' }} />)}</div>
       </Box>
       <QuestionCard key={`${run.code}-${run.i}`} q={q} onAnswer={onAnswer} onNext={next} nextLabel={last ? '🏁 FINISH' : 'NEXT ▸'} />
     </div>

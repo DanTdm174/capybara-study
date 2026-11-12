@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { WORLD, VOICE, PALACE } from '../data/theme.js'
-import { bannerFor, questsFor, claimQuest, dueConcepts, isRestless, HERO_BY_ID } from '../lib/engine.js'
+import { bannerFor, questsForSave, claimQuest, dueConcepts, isRestless, HERO_BY_ID, SAVE_KEY } from '../lib/engine.js'
+import { enabledCourses, daysToExam } from '../data/courses.js'
 import { WILDCARDS, WILDCARD_BY_KEY, WILDCARD_STAGES } from '../data/wildcards.js'
 import { bankSize } from '../gen/index.js'
 import { Box, Title, HeroSprite, CritterSprite } from '../components/ui.jsx'
@@ -11,23 +12,16 @@ import { useInstall } from '../lib/install.js'
 export default function Lobby({ save, setSave, go }) {
   const banner = bannerFor(save.daily.date)
   const featured = HERO_BY_ID[banner.featuredHero]
-  const quests = questsFor(save.daily.date)
+  const quests = questsForSave(save)
+  const exams = enabledCourses(save.settings).map((c) => ({ c, days: daysToExam(c) })).filter((x) => x.days != null)
   const due = dueConcepts(save).length
   const [tip] = useState(() => VOICE.studyTips[Math.floor(Math.random() * VOICE.studyTips.length)])
   const total = bankSize()
 
   return (
     <div className="grid gap-4">
-      {save.migratedFromV1 && (
-        <Box tone="nes-gold">
-          <Title>SAVE UPGRADED</Title>
-          <p className="prose-study mt-2">Your old {save.migratedFromV1.xp.toLocaleString()} XP and buffs were cashed in for <b>{save.migratedFromV1.chips.toLocaleString()} bonus {WORLD.currency.name}</b>. Your mastery stats carried over.</p>
-          <button className="btn btn-sm mt-2" onClick={() => setSave((s) => { const { migratedFromV1: _drop, ...rest } = s; return rest })}>GOT IT</button>
-        </Box>
-      )}
-
       <Box>
-        <Title color="#69be28">{WORLD.hubName.toUpperCase()}</Title>
+        <Title color="#8fd45a">{WORLD.hubName.toUpperCase()}</Title>
         <p className="term mt-1 text-xl text-white/70">“{tip}”</p>
         <div className="mt-3 grid gap-2 sm:grid-cols-3">
           <button className="btn btn-lg btn-gold" onClick={() => go('camp')}>🏈 TRAIN</button>
@@ -39,6 +33,11 @@ export default function Lobby({ save, setSave, go }) {
           <button className="btn btn-violet" onClick={() => go('challenge')}>🤝 CHALLENGE A FRIEND</button>
           <button className="btn btn-dark" onClick={() => go('film')}>🎞 FILM ROOM{save.mistakes.some((m) => !m.fixed) ? ` (${save.mistakes.filter((m) => !m.fixed).length})` : ''}</button>
         </div>
+        {exams.length > 0 && (
+          <p className="term mt-3 text-lg text-white/70">
+            {exams.map(({ c, days }) => <span key={c.id} className="mr-4 inline-block">⏳ <span className="text-gold">{days}</span> day{days === 1 ? '' : 's'} to your {c.shortLabel} exam</span>)}
+          </p>
+        )}
         <p className="term mt-3 text-lg text-white/50">The question bank currently holds <span className="text-gold">{total.toLocaleString()}</span> distinct questions, generated on the fly. Memorizing it is not an option. Understanding it is.</p>
       </Box>
 
@@ -47,7 +46,7 @@ export default function Lobby({ save, setSave, go }) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Box tone="nes-rarity-epic">
-          <Title color="#b45cff">TODAY’S BANNER</Title>
+          <Title color="#b79cf2">TODAY’S BANNER</Title>
           <div className="mt-2 flex items-center gap-3">
             {featured && <HeroSprite heroId={featured.id} scale={4} className="bob" />}
             <div>
@@ -58,7 +57,7 @@ export default function Lobby({ save, setSave, go }) {
           </div>
         </Box>
         <Box tone="nes-green">
-          <Title color="#69be28">SPACED REPS</Title>
+          <Title color="#8fd45a">SPACED REPS</Title>
           <p className="term mt-2 text-xl">{due ? <><span className="text-gold">{due}</span> concept{due > 1 ? 's' : ''} due for review today.</> : 'Nothing due. Train to seed your review deck.'}</p>
           <p className="term text-lg text-white/50">Leitner boxes: a miss sends a concept to box 1 (review today); each hit pushes it out to 1, 3, 7, then 16 days.</p>
           <button className="btn btn-sm mt-2" onClick={() => go('camp')} disabled={!due}>REVIEW DUE ▸</button>
@@ -73,10 +72,10 @@ export default function Lobby({ save, setSave, go }) {
             const done = p >= q.goal
             const claimed = save.daily.claimed[q.id]
             return (
-              <div key={q.id} className="flex items-center gap-3 bg-ink px-3 py-2" style={{ boxShadow: '0 0 0 2px rgba(238,243,247,.3)' }}>
+              <div key={q.id} className="flex items-center gap-3 bg-ink px-3 py-2" style={{ boxShadow: '0 0 0 2px rgba(243,234,215,.3)' }}>
                 <div className="min-w-0 flex-1">
                   <div className="term text-xl">{q.text}</div>
-                  <div className="bar mt-1" style={{ height: 8 }}><i style={{ width: `${(100 * p) / q.goal}%`, background: done ? '#69be28' : '#00a3e0' }} /></div>
+                  <div className="bar mt-1" style={{ height: 8 }}><i style={{ width: `${(100 * p) / q.goal}%`, background: done ? '#8fd45a' : '#4cc9c0' }} /></div>
                 </div>
                 <span className="term text-lg text-white/60">{p}/{q.goal}</span>
                 <button className="btn btn-sm btn-gold" disabled={!done || claimed} onClick={() => { sfx.playRarityChime(1); setSave((s) => claimQuest(s, q.id)) }}>
@@ -90,13 +89,13 @@ export default function Lobby({ save, setSave, go }) {
       </Box>
 
       <Box>
-        <Title color="#00a3e0">MEMORY PALACE: {PALACE.venue.toUpperCase()}</Title>
+        <Title color="#4cc9c0">MEMORY PALACE: {PALACE.venue.toUpperCase()}</Title>
         <p className="prose-study mt-2">{PALACE.intro}</p>
         <button className="btn btn-sm btn-blue mt-3" onClick={() => go('playbook')}>WALK THE PALACE ▸</button>
       </Box>
 
       <Box>
-        <Title color="#a5acaf">CAREER STATS</Title>
+        <Title color="#b9b2a3">CAREER STATS</Title>
         <div className="term mt-2 grid grid-cols-2 gap-x-4 text-xl sm:grid-cols-4">
           <div>Answered <span className="text-gold">{save.totals.answered}</span></div>
           <div>Accuracy <span className="text-gold">{save.totals.answered ? Math.round((100 * save.totals.correct) / save.totals.answered) : 0}%</span></div>
@@ -104,7 +103,7 @@ export default function Lobby({ save, setSave, go }) {
           <div>Best streak <span className="text-gold">{save.combo.best}</span></div>
         </div>
         <SaveTools save={save} />
-        <button className="btn btn-sm btn-red mt-3" onClick={() => { if (confirm('Erase ALL progress: heroes, chips and mastery?')) { localStorage.removeItem('ap2027-dopamine-casino:v2'); localStorage.removeItem('ap2027-dopamine-casino:v1'); location.reload() } }}>RESET SAVE</button>
+        <button className="btn btn-sm btn-red mt-3" onClick={() => { if (confirm('Erase ALL progress: heroes, chips and mastery?')) { localStorage.removeItem(SAVE_KEY); location.reload() } }}>RESET SAVE</button>
       </Box>
     </div>
   )
@@ -146,7 +145,7 @@ function SaveTools({ save }) {
         <label className="btn btn-sm btn-dark">⬆ IMPORT SAVE<input type="file" accept="application/json,.json" className="hidden" onChange={onFile} /></label>
       </div>
       <p className="term mt-1 text-base text-white/50">{isNative() ? 'The Mac app keeps its own save, separate from your browser. Export in one, import in the other to carry progress over.' : 'Each browser and the Mac app keep separate saves. Export here and import there to move your progress.'}</p>
-      {err && <p className="term text-lg text-blood">{err}</p>}
+      {err && <p className="term text-lg text-rust">{err}</p>}
     </div>
   )
 }
@@ -160,7 +159,7 @@ function InstallCard() {
       <div className="flex flex-wrap items-center gap-3">
         <span className="text-3xl">📲</span>
         <div className="min-w-0 flex-1">
-          <div className="pixel text-[10px] text-sea">INSTALL AS AN APP</div>
+          <div className="pixel text-[10px] text-spring">INSTALL AS AN APP</div>
           <div className="term text-lg leading-tight text-white/70">
             {inst.canPrompt
               ? 'Get its own icon and window, and keep playing offline.'

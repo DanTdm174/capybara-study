@@ -3,12 +3,13 @@
 // handlers and passed in on the action (rolls/seeds), so StrictMode can't
 // double-roll and every transition is replayable.
 // =============================================================================
-import { UNITS, UNIT_BY_ID } from '../data/units.js'
-import { HEROES, GEAR, BANNERS, UNIT_THEME } from '../data/theme.js'
+import { UNIT_BY_ID } from '../data/units.js'
+import { COURSES, COURSE_BY_ID, enabledCourseIds, enabledUnits } from '../data/courses.js'
+import { HEROES, GEAR, BANNERS, UNIT_THEME, unitElement } from '../data/theme.js'
 import { WILDCARD_BY_KEY, WILDCARD_STAGES } from '../data/wildcards.js'
 
-export const SAVE_KEY = 'ap2027-dopamine-casino:v2'
-const LEGACY_KEY = 'ap2027-dopamine-casino:v1'
+// Its own key: a save from any other game in the same browser is never read or overwritten.
+export const SAVE_KEY = 'capybara-study:v1'
 
 export const HERO_BY_ID = Object.fromEntries(HEROES.map((h) => [h.id, h]))
 export const GEAR_BY_ID = Object.fromEntries(GEAR.map((g) => [g.id, g]))
@@ -52,7 +53,7 @@ export function newSave() {
     combo: { streak: 0, best: 0 },
     daily: { date: '', progress: {}, claimed: {} },
     collectionLog: [], // last 30 pulls
-    settings: { muted: false, subject: 'both', weakness: false, playlistId: '0011C454DC5B4A85', musicSource: 'apple' },
+    settings: { muted: false, courses: [], weakness: false }, // courses: enabled course ids; empty means all
     totals: { answered: 0, correct: 0, bossesBeaten: 0, pulls: 0 },
     wildcards: newWildcards(),
     history: {}, // 'YYYY-MM-DD' -> { a: answered, c: correct } (multiple choice, every mode)
@@ -78,8 +79,6 @@ export function loadSave() {
   try {
     raw = localStorage.getItem(SAVE_KEY)
     if (raw) return mergeSave(JSON.parse(raw))
-    const legacy = localStorage.getItem(LEGACY_KEY)
-    if (legacy) return migrateV1(JSON.parse(legacy))
   } catch {
     // corrupted save or a merge bug: keep a copy before the fresh save overwrites it
     try { if (raw) localStorage.setItem(`${SAVE_KEY}:backup-${Date.now()}`, raw) } catch { /* storage blocked */ }
@@ -87,7 +86,7 @@ export function loadSave() {
   return newSave()
 }
 
-function mergeSave(s) {
+export function mergeSave(s) {
   const d = newSave()
   const heroes = Object.fromEntries(Object.entries(s.heroes || {}).filter(([id]) => HERO_BY_ID[id]).map(([id, h]) => [id, { ...newHero(), ...h, equip: { ...newHero().equip, ...(h.equip || {}) } }]))
   if (!Object.keys(heroes).length) heroes[starter.id] = newHero()
@@ -100,7 +99,7 @@ function mergeSave(s) {
     pity: { ...d.pity, ...(s.pity || {}) },
     combo: { ...d.combo, ...(s.combo || {}) },
     daily: { ...d.daily, ...(s.daily || {}) },
-    settings: { ...d.settings, ...(s.settings || {}) },
+    settings: mergeSettings(s.settings),
     totals: { ...d.totals, ...(s.totals || {}) },
     wildcards: mergeWildcards(s.wildcards),
     history: mergeHistory(s.history),
@@ -108,6 +107,18 @@ function mergeSave(s) {
     frq: mergeFrq(s.frq),
     challenges: Array.isArray(s.challenges) ? s.challenges.filter((c) => c && typeof c.code === 'string' && Number.isFinite(c.score)).slice(0, 30) : [],
   }
+}
+
+/**
+ * Settings from any older save. The single `subject` filter ('both' or one course id)
+ * became a list of enabled course ids; unknown ids are dropped, and an empty list means all.
+ */
+function mergeSettings(old) {
+  const o = old && typeof old === 'object' ? old : {}
+  let courses = Array.isArray(o.courses) ? o.courses.filter((id) => typeof id === 'string') : null
+  if (!courses) courses = typeof o.subject === 'string' && COURSE_BY_ID[o.subject] ? [o.subject] : []
+  courses = [...new Set(courses)].filter((id) => COURSE_BY_ID[id])
+  return { muted: !!o.muted, weakness: !!o.weakness, courses }
 }
 
 const num = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0)
@@ -130,20 +141,6 @@ function mergeWildcards(w) {
   const known = (o) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k]) => WILDCARD_BY_KEY[k]))
   const signed = Object.fromEntries(Object.entries(known(w.signed)).map(([k, v]) => [k, { stage: Math.min(3, Math.max(1, Number(v?.stage) || 1)), at: Number(v?.at) || 0 }]))
   return { signed, seen: known(w.seen), buddy: signed[w.buddy] ? w.buddy : null }
-}
-
-/** v1 -> v2: XP becomes chips (1 chip per 5 XP), buffs are cashed out, mastery stats carry over. */
-export function migrateV1(v1) {
-  const s = newSave()
-  const buffCount = Object.values(v1.buffs || {}).reduce((a, b) => a + (Number(b) || 0), 0)
-  const bonus = Math.round((v1.xp || 0) / 5) + buffCount * 50 + (v1.bossesDefeated || 0) * 25
-  s.chips += bonus
-  s.lifetimeChips += bonus
-  s.unitStats = v1.unitStats || {}
-  s.settings = { ...s.settings, muted: !!v1.settings?.muted, subject: v1.settings?.subject || 'both', weakness: !!v1.settings?.weakness }
-  s.totals.bossesBeaten = v1.bossesDefeated || 0
-  s.migratedFromV1 = { xp: v1.xp || 0, chips: bonus }
-  return s
 }
 
 export function writeSave(save) {
@@ -218,7 +215,8 @@ export function bannerFor(key) {
   return BANNERS[((dayIndex(key) % BANNERS.length) + BANNERS.length) % BANNERS.length]
 }
 
-const QUEST_POOL = [
+// Quests that fit any course. One more per enabled course is generated from the registry.
+const BASE_QUESTS = [
   { id: 'answer20', text: 'Answer 20 questions in Training Camp', stat: 'answered', goal: 20, reward: 150 },
   { id: 'correct15', text: 'Land 15 correct answers', stat: 'correct', goal: 15, reward: 150 },
   { id: 'streak8', text: 'Hit an 8-answer streak', stat: 'bestStreak', goal: 8, reward: 200 },
@@ -227,22 +225,34 @@ const QUEST_POOL = [
   { id: 'pull3', text: 'Pull 3 times at the machine', stat: 'pulls', goal: 3, reward: 120 },
   { id: 'playbook3', text: 'Drill 3 different Playbook concepts', stat: 'drills', goal: 3, reward: 150 },
   { id: 'weak10', text: 'Answer 10 with Weakness Hunter ON', stat: 'weakAnswers', goal: 10, reward: 150 },
-  { id: 'bio10', text: 'Get 10 AP Bio questions right', stat: 'bioCorrect', goal: 10, reward: 150 },
-  { id: 'stats10', text: 'Get 10 AP Stats questions right', stat: 'statsCorrect', goal: 10, reward: 150 },
   { id: 'sign1', text: 'Sign a Wildcard in Training Camp', stat: 'signs', goal: 1, reward: 150 },
-  { id: 'redzone1', text: 'Finish a Red Zone Rush drive', stat: 'redzone', goal: 1, reward: 150 },
-  { id: 'challenge1', text: 'Play a challenge code', stat: 'challenges', goal: 1, reward: 120 },
+  { id: 'redzone1', text: 'Finish a Red Zone Rush drive', stat: 'redzone', goal: 1, reward: 150, needsFrq: true },
+  { id: 'challenge1', text: 'Play a challenge code', stat: 'challenges', goal: 1, reward: 120, needsBuiltin: true },
 ]
+export const courseStat = (courseId) => `correct:${courseId}`
+const courseQuest = (c) => ({ id: `course:${c.id}`, text: `Get 10 ${c.shortLabel} questions right`, stat: courseStat(c.id), goal: 10, reward: 150 })
 
-export function questsFor(key) {
+/** Today's quest pool: the shared quests plus one per course in play. */
+export function questPool(courseIds) {
+  const courses = (courseIds ? courseIds.map((id) => COURSE_BY_ID[id]).filter(Boolean) : COURSES)
+  const hasFrq = courses.some((c) => c.frq.length)
+  const hasBuiltin = courses.some((c) => c.source === 'builtin')
+  const base = BASE_QUESTS.filter((q) => (!q.needsFrq || hasFrq) && (!q.needsBuiltin || hasBuiltin))
+  return [...base.slice(0, 8), ...courses.map(courseQuest), ...base.slice(8)]
+}
+
+/** Three quests for the day, deterministic from the date. `courseIds` defaults to every registered course. */
+export function questsFor(key, courseIds) {
+  const pool = questPool(courseIds)
   const d = dayIndex(key)
-  const n = QUEST_POOL.length
+  const n = pool.length
   const a = ((d % n) + n) % n
   const b = (a + 3 + (d % 3)) % n
   let c = (a + 6 + (d % 2)) % n
   if (c === b) c = (c + 1) % n
-  return [QUEST_POOL[a], QUEST_POOL[b], QUEST_POOL[c]]
+  return [pool[a], pool[b], pool[c]]
 }
+export const questsForSave = (save) => questsFor(save.daily.date, enabledCourseIds(save.settings))
 
 function rollDaily(save, now) {
   const key = todayKey(now)
@@ -354,8 +364,8 @@ export function missRate(st) {
 }
 
 export function unitPool(save) {
-  const { subject, weakness } = save.settings
-  return UNITS.filter((u) => subject === 'both' || u.subject === subject).map((u) => ({
+  const { weakness } = save.settings
+  return enabledUnits(save.settings).map((u) => ({
     unit: u,
     weight: u.weight * (weakness ? 0.25 + 3 * missRate(save.unitStats[u.id]) : 1),
   }))
@@ -399,7 +409,8 @@ function recordAnswer(save, q, correct, now, { weak = false, picked = null } = {
   s = bumpDaily(s, 'answered')
   if (correct) {
     s = bumpDaily(s, 'correct')
-    s = bumpDaily(s, UNIT_BY_ID[q.unitId].subject === 'bio' ? 'bioCorrect' : 'statsCorrect')
+    const courseId = UNIT_BY_ID[q.unitId]?.courseId
+    if (courseId) s = bumpDaily(s, courseStat(courseId))
   }
   if (weak) s = bumpDaily(s, 'weakAnswers')
   return s
@@ -518,7 +529,7 @@ export function bestOnCode(save, code) {
 }
 
 export function claimQuest(save, questId) {
-  const q = questsFor(save.daily.date).find((x) => x.id === questId)
+  const q = questsForSave(save).find((x) => x.id === questId)
   if (!q || save.daily.claimed[questId] || (save.daily.progress[q.stat] || 0) < q.goal) return save
   return { ...save, chips: save.chips + q.reward, lifetimeChips: save.lifetimeChips + q.reward, daily: { ...save.daily, claimed: { ...save.daily.claimed, [questId]: true } } }
 }
@@ -530,6 +541,10 @@ export function bossStats(unitId, level) {
   const L = level - 1
   return { hp: Math.round(105 + 30 * L), atk: Math.round(7 + 1.3 * L), def: Math.round(2 + 0.8 * L) }
 }
+
+/** A hero is at home in half the valley: ×1.2 when the unit's stop on the route matches (or the hero is at home everywhere). */
+export const ELEMENT_BONUS = 1.2
+export const elementBonus = (heroDef, unit) => (heroDef?.element === 'any' || (unit && heroDef?.element === unitElement(unit)) ? ELEMENT_BONUS : 1)
 
 export const MAX_CHARGE = 5
 // Every hero can BRACE: free, deals no damage, halves-plus the next boss hit and blocks drain/flag.
@@ -602,7 +617,7 @@ export function resolveRound(save, f, { correct, fast, rolls }) {
   // ---- hero acts ----
   if (correct) {
     hero.charge = Math.max(0, hero.charge - move.cost)
-    const element = def.element === 'both' || def.element === unit.subject ? 1.2 : 1
+    const element = elementBonus(def, unit)
     const atkEff = stats.atk * (hero.atkBuff > 0 ? 1.4 : 1) * (hero.flagged > 0 ? 0.75 : 1) * element
     const crit = ev.fever || rolls.crit < stats.crit
     ev.crit = crit
@@ -814,6 +829,25 @@ export function scrap(save, gearId) {
   const worn = Object.values(save.heroes).reduce((n, x) => n + (x.equip[g?.slot] === gearId ? 1 : 0), 0)
   if (!g || have - worn < 1) return save
   return { ...save, gear: { ...save.gear, [gearId]: have - 1 }, chips: save.chips + GEAR_SCRAP[g.rarity] }
+}
+
+// ----------------------------------------------------------------------------
+// COURSES COMING AND GOING (courses made on this device can be deleted)
+// ----------------------------------------------------------------------------
+/** Drop everything in a save that points at units which no longer exist. Progress in other courses is untouched. */
+export function pruneSave(save) {
+  const liveKey = (k) => !!UNIT_BY_ID[String(k).split('/')[0]]
+  const keep = (o, ok) => Object.fromEntries(Object.entries(o || {}).filter(([k]) => ok(k)))
+  const signed = keep(save.wildcards.signed, (k) => liveKey(k) && WILDCARD_BY_KEY[k])
+  return {
+    ...save,
+    unitStats: keep(save.unitStats, (k) => UNIT_BY_ID[k]),
+    concepts: keep(save.concepts, liveKey),
+    bosses: keep(save.bosses, (k) => UNIT_BY_ID[k]),
+    mistakes: save.mistakes.filter((m) => UNIT_BY_ID[m.unitId]),
+    wildcards: { signed, seen: keep(save.wildcards.seen, (k) => liveKey(k) && WILDCARD_BY_KEY[k]), buddy: signed[save.wildcards.buddy] ? save.wildcards.buddy : null },
+    settings: { ...save.settings, courses: (save.settings.courses || []).filter((id) => COURSE_BY_ID[id]) },
+  }
 }
 
 export { rollDaily, recordAnswer, bumpDaily, UNIT_BY_ID }

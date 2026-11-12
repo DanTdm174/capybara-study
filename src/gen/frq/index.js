@@ -1,17 +1,19 @@
-// Red Zone Rush template registry + grading helpers. Pure: no Vite, no DOM.
+// Free-response template lookup + grading helpers. Pure: no Vite, no DOM.
+// Templates belong to their course entry (src/data/courses.js, `frq`); a course
+// with none simply has no free response.
 import { makeRng } from '../core.js'
-import STATS from './stats.js'
-import BIO from './bio.js'
+import { frqTemplates } from '../../data/courses.js'
 
-export const FRQ_TEMPLATES = [...STATS, ...BIO]
-export const FRQ_BY_ID = Object.fromEntries(FRQ_TEMPLATES.map((t) => [t.id, t]))
+/** Every template from every registered course (read at call time: courses can be added at runtime). */
+export { frqTemplates }
+export const frqById = (id) => frqTemplates().find((t) => t.id === id) || null
 
 /** Build one free-response question. Same (id, seed) gives the same question. */
 export function makeFrq(id, seed) {
-  const t = FRQ_BY_ID[id]
+  const t = frqById(id)
   if (!t) return null
   const q = t.make(makeRng(seed >>> 0))
-  return { ...q, id: t.id, seed: seed >>> 0, title: t.title, subject: t.subject, unitId: t.unitId, concept: t.concept, minutes: t.minutes }
+  return { ...q, id: t.id, seed: seed >>> 0, title: t.title, courseId: t.courseId, unitId: t.unitId, concept: t.concept, minutes: t.minutes }
 }
 
 /** Parse what a student typed into a number: accepts "0.25", ".25", "25%", "−3.1", "1,200", "≈ 4.2". */
@@ -41,5 +43,18 @@ export function gradeCheck(check, input) {
 
 /** Points available in a question: one per rubric line plus one per auto-check. */
 export const frqPossible = (q) => q.parts.reduce((s, p) => s + p.rubric.length + (p.checks?.length || 0), 0)
+
+/**
+ * Score a written response. `answers[i]` is the text for part i, `checks[i][j]` the typed
+ * value for its j-th auto-check, `marks[i][j]` whether the player ticked rubric line j.
+ * A part with no auto-checks is rubric-only (essay courses): it is scored entirely by the
+ * player, and only if something was actually written for it.
+ */
+export function frqScore(q, { answers, checks, marks }) {
+  const auto = q.parts.reduce((s, p, i) => s + (p.checks || []).filter((c, j) => gradeCheck(c, checks?.[i]?.[j])).length, 0)
+  const attempted = q.parts.map((_, i) => String(answers?.[i] || '').trim().length >= 8 || (checks?.[i] || []).some((v) => String(v || '').trim()))
+  const self = q.parts.reduce((s, p, i) => s + (attempted[i] ? p.rubric.filter((_, j) => marks?.[i]?.[j]).length : 0), 0)
+  return { auto, self, attempted, earned: auto + self, possible: frqPossible(q) }
+}
 
 export { driveResult } from '../../lib/engine.js'

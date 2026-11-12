@@ -52,7 +52,7 @@ export default function Machine({ save, setSave }) {
         setResults(out)
         const tier = TIER[best.rarity]
         sfx.playRarityChime(tier)
-        confetti({ particleCount: [30, 80, 160, 300][tier], spread: [50, 70, 110, 160][tier], origin: { y: 0.4 }, colors: ['#69be28', '#00a3e0', '#ffd23f', '#eef3f7'], shapes: ['square'], zIndex: 9999 })
+        confetti({ particleCount: [30, 80, 160, 300][tier], spread: [50, 70, 110, 160][tier], origin: { y: 0.4 }, colors: ['#8fd45a', '#4cc9c0', '#f6c945', '#f3ead7'], shapes: ['square'], zIndex: 9999 })
       }
     }, 110)
   }
@@ -60,11 +60,11 @@ export default function Machine({ save, setSave }) {
   return (
     <div className="grid gap-4">
       <Box tone="nes-rarity-epic">
-        <Title color="#b45cff">{WORLD.pullName.toUpperCase()}</Title>
+        <Title color="#b79cf2">{WORLD.pullName.toUpperCase()}</Title>
         <div className="term text-xl text-white/70">{banner.name}: {banner.blurb}</div>
         <div className="mt-4 flex justify-center gap-3">
           {reels.map((s, i) => (
-            <div key={i} className="nes nes-dark flex h-24 w-20 items-center justify-center text-5xl sm:w-24" style={{ fontFamily: s === '7' ? 'var(--font-pixel)' : undefined, color: '#e63946' }}>{s}</div>
+            <div key={i} className="nes nes-dark flex h-24 w-20 items-center justify-center text-5xl sm:w-24" style={{ fontFamily: s === '7' ? 'var(--font-pixel)' : undefined, color: '#e8604c' }}>{s}</div>
           ))}
         </div>
         <div className={`pixel mt-4 text-center text-[10px] ${spinning ? 'blink text-gold' : 'text-white/60'}`}>{spinning ? hype : `${WORLD.currency.icon} ${save.chips.toLocaleString()} ${WORLD.currency.name}`}</div>
@@ -75,7 +75,7 @@ export default function Machine({ save, setSave }) {
         <div className="term mt-3 text-center text-lg text-white/60">
           Pity: epic+ in <span className="text-violet">{PITY_EPIC - save.pity.sinceEpic}</span> · mythic in <span className="text-gold">{PITY_MYTHIC - save.pity.sinceMythic}</span> pulls · lifetime pulls {save.pity.total}
         </div>
-        {save.chips < PULL_COST && <p className="term mt-1 text-center text-lg text-blood">Out of chips. Earn more in Training Camp ({WORLD.currency.icon}10 per correct answer, ×2 in fever) or by beating bosses.</p>}
+        {save.chips < PULL_COST && <p className="term mt-1 text-center text-lg text-rust">Out of chips. Earn more in Training Camp ({WORLD.currency.icon}10 per correct answer, ×2 in fever) or by beating bosses.</p>}
       </Box>
 
       {results.length > 0 && (
@@ -113,7 +113,7 @@ function Paytable() {
   return (
     <Box tone="nes-gold">
       <button className="flex w-full items-center justify-between" onClick={() => setOpen((v) => !v)}>
-        <Title>📜 PAYTABLE & RTP (READ ME LIKE AN AP STATS PROBLEM)</Title>
+        <Title>📜 THE ODDS, IN PLAIN NUMBERS</Title>
         <span className="pixel text-gold">{open ? '▾' : '▸'}</span>
       </button>
       {open && (
@@ -148,7 +148,7 @@ function CollectionLog({ save }) {
   if (!save.collectionLog.length) return null
   return (
     <Box>
-      <Title color="#a5acaf">RECENT DROPS</Title>
+      <Title color="#b9b2a3">RECENT DROPS</Title>
       <div className="term mt-2 flex flex-wrap gap-x-4 text-lg">
         {save.collectionLog.slice(0, 15).map((r, i) => (
           <span key={i} style={{ color: RARITY_COLOR[r.rarity] }}>{(r.type === 'hero' ? HERO_BY_ID[r.id] : GEAR_BY_ID[r.id])?.name}</span>

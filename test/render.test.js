@@ -1,0 +1,138 @@
+// Server-render smoke test: every screen is rendered to HTML through Vite (the
+// same module graph the app uses, JSX and glob imports included) with a played-in
+// save. It runs three times: built-in courses only, with the non-exam fixture
+// course added, and with only the fixture course switched on. No screen file or
+// engine file knows the fixture exists.
+import { test, before, after } from 'node:test'
+import assert from 'node:assert/strict'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { createServer } from 'vite'
+import react from '@vitejs/plugin-react'
+import { createElement as h, Suspense } from 'react'
+import { renderToString } from 'react-dom/server'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+let vite
+const mod = (p) => vite.ssrLoadModule(p)
+
+// the few browser globals the screens touch while rendering
+const store = new Map()
+globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) }
+globalThis.window = { location: { hash: '', pathname: '/', search: '', protocol: 'http:' }, addEventListener() {}, removeEventListener() {}, scrollTo() {}, matchMedia: () => ({ matches: false }), navigator: {} }
+globalThis.location = globalThis.window.location
+
+before(async () => {
+  vite = await createServer({ root, configFile: false, logLevel: 'silent', appType: 'custom', plugins: [react()], server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true, include: [] } })
+})
+after(async () => { await vite?.close() })
+
+const noop = () => {}
+const html = (el) => renderToString(h(Suspense, { fallback: null }, el))
+
+/** A save with some of everything: answers, misses, review boxes, a critter, a rival win, written-answer scores. */
+async function playedSave(unitIds) {
+  const E = await mod('/src/lib/engine.js')
+  const G = await mod('/src/gen/index.js')
+  let s = E.rollDaily(E.newSave(), Date.now())
+  let n = 0
+  for (const unitId of unitIds) {
+    for (let i = 0; i < 4; i++) {
+      const q = G.nextQuestion(unitId, { seed: 1000 + n++ })
+      if (!q) continue
+      const correct = i % 3 !== 0
+      s = E.campAnswer(s, q, correct, Date.now() - i * 3600e3, { picked: correct ? q.correctId : q.choices.find((c) => c.id !== q.correctId).id }).save
+      if (correct && q.concept) s = E.signWildcard(s, `${q.unitId}/${q.concept}`, Date.now())
+    }
+  }
+  s = E.frqFinish(s, { templateId: 'frq-stats-binomial', earned: 7, possible: 9, onTime: true }, Date.now()).save
+  s = E.challengeFinish(s, { code: 'AAAA-BBBBB-CCCC', score: 4, count: 5, secs: 61 }, Date.now()).save
+  s = { ...s, gear: { [Object.keys(E.GEAR_BY_ID)[0]]: 2 }, chips: 5000 }
+  return s
+}
+
+async function renderEverything(label, { courses = [] } = {}) {
+  const C = await mod('/src/data/courses.js')
+  const E = await mod('/src/lib/engine.js')
+  const G = await mod('/src/gen/index.js')
+  const T = await mod('/src/data/theme.js')
+  const F = await mod('/src/gen/frq/index.js')
+  const units = C.UNITS.map((u) => u.id)
+  let save = await playedSave(units)
+  save = { ...save, settings: { ...save.settings, courses } }
+  const ctx = { save, setSave: noop, go: noop, seen: new Set(), openStudy: noop, setLocked: noop }
+  const out = {}
+  const screen = async (name, path, props = {}, exportName = 'default') => {
+    const Comp = (await mod(path))[exportName]
+    let text
+    try { text = html(h(Comp, { ...ctx, ...props })) } catch (e) { assert.fail(`${label}: ${name} threw while rendering: ${e.stack}`) }
+    assert.ok(text.length > 200, `${label}: ${name} rendered almost nothing`)
+    assert.ok(!/undefined|NaN|\[object Object\]/.test(text.replace(/<[^>]+>/g, ' ')), `${label}: ${name} shows a broken value: ${(text.replace(/<[^>]+>/g, ' ').match(/.{60}(undefined|NaN|\[object Object\]).{60}/) || [''])[0]}`)
+    out[name] = text
+    return text
+  }
+
+  await screen('App', '/src/App.jsx', {})
+  await screen('Lobby', '/src/screens/Lobby.jsx')
+  await screen('Machine', '/src/screens/Machine.jsx')
+  await screen('Camp', '/src/screens/Camp.jsx')
+  await screen('Arena', '/src/screens/Arena.jsx')
+  await screen('Playbook', '/src/screens/Playbook.jsx')
+  await screen('Binder', '/src/screens/Binder.jsx')
+  await screen('RedZone', '/src/screens/RedZone.jsx')
+  await screen('FilmRoom', '/src/screens/FilmRoom.jsx')
+  await screen('Challenge', '/src/screens/Challenge.jsx')
+  await screen('Roster', '/src/screens/Roster.jsx')
+  // every unit: its chapter page, a question card, and a fight in each phase
+  for (const unitId of units) {
+    await screen(`Playbook ${unitId}`, '/src/screens/Playbook.jsx', { study: { unitId, concept: null, n: 1 } })
+    const q = G.nextQuestion(unitId, { seed: 5 })
+    assert.ok(q, `${label}: ${unitId} has no questions`)
+    await screen(`QuestionCard ${unitId}`, '/src/components/QuestionCard.jsx', { q, onAnswer: noop, onNext: noop }, 'QuestionCard')
+    const f0 = E.startFight(save, unitId, 0.5)
+    await screen(`Fight ${unitId}`, '/src/screens/Arena.jsx', { fight: f0, setFight: noop, onEnd: noop }, 'Fight')
+    const move = E.movesFor(f0.heroId)[0]
+    const f1 = E.resolveRound(save, { ...f0, move, question: q }, { correct: true, fast: true, rolls: { crit: 0.5, telegraph: 0.2 } })
+    await screen(`Fight answered ${unitId}`, '/src/screens/Arena.jsx', { fight: { ...f1, move, question: q, phase: 'answered', pending: 'result' }, setFight: noop, onEnd: noop }, 'Fight')
+    await screen(`FightEnd ${unitId}`, '/src/screens/Arena.jsx', { end: { fight: { ...f1, phase: 'won' }, drop: null, levelUps: 1, rewards: E.fightRewards(f1), heroLevel: 2 }, onDone: noop }, 'FightEnd')
+    assert.ok(T.UNIT_THEME[unitId].boss, `${label}: ${unitId} has no rival`)
+  }
+  // every written-answer template, before and after submitting
+  for (const t of F.frqTemplates()) {
+    const q = F.makeFrq(t.id, 12345)
+    const drive = { q, start: Date.now(), answers: q.parts.map(() => 'A full sentence answer in context.'), checks: q.parts.map((p) => (p.checks || []).map(() => '1')), submittedAt: null, marks: q.parts.map((p) => p.rubric.map(() => true)), result: null }
+    await screen(`Drive ${t.id}`, '/src/screens/RedZone.jsx', { drive, setDrive: noop, onNew: noop }, 'Drive')
+    await screen(`Drive submitted ${t.id}`, '/src/screens/RedZone.jsx', { drive: { ...drive, submittedAt: Date.now() }, setDrive: noop, onNew: noop }, 'Drive')
+  }
+  return out
+}
+
+test('every screen renders with the built-in courses', async () => {
+  const out = await renderEverything('built-in')
+  assert.match(out.Playbook, /AP STATISTICS/)
+  assert.match(out.Playbook, /College Board/, 'the trademark notice shows with the course that carries one')
+  assert.doesNotMatch(out.Lobby + out.Camp + out.Arena + out.Roster + out.Machine + out.Challenge, /College Board/, 'and nowhere as global text')
+})
+
+test('every screen renders with a non-exam fixture course, with no screen or engine changes', async (t) => {
+  const R = await mod('/src/lib/registry.js')
+  const G = await mod('/src/gen/index.js')
+  const GARDEN = (await mod('/test/fixtures/garden/course.js')).default
+  const mods = [(await mod('/test/fixtures/garden/gen/garden-1.js')).default, (await mod('/test/fixtures/garden/gen/garden-2.js')).default]
+  R.installCourse(GARDEN, { source: 'builtin', modules: mods })
+  G.setUnitGenerators(mods)
+  t.after(() => { G.removeUnits(['garden-1', 'garden-2']); R.uninstallCourse('garden') })
+
+  const all = await renderEverything('with fixture')
+  for (const name of ['Camp', 'Arena', 'Playbook', 'Binder', 'FilmRoom', 'Challenge']) assert.match(all[name], /Garden|GARDEN/, `${name} does not show the fixture course`)
+  assert.match(all.Playbook, /KITCHEN GARDEN BASICS/)
+  assert.match(all['Playbook garden-2'], /SEEDS AND SEASONS/)
+  // the fixture course carries no notice, so its section shows none
+  const gardenSection = all.Playbook.slice(all.Playbook.indexOf('KITCHEN GARDEN BASICS'))
+  assert.doesNotMatch(gardenSection, /College Board|trademark/i)
+
+  const only = await renderEverything('fixture only', { courses: ['garden'] })
+  assert.match(only.Arena, /KITCHEN GARDEN BASICS/)
+  assert.doesNotMatch(only.Arena, /AP STATISTICS|AP BIOLOGY/, 'courses that are switched off stay out of the rival board')
+  assert.match(only.RedZone, /None of the courses you have switched on include written-answer questions/)
+})

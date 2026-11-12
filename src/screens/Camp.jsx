@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import confetti from 'canvas-confetti'
-import { UNITS, UNIT_BY_ID } from '../data/units.js'
+import { UNIT_BY_ID } from '../data/units.js'
+import { enabledUnits, enabledCourseIds } from '../data/courses.js'
 import { WORLD, VOICE } from '../data/theme.js'
 import { nextQuestion, ALL_CONCEPTS } from '../gen/index.js'
 import { campAnswer, pickUnit, dueConcepts, FEVER_AT, HERO_BY_ID, canEncounter, signWildcard, evolutions, ENCOUNTER_P, SIGN_STREAK, SIGN_BONUS, EVOLVE_BONUS } from '../lib/engine.js'
 import { WILDCARD_BY_KEY, WILDCARD_STAGES } from '../data/wildcards.js'
-import { Box, Title, HeroSprite, Floaters, CritterSprite } from '../components/ui.jsx'
+import { Box, Title, HeroSprite, Floaters, CritterSprite, CourseToggles, UnitSelect } from '../components/ui.jsx'
 import { useFloaters } from '../components/ui-kit.js'
 import { QuestionCard } from '../components/QuestionCard.jsx'
 import * as sfx from '../lib/audio.js'
@@ -25,8 +26,10 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
   useEffect(() => { setLocked(!!encounter); return () => setLocked(false) }, [encounter, setLocked])
   const set = (k, v) => setSave((s) => ({ ...s, settings: { ...s.settings, [k]: v } }))
   const due = dueConcepts(save)
-  // concepts never answered yet, limited to the current subject filter
-  const fresh = ALL_CONCEPTS.filter((k) => !save.concepts[k] && (save.settings.subject === 'both' || k.startsWith(save.settings.subject)))
+  // concepts never answered yet, limited to the courses that are switched on
+  const units = enabledUnits(save.settings)
+  const unitIds = new Set(units.map((u) => u.id))
+  const fresh = ALL_CONCEPTS.filter((k) => !save.concepts[k] && unitIds.has(k.split('/')[0]))
 
   const draw = (m = mode, enc = encounter) => {
     let unitId
@@ -39,7 +42,10 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
       ;[unitId, concept] = fresh[Math.floor(Math.random() * fresh.length)].split('/')
     } else if (UNIT_BY_ID[m]) unitId = m
     else unitId = pickUnit(save, Math.random())
-    setQ(nextQuestion(unitId, { seen, concept }))
+    let next = nextQuestion(unitId, { seen, concept })
+    // a unit can be empty (a course still being written): fall back to any enabled unit that has questions
+    for (let i = 0; !next && i < units.length; i++) next = nextQuestion(units[i].id, { seen })
+    setQ(next)
     setGolden(Math.random() < GOLDEN_P)
     setBanner(null)
     setMoment(null)
@@ -57,7 +63,7 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
         if (enc.got >= SIGN_STREAK) {
           s = signWildcard(s, enc.key, now)
           setTimeout(() => { sfx.playVictory(); setMoment({ kind: 'signed', key: enc.key, stage: s.wildcards.signed[enc.key].stage }) }, 250)
-          confetti({ particleCount: 120, spread: 100, colors: ['#b45cff', '#ffd23f', '#fff'], shapes: ['square'], zIndex: 9999 })
+          confetti({ particleCount: 120, spread: 100, colors: ['#b79cf2', '#f6c945', '#fff'], shapes: ['square'], zIndex: 9999 })
           enc = null
         }
       } else if (!correct) {
@@ -72,11 +78,11 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
     setSave(s)
     if (correct) {
       sfx.playHit(gain.fever)
-      pushFloat(`+${gain.chips} ${WORLD.currency.icon}`, '#ffd23f', '20%')
-      setTimeout(() => pushFloat(`+${gain.xp} XP`, '#00a3e0', '35%'), 150)
+      pushFloat(`+${gain.chips} ${WORLD.currency.icon}`, '#f6c945', '20%')
+      setTimeout(() => pushFloat(`+${gain.xp} XP`, '#4cc9c0', '35%'), 150)
       if (gain.streak === FEVER_AT) { sfx.playFever(); setBanner(VOICE.streak[Math.floor(Math.random() * VOICE.streak.length)]) }
       if (gain.fever) confetti({ particleCount: 30, spread: 50, shapes: ['square'], origin: { y: 0.5 }, zIndex: 9999 })
-      if (golden) confetti({ particleCount: 160, spread: 120, colors: ['#ffd23f', '#fff'], shapes: ['square'], zIndex: 9999 })
+      if (golden) confetti({ particleCount: 160, spread: 120, colors: ['#f6c945', '#fff'], shapes: ['square'], zIndex: 9999 })
     } else {
       sfx.playMiss()
     }
@@ -95,7 +101,7 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
         <div className="flex flex-wrap items-center gap-3">
           <HeroSprite heroId={save.activeHero} scale={4} attacking={!!q && fever} className="bob" />
           <div className="min-w-0 flex-1">
-            <Title color="#69be28">{WORLD.trainingName.toUpperCase()}</Title>
+            <Title color="#8fd45a">{WORLD.trainingName.toUpperCase()}</Title>
             <div className="term text-xl text-white/70">Every correct rep earns {WORLD.currency.icon}10 + 25 hero XP. Hit {FEVER_AT} in a row for <span className="text-gold">FEVER ×2</span>.</div>
           </div>
           <div className="text-right">
@@ -108,17 +114,12 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
           <button className={`btn btn-sm ${mode === 'due' ? 'btn-gold' : 'btn-dark'}`} disabled={!due.length} onClick={() => { setMode('due'); draw('due') }}>🗂 Due reviews ({due.length})</button>
           <button className={`btn btn-sm ${mode === 'new' ? 'btn-gold' : 'btn-dark'}`} disabled={!fresh.length} onClick={() => { setMode('new'); draw('new') }} title="Concepts you haven't answered yet; each one enters the review boxes after its first rep">🆕 New ({fresh.length})</button>
           <button className={`btn btn-sm ${save.settings.weakness ? 'btn-red' : 'btn-dark'}`} onClick={() => set('weakness', !save.settings.weakness)} title="Boost units you miss most">🎯 Weakness {save.settings.weakness ? 'ON' : 'OFF'}</button>
-          {['both', 'stats', 'bio'].map((s) => (
-            <button key={s} className={`btn btn-sm ${save.settings.subject === s ? 'btn-blue' : 'btn-dark'}`} onClick={() => set('subject', s)}>{s === 'both' ? 'Stats+Bio' : s === 'stats' ? 'Stats' : 'Bio'}</button>
-          ))}
         </div>
-        <select className="term mt-2 w-full bg-ink px-2 py-1 text-lg" style={{ boxShadow: '0 0 0 3px #eef3f7' }} value={UNIT_BY_ID[mode] ? mode : ''} onChange={(e) => { const m = e.target.value || 'auto'; setMode(m); draw(m) }}>
-          <option value="">Or lock one unit…</option>
-          {UNITS.map((u) => <option key={u.id} value={u.id}>{u.subject === 'stats' ? 'Stats' : 'Bio'} U{u.num}: {u.name}</option>)}
-        </select>
+        <div className="mt-2"><CourseToggles enabledIds={enabledCourseIds(save.settings)} onChange={(ids) => set('courses', ids)} /></div>
+        <UnitSelect className="mt-2 w-full" units={units} value={UNIT_BY_ID[mode] ? mode : ''} placeholder="Or lock one unit…" onChange={(v) => { const m = v || 'auto'; setMode(m); draw(m) }} />
       </Box>
 
-      {banner && <div className="pixel pop text-center text-sm text-gold" style={{ textShadow: '3px 3px 0 #05070f' }}>{banner}</div>}
+      {banner && <div className="pixel pop text-center text-sm text-gold" style={{ textShadow: '3px 3px 0 #0e1a18' }}>{banner}</div>}
 
       {moment && <Moment moment={moment} onBinder={() => go('binder')} />}
 

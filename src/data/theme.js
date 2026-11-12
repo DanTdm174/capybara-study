@@ -4,10 +4,14 @@
 // Extra keys beyond the agreed shape: UNIT_THEME[*].hawkBreaks / casinoBreaks
 // (the mandatory "where the analogy fails" line for each lens).
 
+// The one place the product name lives in the web app. (The Mac wrapper reads
+// `productName` from package.json; index.html and the manifest repeat it.)
+export const APP_NAME = "Capybara Study"
+
 export const PALETTE = {
   navy: "#002244",
-  action: "#69BE28",
-  wolf: "#A5ACAF",
+  action: "#8fd45a",
+  wolf: "#b9b2a3",
   ink: "#0B0F1A",
   chalk: "#F8F8F8",
   jackpot: "#FCC000",
@@ -19,7 +23,7 @@ export const PALETTE = {
 
 export const WORLD = {
   title: "DOPAMINE CASINO: LEGEND OF THE 12s",
-  tagline: "Pull heroes. Read the paytable. Out-study thirteen bosses before May 2027.",
+  tagline: "A calm place to study anything. Short reps, spaced review, friendly rivals.",
   hubName: "The Lumen Lobby",
   currency: { name: "Hawk Chips", icon: "🪙" },
   pullName: "The Blue Friday Reel",
@@ -125,6 +129,14 @@ export const PALACE = {
     },
   ],
 }
+
+/** The memory-palace stop for a unit ({ locus, walk, image }), or null if its course has none written. */
+export const routeStop = (unit) => PALACE.route.find((r) => r.unitId === unit?.id) || null
+
+// Each unit sits in one half of the valley, by its position in its course. Heroes
+// are at home in one half (or both): the engine gives them a small bonus there.
+export const ELEMENTS = ["warm", "cool"]
+export const unitElement = (unit) => ELEMENTS[(unit?.index || 0) % ELEMENTS.length]
 
 export const UNIT_THEME = {
   "stats-1": {
@@ -474,8 +486,8 @@ export const HEROES = [
     position: "K",
     role: "support",
     rarity: "common",
-    element: "both",
-    palette: ["#002244", "#69BE28", "#F2C9A0"],
+    element: "any",
+    palette: ["#002244", "#8fd45a", "#F2C9A0"],
     bio: "Nobody notices the kicker until the clock hits zero. Kip has made peace with that and with the Seattle wind.",
     moves: [
       { id: "chip-shot", name: "Chip Shot", cost: 0, kind: "attack", desc: "A small, reliable basic hit." },
@@ -489,8 +501,8 @@ export const HEROES = [
     position: "OL",
     role: "tank",
     rarity: "common",
-    element: "bio",
-    palette: ["#A5ACAF", "#002244", "#8D5524"],
+    element: "cool",
+    palette: ["#b9b2a3", "#002244", "#8D5524"],
     bio: "A left tackle built like an old-growth cedar. He has never touched the ball and has never once complained.",
     moves: [
       { id: "pancake", name: "Pancake Block", cost: 0, kind: "attack", desc: "A sturdy basic hit." },
@@ -504,8 +516,8 @@ export const HEROES = [
     position: "WR",
     role: "trickster",
     rarity: "common",
-    element: "stats",
-    palette: ["#69BE28", "#002244", "#C68642"],
+    element: "warm",
+    palette: ["#8fd45a", "#002244", "#C68642"],
     bio: "Lines up in the slot, plays the slots, and can recite a paytable faster than a route tree.",
     moves: [
       { id: "quick-slant", name: "Quick Slant", cost: 0, kind: "attack", desc: "A fast basic hit." },
@@ -519,8 +531,8 @@ export const HEROES = [
     position: "S",
     role: "tank",
     rarity: "rare",
-    element: "stats",
-    palette: ["#002244", "#A5ACAF", "#3B2F2F"],
+    element: "warm",
+    palette: ["#002244", "#b9b2a3", "#3B2F2F"],
     bio: "Last line of a secondary that plays like a Legion. Reads the whole field, then arrives all at once.",
     moves: [
       { id: "thump", name: "Enforcer Thump", cost: 0, kind: "attack", desc: "A solid basic hit." },
@@ -534,7 +546,7 @@ export const HEROES = [
     position: "CB",
     role: "trickster",
     rarity: "rare",
-    element: "bio",
+    element: "cool",
     palette: ["#3CBCFC", "#002244", "#F8F8F8"],
     bio: "A corner who lives on an island and talks the entire time. Knows your route before you do.",
     moves: [
@@ -549,8 +561,8 @@ export const HEROES = [
     position: "RB",
     role: "striker",
     rarity: "epic",
-    element: "bio",
-    palette: ["#002244", "#69BE28", "#6B4423"],
+    element: "cool",
+    palette: ["#002244", "#8fd45a", "#6B4423"],
     bio: "A power back who runs in full Beast Mode style: through you, not around you. The stands shake when he gets loose.",
     moves: [
       { id: "stiff-arm", name: "Stiff Arm", cost: 0, kind: "attack", desc: "A hard basic hit." },
@@ -564,8 +576,8 @@ export const HEROES = [
     position: "QB",
     role: "support",
     rarity: "epic",
-    element: "stats",
-    palette: ["#F8F8F8", "#69BE28", "#E0AC69"],
+    element: "warm",
+    palette: ["#F8F8F8", "#8fd45a", "#E0AC69"],
     bio: "Reads a defense like a probability table and never panics with the clock running.",
     moves: [
       { id: "check-down", name: "Check-Down", cost: 0, kind: "attack", desc: "A safe basic hit." },
@@ -579,8 +591,8 @@ export const HEROES = [
     position: "12th",
     role: "support",
     rarity: "mythic",
-    element: "both",
-    palette: ["#69BE28", "#FCC000", "#002244"],
+    element: "any",
+    palette: ["#8fd45a", "#FCC000", "#002244"],
     bio: "Not on the roster, never off the field. Carries a drum, a flag, and the voice of everyone in the building.",
     moves: [
       { id: "sea-hawks", name: "Call and Response", cost: 0, kind: "attack", desc: "A basic hit, as loud as the building." },

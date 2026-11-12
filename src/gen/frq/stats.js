@@ -13,7 +13,6 @@ const pctC = (C) => `${Math.round(C * 100)}%`
 // ---------------------------------------------------------------------------
 const tInterval = {
   id: 'frq-stats-t-interval',
-  subject: 'stats',
   unitId: 'stats-4',
   concept: 'one-sample-t-interval',
   title: 'Estimate a mean (one-sample t interval)',
@@ -92,7 +91,6 @@ const TWO_PROP = [
 ]
 const twoPropTest = {
   id: 'frq-stats-two-prop-test',
-  subject: 'stats',
   unitId: 'stats-3',
   concept: 'two-prop-inference',
   title: 'Compare two treatments (two-proportion z test)',
@@ -174,7 +172,6 @@ const REG = [
 ]
 const regression = {
   id: 'frq-stats-regression',
-  subject: 'stats',
   unitId: 'stats-5',
   concept: 'slope-intercept-meaning',
   title: 'Read a regression line',
@@ -242,7 +239,6 @@ const DESIGN = [
 ]
 const design = {
   id: 'frq-stats-design',
-  subject: 'stats',
   unitId: 'stats-1',
   concept: 'experimental-design',
   title: 'Design an experiment',
@@ -301,7 +297,6 @@ const BINOM = [
 const binomPmf = (n, p, k) => choose(n, k) * p ** k * (1 - p) ** (n - k)
 const binomial = {
   id: 'frq-stats-binomial',
-  subject: 'stats',
   unitId: 'stats-2',
   concept: 'binomial',
   title: 'Count successes (binomial)',

@@ -2,7 +2,7 @@
 // question whose auto-checked numbers match an independent recomputation.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { FRQ_TEMPLATES, makeFrq, gradeCheck, parseNumber, frqPossible, driveResult } from '../src/gen/frq/index.js'
+import { frqTemplates, makeFrq, gradeCheck, parseNumber, frqPossible, frqScore, driveResult } from '../src/gen/frq/index.js'
 import { CODON_TABLE } from '../src/gen/units/bio-6.js'
 import { fmt, choose } from '../src/gen/core.js'
 
@@ -11,7 +11,8 @@ const BAD = /NaN|undefined|Infinity|\[object|\bnull\b(?! hypothesis)/
 const strings = (q) => [q.stem, ...(q.table ? q.table.rows.flat().concat(q.table.head) : []), ...q.parts.flatMap((p) => [p.prompt, p.model, ...p.rubric, ...(p.checks || []).map((c) => c.label)])]
 
 test('every template, many seeds: complete, clean, and its own key passes its checks', () => {
-  for (const t of FRQ_TEMPLATES) {
+  assert.ok(frqTemplates().length >= 10)
+  for (const t of frqTemplates()) {
     const stems = new Set()
     for (let seed = 1; seed <= SEEDS; seed++) {
       const q = makeFrq(t.id, seed * 7919)
@@ -135,4 +136,22 @@ test('prompts agree with their own data and rubric', () => {
     const hw = makeFrq('frq-bio-hardy-weinberg', seed)
     assert.ok(!/\d+ banded snails/.test(hw.stem))
   }
+})
+
+test('rubric-only parts (essay courses) are scored by the player alone', () => {
+  // no auto-checks anywhere: the shape a course without numeric answers would use
+  const essay = {
+    parts: [
+      { prompt: 'Explain the cause.', model: 'A model answer.', rubric: ['Names the cause', 'Gives evidence'] },
+      { prompt: 'Explain the effect.', model: 'Another model answer.', rubric: ['Names the effect'] },
+    ],
+  }
+  assert.equal(frqPossible(essay), 3)
+  const marks = [[true, true], [true]]
+  // part (b) was left blank, so its ticked rubric line earns nothing
+  const s = frqScore(essay, { answers: ['The cause was a long drought.', ''], checks: [[], []], marks })
+  assert.deepEqual([s.auto, s.self, s.earned, s.possible], [0, 2, 2, 3])
+  assert.deepEqual(s.attempted, [true, false])
+  const full = frqScore(essay, { answers: ['The cause was a long drought.', 'Harvests failed that year.'], checks: [[], []], marks })
+  assert.equal(full.earned, 3)
 })

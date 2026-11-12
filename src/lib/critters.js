@@ -13,6 +13,20 @@ const BODY = { 1: { w: 10, h: 10 }, 2: { w: 14, h: 13 }, 3: { w: 16, h: 15 } }
 
 const cache = new Map()
 
+// ---------------------------------------------------------------------------
+// Names for critters nobody hand-named (courses made on this device, new units).
+// Built from the concept key, so the same concept always gets the same name.
+// ---------------------------------------------------------------------------
+const NAME_A = ['Moss', 'Pebble', 'Reed', 'Fern', 'Mist', 'Steam', 'Clover', 'Dew', 'Willow', 'Bamboo', 'Lotus', 'Plum', 'Maple', 'Cedar', 'Ember', 'Brook', 'Thistle', 'Acorn', 'Lichen', 'Sedge', 'Puddle', 'Drizzle', 'Petal', 'Bramble']
+const NAME_B = ['newt', 'wren', 'vole', 'toad', 'finch', 'snail', 'loach', 'moth', 'shrew', 'crab', 'heron', 'koi', 'pika', 'gecko', 'bunting', 'minnow', 'beetle', 'lark', 'mole', 'skink', 'robin', 'otter', 'hare', 'duckling']
+/** `taken`: names already in use; a clash gets the next free numeral. */
+export function critterName(key, taken = new Set()) {
+  const rng = makeRng(parseInt(hash(`name:${key}`), 36) >>> 0)
+  const base = `${rng.pick(NAME_A)}${rng.pick(NAME_B)}`
+  if (!taken.has(base)) return base
+  for (let n = 2; ; n++) if (!taken.has(`${base} ${n}`)) return `${base} ${n}`
+}
+
 export function critterSprite(key, stage = 1) {
   const ck = `${key}#${stage}`
   if (cache.has(ck)) return cache.get(ck)
@@ -24,7 +38,7 @@ export function critterSprite(key, stage = 1) {
 /** All-dark version for Wildcards you have not met yet. */
 export function silhouette(key) {
   const { rows } = critterSprite(key, 1)
-  return { rows, palette: ['#0b1a33', '#1b2a4a', '#1b2a4a', '#1b2a4a', '#1b2a4a', '#1b2a4a'] }
+  return { rows, palette: ['#17302c', '#254640', '#254640', '#254640', '#254640', '#254640'] }
 }
 
 function draw(key, stage) {
@@ -108,18 +122,18 @@ function draw(key, stage) {
 // ---------------------------------------------------------------------------
 function paletteFor(key, seed, stage) {
   const unitId = key.split('/')[0]
-  const base = UNIT_BY_ID[unitId]?.color || '#69be28'
+  const base = UNIT_BY_ID[unitId]?.color || '#8fd45a'
   const [hh, s, l] = hexToHsl(base)
   const shift = ((seed % 61) - 30) // ±30 degrees
   const hue = (hh + shift + 360) % 360
   const sat = Math.min(0.95, s + (stage === 3 ? 0.08 : 0))
   return [
-    '#0b0b14',
+    '#1b130f',
     hslToHex(hue, sat, Math.max(0.35, Math.min(0.62, l))),
     hslToHex(hue, sat, Math.max(0.18, l - 0.22)),
     hslToHex(hue, Math.max(0.2, sat - 0.25), Math.min(0.9, l + 0.22)),
     '#ffffff',
-    '#ffd23f',
+    '#f6c945',
   ]
 }
 

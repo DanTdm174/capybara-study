@@ -36,12 +36,12 @@ export default function Roster({ save, setSave }) {
           <div className="flex flex-wrap items-start gap-4">
             <div style={{ filter: h ? 'none' : 'brightness(0) opacity(.5)' }}><HeroSprite heroId={def.id} scale={7} className="bob" /></div>
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2"><RarityTag rarity={def.rarity} /><span className="pixel text-[9px] text-white/60">{def.position} · {def.role.toUpperCase()} · {def.element === 'both' ? 'STATS+BIO' : def.element.toUpperCase()} ELEMENT</span></div>
-              <Title className="mt-2" color="#eef3f7">{def.name} {h && <span className="text-gold">{'★'.repeat(h.stars)}{'☆'.repeat(MAX_STARS - h.stars)}</span>}</Title>
+              <div className="flex flex-wrap items-center gap-2"><RarityTag rarity={def.rarity} /><span className="pixel text-[9px] text-white/60">{def.position} · {def.role.toUpperCase()} · AT HOME: {def.element === 'any' ? 'EVERYWHERE' : `${def.element.toUpperCase()} SIDE`}</span></div>
+              <Title className="mt-2" color="#f3ead7">{def.name} {h && <span className="text-gold">{'★'.repeat(h.stars)}{'☆'.repeat(MAX_STARS - h.stars)}</span>}</Title>
               <p className="prose-study mt-1">{def.bio}</p>
               {h ? (
                 <>
-                  <Bar value={h.xp} max={xpToNext(h.level)} color="#00a3e0" label={`LV ${h.level} XP`} className="mt-2" />
+                  <Bar value={h.xp} max={xpToNext(h.level)} color="#4cc9c0" label={`LV ${h.level} XP`} className="mt-2" />
                   <div className="term mt-2 grid grid-cols-2 text-xl sm:grid-cols-5">
                     <span>ATK <b className="text-gold">{st.atk}</b></span><span>DEF <b className="text-gold">{st.def}</b></span><span>HP <b className="text-gold">{st.hp}</b></span><span>CRIT <b className="text-gold">{Math.round(st.crit * 100)}%</b></span><span>PWR <b className="text-gold">{power(save, sel)}</b></span>
                   </div>
@@ -52,8 +52,8 @@ export default function Roster({ save, setSave }) {
           </div>
           <div className="mt-3 grid gap-2 sm:grid-cols-3">
             {def.moves.map((m) => (
-              <div key={m.id} className="bg-ink p-2" style={{ boxShadow: '0 0 0 2px rgba(238,243,247,.4)' }}>
-                <div className="pixel text-[9px]">{m.name} <span className="text-sea">{'◆'.repeat(m.cost) || 'FREE'}</span></div>
+              <div key={m.id} className="bg-ink p-2" style={{ boxShadow: '0 0 0 2px rgba(243,234,215,.4)' }}>
+                <div className="pixel text-[9px]">{m.name} <span className="text-spring">{'◆'.repeat(m.cost) || 'FREE'}</span></div>
                 <div className="term text-lg leading-tight text-white/70">{m.kind.toUpperCase()}: {m.desc}</div>
               </div>
             ))}
@@ -65,7 +65,7 @@ export default function Roster({ save, setSave }) {
                 {SLOTS.map((slot) => {
                   const g = h.equip[slot] && GEAR_BY_ID[h.equip[slot]]
                   return (
-                    <div key={slot} className="bg-ink p-2 text-center" style={{ boxShadow: `0 0 0 2px ${g ? RARITY_COLOR[g.rarity] : 'rgba(238,243,247,.3)'}` }}>
+                    <div key={slot} className="bg-ink p-2 text-center" style={{ boxShadow: `0 0 0 2px ${g ? RARITY_COLOR[g.rarity] : 'rgba(243,234,215,.3)'}` }}>
                       <Icon name={slot} rarity={g?.rarity || 'common'} scale={3} />
                       <div className="pixel mt-1 text-[8px]">{g ? g.name : `no ${slot}`}</div>
                       {g && <div className="term text-base text-gold">+{g.value} {STAT_LABEL[g.stat]}</div>}
@@ -80,7 +80,7 @@ export default function Roster({ save, setSave }) {
       )}
 
       <Box>
-        <Title color="#a5acaf">🎒 GEAR LOCKER</Title>
+        <Title color="#b9b2a3">🎒 GEAR LOCKER</Title>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
           {GEAR.filter((g) => save.gear[g.id]).sort((a, b) => ['mythic', 'epic', 'rare', 'common'].indexOf(a.rarity) - ['mythic', 'epic', 'rare', 'common'].indexOf(b.rarity)).map((g) => {
             const worn = Object.values(save.heroes).filter((x) => x.equip[g.slot] === g.id).length

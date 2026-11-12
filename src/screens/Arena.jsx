@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import confetti from 'canvas-confetti'
-import { UNITS, UNIT_BY_ID } from '../data/units.js'
+import { UNIT_BY_ID } from '../data/units.js'
+import { enabledCourses, unitTag } from '../data/courses.js'
 import { UNIT_THEME, VOICE, WORLD } from '../data/theme.js'
 import { nextQuestion } from '../gen/index.js'
 import {
   startFight, resolveRound, finishFight, recordAnswer, heroStats, power, fightRewards,
-  HERO_BY_ID, GEAR_BY_ID, MAX_CHARGE, DRILL_SECONDS, movesFor, buddyAssist,
+  HERO_BY_ID, GEAR_BY_ID, MAX_CHARGE, DRILL_SECONDS, movesFor, buddyAssist, elementBonus,
 } from '../lib/engine.js'
 import { WILDCARD_BY_KEY, WILDCARD_STAGES } from '../data/wildcards.js'
 import { Box, Title, HeroSprite, BossSprite, Bar, RarityTag, CritterSprite } from '../components/ui.jsx'
@@ -34,7 +35,7 @@ export default function Arena({ save, setSave, seen, setLocked }) {
   return (
     <div className="grid gap-4">
       <Box>
-        <Title color="#e63946">{WORLD.fightName.toUpperCase()}</Title>
+        <Title color="#e8604c">{WORLD.fightName.toUpperCase()}</Title>
         <p className="prose-study mt-1">Each boss guards one unit, and its level rises every time you beat it. Every turn you pick a move, then answer a question to land it. Read the boss’s <b>telegraph</b>, its next attack, and play around it: guard the big hits, spend charges before a drain, and break shields with heavy moves.</p>
         <p className="term mt-1 text-lg text-white/60">Your power: <span className="text-gold">{hp}</span>. Level heroes in Training Camp and pull gear at the Reel.</p>
         {save.wildcards.buddy && save.wildcards.signed[save.wildcards.buddy] ? (
@@ -46,8 +47,11 @@ export default function Arena({ save, setSave, seen, setLocked }) {
           <div className="term mt-1 text-lg text-white/50">No sideline buddy yet. Sign a Wildcard in Training Camp and it assists every move you land.</div>
         )}
       </Box>
+      {enabledCourses(save.settings).map((course) => (
+      <div key={course.id}>
+      <Title color={course.color} className="mb-2 text-[11px]">{course.name.toUpperCase()}</Title>
       <div className="grid gap-3 sm:grid-cols-2">
-        {UNITS.filter((u) => save.settings.subject === 'both' || u.subject === save.settings.subject).map((u) => {
+        {course.units.map((u) => {
           const t = UNIT_THEME[u.id]
           const b = save.bosses[u.id] || { level: 1, wins: 0 }
           const rec = Math.max(1, 2 * b.level - 1) // from fight simulations: ~85% win rate at 75% accuracy
@@ -57,25 +61,27 @@ export default function Arena({ save, setSave, seen, setLocked }) {
               <BossSprite unitId={u.id} scale={3} />
               <div className="min-w-0 flex-1">
                 <div className="pixel text-[9px] leading-snug" style={{ color: t.bossColor }}>{t.boss}</div>
-                <div className="term text-lg leading-tight text-white/60">{u.subject === 'stats' ? 'Stats' : 'Bio'} U{u.num} · {t.arena}</div>
-                <div className="term text-lg leading-tight">LV {b.level} · wins {b.wins} · <span className={myLv >= rec ? 'text-hawk' : 'text-blood'}>rec. hero LV {rec}</span></div>
+                <div className="term text-lg leading-tight text-white/60">{unitTag(u)} · {t.arena}</div>
+                <div className="term text-lg leading-tight">LV {b.level} · wins {b.wins} · <span className={myLv >= rec ? 'text-moss' : 'text-rust'}>rec. hero LV {rec}</span></div>
               </div>
             </button>
           )
         })}
       </div>
+      </div>
+      ))}
     </div>
   )
 }
 
-function Fight({ save, setSave, seen, fight: f, setFight, onEnd }) {
+export function Fight({ save, setSave, seen, fight: f, setFight, onEnd }) {
   const unit = UNIT_BY_ID[f.unitId]
   const t = UNIT_THEME[f.unitId]
   const hero = HERO_BY_ID[f.heroId]
   const stats = heroStats(save, f.heroId)
   const tele = t.telegraphs[f.telegraph]
   const [anim, setAnim] = useState(null) // 'hit' | 'hurt'
-  const [taunt] = useState(() => t.taunt[Math.floor(Math.random() * t.taunt.length)])
+  const [taunt] = useState(() => { const x = t.taunt[Math.floor(Math.random() * t.taunt.length)]; return typeof x === 'string' ? { wrong: x, right: null } : x })
   const [fast, setFast] = useState(false)
 
   const chooseMove = (move) => {
@@ -102,7 +108,7 @@ function Fight({ save, setSave, seen, fight: f, setFight, onEnd }) {
       const done = { ...f, phase: outcome }
       const r = finishFight(save, done, Math.random(), Math.random())
       setSave(r.save)
-      if (outcome === 'won') { sfx.playVictory(); confetti({ particleCount: 300, spread: 160, shapes: ['square'], colors: ['#69be28', '#00a3e0', '#ffd23f'], zIndex: 9999 }) }
+      if (outcome === 'won') { sfx.playVictory(); confetti({ particleCount: 300, spread: 160, shapes: ['square'], colors: ['#8fd45a', '#4cc9c0', '#f6c945'], zIndex: 9999 }) }
       onEnd({ fight: done, drop: r.drop, levelUps: r.levelUps, rewards: outcome === 'won' ? fightRewards(done) : null, heroLevel: r.save.heroes[f.heroId].level })
       return
     }
@@ -114,16 +120,16 @@ function Fight({ save, setSave, seen, fight: f, setFight, onEnd }) {
   return (
     <div className="grid gap-4">
       {/* ===== battlefield ===== */}
-      <div className={`nes nes-dark p-3 ${anim === 'hurt' ? 'shake' : ''}`} style={{ background: `linear-gradient(#05070f 0 60%, #13284d 60% 100%)` }}>
+      <div className={`nes nes-dark p-3 ${anim === 'hurt' ? 'shake' : ''}`} style={{ background: `linear-gradient(#0e1a18 0 60%, #1f3d38 60% 100%)` }}>
         <div className="flex items-start justify-between gap-3">
           {/* boss */}
           <div className="min-w-0 flex-1">
             <div className="pixel text-[10px]" style={{ color: t.bossColor }}>{t.boss} <span className="text-white/50">LV{f.bossLevel}</span></div>
             <div className="term text-base text-white/50">{t.bossTitle}</div>
-            <Bar value={f.boss.hp} max={f.boss.maxHp} color={f.boss.hp / f.boss.maxHp < 0.3 ? '#e63946' : '#ffd23f'} label="BOSS HP" className="mt-1" />
-            {f.boss.shield > 0 && <div className="term mt-1 text-lg text-sea">🛡 Shield {f.boss.shield}</div>}
-            {f.boss.weakened > 0 && <div className="term text-lg text-hawk">↓ Weakened ({f.boss.weakened})</div>}
-            {f.boss.hp / f.boss.maxHp < 0.3 && <div className="pixel blink mt-1 text-[9px] text-blood">ENRAGED</div>}
+            <Bar value={f.boss.hp} max={f.boss.maxHp} color={f.boss.hp / f.boss.maxHp < 0.3 ? '#e8604c' : '#f6c945'} label="BOSS HP" className="mt-1" />
+            {f.boss.shield > 0 && <div className="term mt-1 text-lg text-spring">🛡 Shield {f.boss.shield}</div>}
+            {f.boss.weakened > 0 && <div className="term text-lg text-moss">↓ Weakened ({f.boss.weakened})</div>}
+            {f.boss.hp / f.boss.maxHp < 0.3 && <div className="pixel blink mt-1 text-[9px] text-rust">ENRAGED</div>}
           </div>
           <div className={`${anim === 'hit' ? 'shake flash-red' : 'bob'}`}><BossSprite unitId={f.unitId} scale={5} /></div>
         </div>
@@ -140,11 +146,11 @@ function Fight({ save, setSave, seen, fight: f, setFight, onEnd }) {
           </div>
           <div className="min-w-0 flex-1">
             <div className="pixel text-right text-[10px]">{hero.name} <span className="text-white/50">LV{save.heroes[hero.id].level}</span></div>
-            <Bar value={f.hero.hp} max={f.hero.maxHp} color={f.hero.hp / f.hero.maxHp < 0.3 ? '#e63946' : '#69be28'} label="HP" className="mt-1" />
+            <Bar value={f.hero.hp} max={f.hero.maxHp} color={f.hero.hp / f.hero.maxHp < 0.3 ? '#e8604c' : '#8fd45a'} label="HP" className="mt-1" />
             <div className="mt-2 flex items-center justify-end gap-1">
               <span className="term mr-1 text-lg text-white/60">CHARGE</span>
               {Array.from({ length: MAX_CHARGE }, (_, i) => (
-                <span key={i} className="inline-block h-4 w-4" style={{ background: i < f.hero.charge ? '#00a3e0' : '#1b2a4a', boxShadow: '0 0 0 2px #eef3f7' }} />
+                <span key={i} className="inline-block h-4 w-4" style={{ background: i < f.hero.charge ? '#4cc9c0' : '#254640', boxShadow: '0 0 0 2px #f3ead7' }} />
               ))}
             </div>
             <div className="term mt-1 text-right text-base text-white/60">
@@ -157,10 +163,10 @@ function Fight({ save, setSave, seen, fight: f, setFight, onEnd }) {
       {/* ===== telegraph ===== */}
       {!answered && (
         <div className="nes nes-red p-3">
-          <div className="pixel text-[10px] text-blood">NEXT BOSS MOVE {KIND_ICON[tele.kind]} {tele.name.toUpperCase()}</div>
+          <div className="pixel text-[10px] text-rust">NEXT BOSS MOVE {KIND_ICON[tele.kind]} {tele.name.toUpperCase()}</div>
           <div className="prose-study mt-1 italic">{tele.tell}</div>
           <div className="term mt-1 text-lg text-gold">▶ {KIND_HINT[tele.kind]}</div>
-          {f.turn === 1 && <div className="term mt-2 text-lg text-white/70">🗯 <b>BOSS LIE:</b> “{taunt}” <span className="text-white/50">(This is a misconception. Spot why it’s wrong.)</span></div>}
+          {f.turn === 1 && <div className="term mt-2 text-lg text-white/70">🗯 <b>BOSS LIE:</b> “{taunt.wrong}” <span className="text-white/50">{taunt.right ? `Not so. ${taunt.right}` : '(This is a misconception. Spot why it’s wrong.)'}</span></div>}
         </div>
       )}
 
@@ -176,7 +182,7 @@ function Fight({ save, setSave, seen, fight: f, setFight, onEnd }) {
               </button>
             ))}
           </div>
-          <p className="term mt-2 text-lg text-white/50">A correct answer lands the move and gives +1 charge, or +2 if you answer within {DRILL_SECONDS}s. A wrong answer fumbles it. ATK {stats.atk} · DEF {stats.def} · CRIT {Math.round(stats.crit * 100)}%{hero.element === 'both' || hero.element === unit.subject ? ' · ELEMENT BONUS ×1.2' : ''}</p>
+          <p className="term mt-2 text-lg text-white/50">A correct answer lands the move and gives +1 charge, or +2 if you answer within {DRILL_SECONDS}s. A wrong answer fumbles it. ATK {stats.atk} · DEF {stats.def} · CRIT {Math.round(stats.crit * 100)}%{elementBonus(hero, unit) > 1 ? ` · HOME TURF ×${elementBonus(hero, unit)}` : ''}</p>
         </Box>
       )}
 
@@ -197,7 +203,7 @@ function Fight({ save, setSave, seen, fight: f, setFight, onEnd }) {
   )
 }
 
-function FightEnd({ end, onDone }) {
+export function FightEnd({ end, onDone }) {
   const won = end.fight.phase === 'won'
   const t = UNIT_THEME[end.fight.unitId]
   const g = end.drop && GEAR_BY_ID[end.drop]
@@ -205,12 +211,12 @@ function FightEnd({ end, onDone }) {
   return (
     <Box tone={won ? 'nes-gold' : 'nes-red'} className="pop text-center">
       <div className="flex justify-center">{won ? <HeroSprite heroId={end.fight.heroId} scale={7} attacking /> : <BossSprite unitId={end.fight.unitId} scale={6} />}</div>
-      <Title className="mt-3 !text-lg" color={won ? '#ffd23f' : '#e63946'}>{won ? 'BOSS DEFEATED!' : 'DRIVE STALLED'}</Title>
+      <Title className="mt-3 !text-lg" color={won ? '#f6c945' : '#e8604c'}>{won ? 'BOSS DEFEATED!' : 'DRIVE STALLED'}</Title>
       <div className="term text-xl text-white/70">{t.boss} · {end.fight.correct}/{end.fight.answered} correct · {end.fight.turn - 1} turns</div>
       <p className="prose-study mt-2">{line}</p>
       {won && end.rewards && <div className="pixel mt-3 text-xs text-gold">+{end.rewards.chips} {WORLD.currency.icon} · +{end.rewards.xp} XP</div>}
-      {!won && <div className="pixel mt-3 text-xs text-sea">+{end.fight.correct * 10} XP for the answers you got right</div>}
-      {end.levelUps > 0 && <div className="pixel blink mt-2 text-xs text-hawk">LEVEL UP → LV {end.heroLevel}</div>}
+      {!won && <div className="pixel mt-3 text-xs text-spring">+{end.fight.correct * 10} XP for the answers you got right</div>}
+      {end.levelUps > 0 && <div className="pixel blink mt-2 text-xs text-moss">LEVEL UP → LV {end.heroLevel}</div>}
       {g && <div className="mt-3 flex items-center justify-center gap-2"><span className="pixel text-[10px]">LOOT:</span><RarityTag rarity={g.rarity} /><span className="pixel text-[10px]">{g.name}</span></div>}
       {won && <div className="term mt-2 text-lg text-white/60">The boss is now LV {end.fight.bossLevel + 1}. Come back stronger.</div>}
       <button className="btn btn-lg btn-gold mt-4" onClick={onDone}>BACK TO THE BOSS BOARD</button>

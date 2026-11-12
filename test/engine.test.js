@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  newSave, migrateV1, resolvePull, effectiveRates, campAnswer, recordAnswer, dueConcepts,
+  newSave, mergeSave, resolvePull, effectiveRates, campAnswer, recordAnswer, dueConcepts,
   startFight, resolveRound, finishFight, equip, scrap, claimQuest, questsFor, rollDaily,
   RARITY_ODDS, PITY_EPIC, PITY_MYTHIC, CAMP_CHIPS, FEVER_AT, MAX_STARS, DUPE_REFUND, movesFor, HERO_BY_ID,
 } from '../src/lib/engine.js'
@@ -93,11 +93,31 @@ test('leitner: correct answers climb boxes, a miss drops to box 1 and is due now
   assert.deepEqual(dueConcepts(s, DAY), ['stats-1/x'])
 })
 
-test('v1 migration converts XP and buffs to chips and keeps mastery', () => {
-  const s = migrateV1({ xp: 500, buffs: { shield: 2 }, bossesDefeated: 1, unitStats: { 'bio-1': { correct: 3, attempts: 4 } } })
-  assert.equal(s.migratedFromV1.chips, 100 + 100 + 25)
-  assert.equal(s.chips, newSave().chips + 225)
-  assert.deepEqual(s.unitStats['bio-1'], { correct: 3, attempts: 4 })
+// The v1 -> v2 migration of the game this one grew out of was removed on purpose,
+// together with its save keys: this game must never read or overwrite that game's saves.
+test('a save under any other game\'s key is ignored and left untouched', () => {
+  const other = JSON.stringify({ xp: 500, chips: 99999, heroes: {} })
+  withStorage({ 'some-other-game:v1': other, 'some-other-game:v2': other }, (store) => {
+    const s = loadSave()
+    assert.equal(s.chips, newSave().chips)
+    assert.equal(store.get('some-other-game:v1'), other)
+    assert.equal(store.get('some-other-game:v2'), other)
+    assert.ok(SAVE_KEY.startsWith('capybara-study:'))
+  })
+})
+
+test('settings migration: the old single-subject filter becomes a list of enabled course ids', () => {
+  const base = newSave()
+  const old = (settings) => mergeSave({ ...base, settings }).settings
+  assert.deepEqual(old({ muted: true, subject: 'both', weakness: true, playlistId: 'x', musicSource: 'apple' }), { muted: true, weakness: true, courses: [] })
+  assert.deepEqual(old({ subject: 'stats' }).courses, ['stats'])
+  assert.deepEqual(old({ subject: 'bio' }).courses, ['bio'])
+  assert.deepEqual(old({ subject: 'nonsense' }).courses, [])
+  assert.deepEqual(old({ courses: ['bio', 'gone', 'bio', 7] }).courses, ['bio'], 'unknown, duplicate and junk ids are dropped')
+  assert.deepEqual(old(undefined), { muted: false, weakness: false, courses: [] })
+  // an empty list means every course: nothing is filtered out of practice
+  assert.equal(unitPool(mergeSave({ ...base, settings: { subject: 'both' } })).length, 13)
+  assert.ok(unitPool(mergeSave({ ...base, settings: { subject: 'bio' } })).every((w) => w.unit.courseId === 'bio'))
 })
 
 test('gear: cannot equip more copies than owned; worn gear cannot be scrapped', () => {
@@ -147,7 +167,7 @@ test('fight: a wrong answer fumbles the move and deals no damage', () => {
 // ---------------------------------------------------------------------------
 // WILDCARDS
 // ---------------------------------------------------------------------------
-import { signWildcard, setBuddy, evolutions, canEncounter, buddyAssist, stageForBox, SIGN_BONUS, EVOLVE_BONUS, BUDDY_ASSIST, HOME_FIELD, loadSave, SAVE_KEY } from '../src/lib/engine.js'
+import { unitPool, signWildcard, setBuddy, evolutions, canEncounter, buddyAssist, stageForBox, SIGN_BONUS, EVOLVE_BONUS, BUDDY_ASSIST, HOME_FIELD, loadSave, SAVE_KEY } from '../src/lib/engine.js'
 import { WILDCARDS } from '../src/data/wildcards.js'
 
 const WK = 'bio-1/water-hydrogen-bonding'

@@ -1,20 +1,18 @@
 import { useState } from 'react'
-import { UNITS, UNIT_BY_ID } from '../data/units.js'
+import { UNIT_BY_ID } from '../data/units.js'
+import { COURSES, unitTag } from '../data/courses.js'
+import { conceptOf } from '../data/chapters.glob.js'
 import { WILDCARDS, WILDCARD_BY_KEY, WILDCARD_STAGES } from '../data/wildcards.js'
 import { setBuddy, isRestless, buddyAssist, SIGN_STREAK, HOME_FIELD, RESTLESS_MULT } from '../lib/engine.js'
-import { Box, Title, CritterSprite } from '../components/ui.jsx'
+import { Box, Title, CritterSprite, CoursePicker } from '../components/ui.jsx'
 import { STAGE_COLOR } from '../components/ui-kit.js'
 import * as sfx from '../lib/audio.js'
 
-const chapters = Object.fromEntries(Object.values(import.meta.glob('../data/playbook/*.js', { eager: true })).map((m) => [m.default.unitId, m.default]))
-const conceptOf = (key) => {
-  const [unitId, id] = key.split('/')
-  return chapters[unitId]?.concepts.find((c) => c.id === id)
-}
-const BY_UNIT = UNITS.map((u) => ({ unit: u, cards: WILDCARDS.filter((w) => w.key.startsWith(`${u.id}/`)) }))
 
 export default function Binder({ save, setSave, openStudy, go }) {
-  const [filter, setFilter] = useState(save.settings.subject === 'both' ? 'all' : save.settings.subject)
+  const [filter, setFilter] = useState('all')
+  // computed per render: courses (and their critters) can be added while the app is open
+  const shown = COURSES.filter((c) => filter === 'all' || c.id === filter)
   const [pick, setPick] = useState(save.wildcards.buddy)
   const [now] = useState(() => Date.now()) // one clock per visit keeps render pure
   const w = save.wildcards
@@ -26,28 +24,26 @@ export default function Binder({ save, setSave, openStudy, go }) {
     <div className="grid gap-4">
       <Box>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <Title color="#b45cff">🃏 THE WILDCARD BINDER</Title>
+          <Title color="#b79cf2">🃏 THE WILDCARD BINDER</Title>
           <div className="pixel text-[10px] text-gold">{signedN}/{WILDCARDS.length} SIGNED · {seenN} SCOUTED</div>
         </div>
         <p className="prose-study mt-2">Every concept in the course has a Wildcard roaming Lumen Field. <b>Scout</b> one by getting its questions right in Training Camp. When it wanders on, <b>sign</b> it by answering {SIGN_STREAK} of its questions in a row. Knowing the concept signs it; luck doesn’t. It <b>evolves</b> as that concept climbs your review boxes. When the concept is due for review it gets <b>restless</b>, and one good rep settles it.</p>
         {restless.length > 0 && (
           <div className="term mt-2 text-lg text-gold">💤 {restless.length} restless: {restless.slice(0, 4).map((k) => WILDCARD_BY_KEY[k].name).join(', ')}{restless.length > 4 ? '…' : ''}. Run <button className="underline" onClick={() => go('camp')}>Due reviews in Camp</button> to settle them.</div>
         )}
-        <div className="mt-3 flex flex-wrap gap-1">
-          {[['all', 'All'], ['stats', 'Stats'], ['bio', 'Bio']].map(([id, label]) => (
-            <button key={id} className={`btn btn-sm ${filter === id ? 'btn-blue' : 'btn-dark'}`} onClick={() => setFilter(id)}>{label}</button>
-          ))}
-        </div>
+        <div className="mt-3"><CoursePicker value={COURSES.some((c) => c.id === filter) ? filter : 'all'} onChange={setFilter} /></div>
       </Box>
 
       {pick && <Detail key={pick} save={save} setSave={setSave} wkey={pick} now={now} openStudy={openStudy} onClose={() => setPick(null)} />}
 
-      {BY_UNIT.filter(({ unit }) => filter === 'all' || unit.subject === filter).map(({ unit, cards }) => {
+      {shown.flatMap((course) => course.units).map((unit) => {
+        const cards = WILDCARDS.filter((c) => c.key.startsWith(`${unit.id}/`))
+        if (!cards.length) return null
         const got = cards.filter((c) => w.signed[c.key]).length
         return (
           <Box key={unit.id}>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div className="pixel text-[10px]" style={{ color: unit.color }}>{unit.subject === 'stats' ? 'STATS' : 'BIO'} U{unit.num} · {unit.name.toUpperCase()}</div>
+              <div className="pixel text-[10px]" style={{ color: unit.color }}>{unitTag(unit).toUpperCase()} · {unit.name.toUpperCase()}</div>
               <div className={`pixel text-[9px] ${got === cards.length ? 'text-gold' : 'text-white/50'}`}>{got === cards.length ? '★ COMPLETE ' : ''}{got}/{cards.length}</div>
             </div>
             <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
@@ -58,8 +54,8 @@ export default function Binder({ save, setSave, openStudy, go }) {
                 return (
                   <button key={c.key} onClick={() => { sfx.playClick(); setPick(c.key); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
                     className={`relative flex flex-col items-center gap-1 bg-ink p-2 text-center hover:brightness-125 ${pick === c.key ? 'outline-2 outline-gold' : ''}`}
-                    style={{ boxShadow: `0 0 0 2px ${mine ? STAGE_COLOR[mine.stage] : 'rgba(238,243,247,.2)'}` }}>
-                    {w.buddy === c.key && <span className="pixel absolute left-1 top-1 text-[7px] text-hawk">BUDDY</span>}
+                    style={{ boxShadow: `0 0 0 2px ${mine ? STAGE_COLOR[mine.stage] : 'rgba(243,234,215,.2)'}` }}>
+                    {w.buddy === c.key && <span className="pixel absolute left-1 top-1 text-[7px] text-moss">BUDDY</span>}
                     {rest && <span className="absolute right-1 top-0.5 text-sm" title="Restless: concept due for review">💤</span>}
                     <CritterSprite wkey={c.key} stage={mine?.stage || 1} hidden={!mine} scale={3} className={mine ? 'bob' : ''} />
                     <div className="pixel text-[7px] leading-tight">{mine || seen ? c.name : '???'}</div>
@@ -99,7 +95,7 @@ function Detail({ save, setSave, wkey, now, openStudy, onClose }) {
             <Title color={unit.color}>{mine || seen ? card.name.toUpperCase() : '???'}</Title>
             <button className="btn btn-sm btn-dark" onClick={onClose} aria-label="Close">✕</button>
           </div>
-          <div className="term text-lg text-white/60">{unit.subject === 'stats' ? 'Stats' : 'Bio'} U{unit.num} · {concept?.title || wkey.split('/')[1]}</div>
+          <div className="term text-lg text-white/60">{unitTag(unit)} · {concept?.title || wkey.split('/')[1]}</div>
           {mine || seen ? <p className="prose-study mt-2">{card.blurb}</p> : <p className="prose-study mt-2 text-white/60">Not scouted yet. Get questions on <b>{concept?.title || 'this concept'}</b> right in Training Camp and it may wander onto the field.</p>}
           {mine && concept?.mnemonic && <p className="term mt-2 text-lg text-gold">🧠 {concept.mnemonic}</p>}
 
@@ -120,7 +116,7 @@ function Detail({ save, setSave, wkey, now, openStudy, onClose }) {
 
           {mine && (
             <p className="term mt-2 text-lg text-white/70">
-              Sideline assist: <span className="text-gold">+{assist}</span> damage per landed move, ×{HOME_FIELD} HOME FIELD against the {unit.subject === 'stats' ? 'Stats' : 'Bio'} U{unit.num} boss, ×{RESTLESS_MULT} while restless.
+              Sideline assist: <span className="text-gold">+{assist}</span> damage per landed move, ×{HOME_FIELD} HOME FIELD against the {unitTag(unit)} boss, ×{RESTLESS_MULT} while restless.
             </p>
           )}
           {rest && <p className="term mt-1 text-lg text-gold">💤 Restless: this concept is due for review. One rep in Camp or a Playbook drill settles it.</p>}

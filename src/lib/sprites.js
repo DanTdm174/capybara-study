@@ -5,7 +5,7 @@
 // 24x24 boss sprites; each has its own default palette (index 0 = darkest outline).
 export const BOSS_SPRITES = {
   dragon: {
-    palette: ['#0b0b14', '#7c0800', '#d82800', '#fca044', '#f8f858', '#fcfcfc'],
+    palette: ['#1b130f', '#7c0800', '#d82800', '#fca044', '#f8f858', '#fcfcfc'],
     rows: [
       '.0.....0........0.....0.',
       '010...050......050...010',
@@ -34,7 +34,7 @@ export const BOSS_SPRITES = {
     ],
   },
   ghost: {
-    palette: ['#0b0b14', '#6c5cd8', '#b8b8f8', '#f8f8f8', '#f83800', '#e40058'],
+    palette: ['#1b130f', '#6c5cd8', '#b8b8f8', '#f8f8f8', '#f83800', '#e40058'],
     rows: [
       '........................',
       '.........000000.........',
@@ -63,7 +63,7 @@ export const BOSS_SPRITES = {
     ],
   },
   golem: {
-    palette: ['#0b0b14', '#4c4c5c', '#887c70', '#c8bca8', '#00e8f8', '#38b800'],
+    palette: ['#1b130f', '#4c4c5c', '#887c70', '#c8bca8', '#00e8f8', '#38b800'],
     rows: [
       '.........000000.........',
       '........02222220........',
@@ -92,7 +92,7 @@ export const BOSS_SPRITES = {
     ],
   },
   hydra: {
-    palette: ['#0b0b14', '#005800', '#00b800', '#88f858', '#f8d800', '#fcfcfc'],
+    palette: ['#1b130f', '#005800', '#00b800', '#88f858', '#f8d800', '#fcfcfc'],
     rows: [
       '.........000000.........',
       '........02222220........',
@@ -121,7 +121,7 @@ export const BOSS_SPRITES = {
     ],
   },
   kraken: {
-    palette: ['#0b0b14', '#940084', '#d800cc', '#f878f8', '#f8f858', '#fcc4d8'],
+    palette: ['#1b130f', '#940084', '#d800cc', '#f878f8', '#f8f858', '#fcc4d8'],
     rows: [
       '........00000000........',
       '......002222222200......',
@@ -150,7 +150,7 @@ export const BOSS_SPRITES = {
     ],
   },
   wraith: {
-    palette: ['#0b0b14', '#200850', '#5838b0', '#8868f8', '#58f898', '#bcbcbc'],
+    palette: ['#1b130f', '#200850', '#5838b0', '#8868f8', '#58f898', '#bcbcbc'],
     rows: [
       '........................',
       '...........00...........',
@@ -179,7 +179,7 @@ export const BOSS_SPRITES = {
     ],
   },
   titan: {
-    palette: ['#0b0b14', '#7c3c00', '#d88800', '#fcd860', '#f83800', '#fcfcfc'],
+    palette: ['#1b130f', '#7c3c00', '#d88800', '#fcd860', '#f83800', '#fcfcfc'],
     rows: [
       '........................',
       '.......0..00..0......0..',
@@ -208,7 +208,7 @@ export const BOSS_SPRITES = {
     ],
   },
   slime: {
-    palette: ['#0b0b14', '#0058f8', '#3cbcfc', '#a4e4fc', '#fcfcfc', '#f878f8'],
+    palette: ['#1b130f', '#0058f8', '#3cbcfc', '#a4e4fc', '#fcfcfc', '#f878f8'],
     rows: [
       '........................',
       '........................',
@@ -237,7 +237,7 @@ export const BOSS_SPRITES = {
     ],
   },
   serpent: {
-    palette: ['#0b0b14', '#ac7c00', '#f8b800', '#fce4a0', '#f8f8f8', '#e40058'],
+    palette: ['#1b130f', '#ac7c00', '#f8b800', '#fce4a0', '#f8f8f8', '#e40058'],
     rows: [
       '........................',
       '........................',
@@ -266,7 +266,7 @@ export const BOSS_SPRITES = {
     ],
   },
   robot: {
-    palette: ['#0b0b14', '#5c5c6c', '#a8a8b8', '#f0f0f8', '#f83800', '#f8d800'],
+    palette: ['#1b130f', '#5c5c6c', '#a8a8b8', '#f0f0f8', '#f83800', '#f8d800'],
     rows: [
       '...........00...........',
       '..........0440..........',
@@ -295,7 +295,7 @@ export const BOSS_SPRITES = {
     ],
   },
   mimic: {
-    palette: ['#0b0b14', '#5c2800', '#ac5000', '#fcfcfc', '#e40058', '#f8b800'],
+    palette: ['#1b130f', '#5c2800', '#ac5000', '#fcfcfc', '#e40058', '#f8b800'],
     rows: [
       '........................',
       '........................',
@@ -324,7 +324,7 @@ export const BOSS_SPRITES = {
     ],
   },
   leviathan: {
-    palette: ['#0b0b14', '#00207c', '#0070e8', '#3cbcfc', '#f8d800', '#f8f8f8'],
+    palette: ['#1b130f', '#00207c', '#0070e8', '#3cbcfc', '#f8d800', '#f8f8f8'],
     rows: [
       '........................',
       '........................',
@@ -353,7 +353,7 @@ export const BOSS_SPRITES = {
     ],
   },
   basilisk: {
-    palette: ['#0b0b14', '#4c6800', '#98b800', '#e0f070', '#f83800', '#b800d8'],
+    palette: ['#1b130f', '#4c6800', '#98b800', '#e0f070', '#f83800', '#b800d8'],
     rows: [
       '........................',
       '........................',
@@ -383,9 +383,37 @@ export const BOSS_SPRITES = {
   },
 };
 
+// 20x20 app icon: a capybara soaking in a hot spring with a yuzu on its head.
+// 0 outline, 1 fur, 2 fur shade, 3 muzzle, 4 eye shine, 5 yuzu, 6 water, 7 leaf, 8 water highlight
+export const APP_ICON = {
+  palette: ['#2a1a10', '#b07a4a', '#8a5a34', '#d9ab78', '#ffffff', '#f6c945', '#4cc9c0', '#8fd45a', '#bdf0ea'],
+  rows: [
+    '....................',
+    '..........07........',
+    '.........0770.......',
+    '........055550......',
+    '...00..05555550.00..',
+    '..0220.05555550.0220',
+    '..021000000000000120',
+    '..011111111111111110',
+    '..011111111111111110',
+    '..011041111111140110',
+    '..011001111111100110',
+    '..011111111111111110',
+    '..011113333333311110',
+    '..011133003300333110',
+    '..011133333333333110',
+    '..011133330033333110',
+    '8660113333333333110.',
+    '66666001111111100666',
+    '66866660000000066686',
+    '.666686666666666666.',
+  ],
+};
+
 // 16x16 hero: front-facing football player.
 // 0 outline, 1 jersey/helmet, 2 trim, 3 skin/visor, 4 helmet shine / number area, 5 pants
-export const HERO_PALETTE = ['#0b0b14', '#d82800', '#f8b800', '#fcbcb0', '#fcfcfc', '#a8a8b8'];
+export const HERO_PALETTE = ['#1b130f', '#d82800', '#f8b800', '#fcbcb0', '#fcfcfc', '#a8a8b8'];
 export const HERO_TEMPLATE = [
   '....00000000....',
   '...0111111110...',

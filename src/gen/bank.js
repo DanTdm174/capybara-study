@@ -23,7 +23,8 @@ function legacyGenerator(unitId) {
 /** Build GENERATORS from the unit modules' default exports. */
 export function makeGenerators(unitModules) {
   const G = {}
-  for (const u of UNITS) G[u.id] = [legacyGenerator(u.id)]
+  // a unit with no hand-written questions simply has no 'classic' generator
+  for (const u of UNITS) G[u.id] = QUESTIONS[u.id]?.length ? [legacyGenerator(u.id)] : []
   for (const m of unitModules) {
     if (!m?.unitId || !G[m.unitId]) continue
     G[m.unitId].push(...m.generators)
@@ -33,12 +34,13 @@ export function makeGenerators(unitModules) {
 
 /** Everything the app needs from a set of generators. */
 export function makeBank(GENERATORS) {
-  /** Every `${unitId}/${concept}` key the bank can quiz, in unit order (for introducing unseen concepts). */
-  const ALL_CONCEPTS = Object.entries(GENERATORS).flatMap(([unitId, gens]) => [...new Set(gens.map((g) => g.concept).filter(Boolean))].map((c) => `${unitId}/${c}`))
+  const conceptKeys = (unitId, gens) => [...new Set(gens.map((g) => g.concept).filter(Boolean))].map((c) => `${unitId}/${c}`)
+  /** Every `${unitId}/${concept}` key the bank can quiz, in unit order (for introducing unseen concepts). A live array. */
+  const ALL_CONCEPTS = Object.entries(GENERATORS).flatMap(([unitId, gens]) => conceptKeys(unitId, gens))
 
   /** Total distinct questions per unit = sum of each generator's parameter space. */
   function bankSize(unitId) {
-    const gens = unitId ? GENERATORS[unitId] : Object.values(GENERATORS).flat()
+    const gens = unitId ? GENERATORS[unitId] || [] : Object.values(GENERATORS).flat()
     return gens.reduce((s, g) => s + (g.space || 0), 0)
   }
 
@@ -68,6 +70,7 @@ export function makeBank(GENERATORS) {
   function nextQuestion(unitId, { seed = (Math.random() * 2 ** 32) >>> 0, seen, concept, tries = 24 } = {}) {
     const rng = makeRng(seed)
     let gens = GENERATORS[unitId]
+    if (!gens?.length) return null // a unit with no questions yet
     if (concept) {
       const only = gens.filter((g) => g.concept === concept)
       if (only.length) gens = only
@@ -99,8 +102,28 @@ export function makeBank(GENERATORS) {
 
   // A short fingerprint of the bank's shape: two devices with the same fingerprint
   // generate identical questions from the same seed (used by challenge codes).
+  // Fixed when the bank is built, so courses added on this device afterwards never change it.
   const fingerprint = parseInt(hash(Object.values(GENERATORS).flat().map((g) => `${g.id}:${g.space}`).join('|')), 36) & 0xff
-  return { GENERATORS, ALL_CONCEPTS, bankSize, nextQuestion, fingerprint }
+
+  /** Replace the generators of the given units at runtime (courses made on this device). Mutates the live views. */
+  function setUnitGenerators(unitModules) {
+    for (const m of unitModules) {
+      if (!m?.unitId) continue
+      GENERATORS[m.unitId] = [...(m.generators || [])]
+    }
+    refreshConcepts()
+  }
+  /** Drop units that no longer exist. */
+  function removeUnits(unitIds) {
+    for (const id of unitIds) delete GENERATORS[id]
+    refreshConcepts()
+  }
+  function refreshConcepts() {
+    const next = Object.entries(GENERATORS).flatMap(([unitId, gens]) => conceptKeys(unitId, gens))
+    ALL_CONCEPTS.length = 0
+    ALL_CONCEPTS.push(...next)
+  }
+  return { GENERATORS, ALL_CONCEPTS, bankSize, nextQuestion, fingerprint, setUnitGenerators, removeUnits }
 }
 
 export { makeRng, hash }

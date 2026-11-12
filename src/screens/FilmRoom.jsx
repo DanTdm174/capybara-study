@@ -1,27 +1,27 @@
 import { useMemo, useState } from 'react'
-import { UNITS, UNIT_BY_ID } from '../data/units.js'
+import { UNIT_BY_ID } from '../data/units.js'
+import { COURSES, COURSE_BY_ID } from '../data/courses.js'
+import { conceptTitle } from '../data/chapters.glob.js'
 import { WILDCARD_BY_KEY } from '../data/wildcards.js'
 import { retryMistake, clearFixedMistakes, mistakePatterns, todayKey, MISTAKE_CAP } from '../lib/engine.js'
 import { ALL_CONCEPTS } from '../gen/index.js'
-import { FRQ_TEMPLATES } from '../gen/frq/index.js'
-import { Box, Title } from '../components/ui.jsx'
+import { frqTemplates } from '../gen/frq/index.js'
+import { Box, Title, UnitTag } from '../components/ui.jsx'
 import { QuestionCard } from '../components/QuestionCard.jsx'
 import * as sfx from '../lib/audio.js'
 
-// Chart colors, validated for the game's dark navy surface (#0b1a33):
+// Chart colors, validated for the game's dark navy surface (#17302c):
 // two categorical slots (correct / missed) and a 5-step single-hue ramp for review boxes.
 const C = {
   correct: '#3987e5',
   missed: '#d95926',
   box: ['#184f95', '#256abf', '#3987e5', '#6da7ec', '#9ec5f4'], // box 1 → box 5
-  grid: 'rgba(238,243,247,.12)',
-  text: '#eef3f7',
-  muted: 'rgba(238,243,247,.6)',
+  grid: 'rgba(243,234,215,.12)',
+  text: '#f3ead7',
+  muted: 'rgba(243,234,215,.6)',
 }
 const DAY = 86400000
 
-const chapters = Object.fromEntries(Object.values(import.meta.glob('../data/playbook/*.js', { eager: true })).map((m) => [m.default.unitId, m.default]))
-const conceptTitle = (unitId, id) => chapters[unitId]?.concepts.find((c) => c.id === id)?.title || id
 
 export default function FilmRoom({ save, setSave, openStudy, go }) {
   const [view, setView] = useState('progress')
@@ -29,7 +29,7 @@ export default function FilmRoom({ save, setSave, openStudy, go }) {
   return (
     <div className="grid gap-4">
       <Box>
-        <Title color="#00a3e0">🎞 THE FILM ROOM</Title>
+        <Title color="#4cc9c0">🎞 THE FILM ROOM</Title>
         <p className="term mt-1 text-xl text-white/70">Every team watches the tape. Your progress over time, and every play you got wrong, ready to re-run.</p>
         <div className="mt-3 flex flex-wrap gap-1">
           <button className={`btn btn-sm ${view === 'progress' ? 'btn-gold' : 'btn-dark'}`} onClick={() => setView('progress')}>📊 PROGRESS</button>
@@ -134,7 +134,7 @@ function DayBars({ days }) {
           {ticks.map((t) => <span key={t} className="absolute right-1.5" style={{ bottom: (t / top) * H - 8 }}>{t}</span>)}
         </div>
         <div className="relative flex-1">
-          {ticks.map((t) => <div key={t} className="absolute inset-x-0" style={{ bottom: (t / top) * H, height: 1, background: t === 0 ? 'rgba(238,243,247,.35)' : C.grid }} />)}
+          {ticks.map((t) => <div key={t} className="absolute inset-x-0" style={{ bottom: (t / top) * H, height: 1, background: t === 0 ? 'rgba(243,234,215,.35)' : C.grid }} />)}
           <div className="absolute inset-0 flex items-end" style={{ gap: days.length > 40 ? 1 : 2 }}>
             {days.map((d) => {
               const hc = (d.c / top) * H
@@ -143,7 +143,7 @@ function DayBars({ days }) {
               return (
                 <button key={d.k} type="button" className="relative flex h-full min-w-0 flex-1 flex-col justify-end outline-none" aria-label={`${d.k}: ${d.c} correct, ${d.m} missed`}
                   onPointerEnter={() => setTip(d)} onFocus={() => setTip(d)} onBlur={() => setTip(null)}
-                  style={{ background: active ? 'rgba(238,243,247,.06)' : 'transparent' }}>
+                  style={{ background: active ? 'rgba(243,234,215,.06)' : 'transparent' }}>
                   {d.m > 0 && <i className="block w-full" style={{ height: Math.max(2, hm), background: C.missed, borderRadius: '4px 4px 0 0', marginBottom: d.c > 0 ? 2 : 0, filter: active ? 'brightness(1.2)' : '' }} />}
                   {d.c > 0 && <i className="block w-full" style={{ height: Math.max(2, hc - (d.m > 0 ? 2 : 0)), background: C.correct, borderRadius: d.m > 0 ? 0 : '4px 4px 0 0', filter: active ? 'brightness(1.2)' : '' }} />}
                 </button>
@@ -151,7 +151,7 @@ function DayBars({ days }) {
             })}
           </div>
           {tip && (
-            <div className="term pointer-events-none absolute z-10 bg-ink px-2 py-1 text-base leading-tight" style={{ boxShadow: '0 0 0 2px #eef3f7', left: `${Math.min(70, Math.max(0, (100 * days.findIndex((d) => d.k === tip.k)) / days.length - 10))}%`, top: 0 }}>
+            <div className="term pointer-events-none absolute z-10 bg-ink px-2 py-1 text-base leading-tight" style={{ boxShadow: '0 0 0 2px #f3ead7', left: `${Math.min(70, Math.max(0, (100 * days.findIndex((d) => d.k === tip.k)) / days.length - 10))}%`, top: 0 }}>
               <div className="text-white/60">{tip.k}</div>
               <div><b className="text-white">{tip.c}</b> <span className="text-white/60"><i className="mr-1 inline-block align-middle" style={{ width: 12, height: 2, background: C.correct }} />correct</span></div>
               <div><b className="text-white">{tip.m}</b> <span className="text-white/60"><i className="mr-1 inline-block align-middle" style={{ width: 12, height: 2, background: C.missed }} />missed</span></div>
@@ -191,23 +191,25 @@ function DayTable({ days }) {
 
 function UnitMastery({ save }) {
   const [tip, setTip] = useState(null)
-  const rows = UNITS.map((u) => {
+  const row = (u) => {
     const st = save.unitStats[u.id] || { correct: 0, attempts: 0 }
     const keys = ALL_CONCEPTS.filter((k) => k.startsWith(`${u.id}/`))
     const boxes = [0, 0, 0, 0, 0]
     for (const k of keys) { const b = save.concepts[k]?.box; if (b) boxes[b - 1]++ }
     const started = boxes.reduce((s, x) => s + x, 0)
     return { u, acc: st.attempts ? st.correct / st.attempts : null, attempts: st.attempts, boxes, total: keys.length, unstarted: keys.length - started }
-  })
+  }
   return (
     <Box>
       <Title className="text-[11px]">UNIT BY UNIT</Title>
       <p className="term mt-1 text-lg text-white/60">Left: accuracy on every answer in the unit. Right: where each of the unit’s concepts sits in your review boxes (box 5 = held for 16 days).</p>
-      <Legend items={[...C.box.map((c, i) => [`Box ${i + 1}`, c]), ['Not started', 'rgba(238,243,247,.15)']]} />
-      <div className="mt-3 grid gap-2" onPointerLeave={() => setTip(null)}>
-        {rows.map(({ u, acc, attempts, boxes, total, unstarted }) => (
+      <Legend items={[...C.box.map((c, i) => [`Box ${i + 1}`, c]), ['Not started', 'rgba(243,234,215,.15)']]} />
+      {COURSES.map((course) => (
+      <div key={course.id} className="mt-3 grid gap-2" onPointerLeave={() => setTip(null)}>
+        {COURSES.length > 1 && <div className="pixel text-[9px]" style={{ color: course.color }}>{course.name.toUpperCase()}</div>}
+        {course.units.map(row).map(({ u, acc, attempts, boxes, total, unstarted }) => (
           <div key={u.id} className="grid grid-cols-[5.5rem_1fr] items-center gap-x-3 gap-y-1 sm:grid-cols-[5.5rem_1fr_1fr]">
-            <div className="pixel text-[8px] leading-tight" style={{ color: u.color }} title={u.name}>{u.subject === 'stats' ? 'STATS' : 'BIO'} U{u.num}</div>
+            <div className="truncate leading-tight" title={u.name}><UnitTag unitId={u.id} className="pixel text-[8px]" /></div>
             <div className="flex items-center gap-2" title={`${u.name}: ${attempts} answered`}>
               <div className="relative h-3 flex-1" style={{ background: C.grid }}>
                 {acc != null && <i className="absolute inset-y-0 left-0 block" style={{ width: `${acc * 100}%`, background: C.correct, borderRadius: '0 4px 4px 0' }} />}
@@ -216,33 +218,36 @@ function UnitMastery({ save }) {
             </div>
             <div className="col-span-2 flex h-3 sm:col-span-1" style={{ gap: 2 }}>
               {boxes.map((n, i) => n > 0 && (
-                <button key={i} type="button" className="h-full outline-none" style={{ flexGrow: n, background: C.box[i], borderRadius: 2, outline: tip === `${u.id}${i}` ? '2px solid #eef3f7' : 'none' }}
+                <button key={i} type="button" className="h-full outline-none" style={{ flexGrow: n, background: C.box[i], borderRadius: 2, outline: tip === `${u.id}${i}` ? '2px solid #f3ead7' : 'none' }}
                   onPointerEnter={() => setTip(`${u.id}${i}`)} onFocus={() => setTip(`${u.id}${i}`)} title={`Box ${i + 1}: ${n} concept${n > 1 ? 's' : ''}`} aria-label={`${u.name}, box ${i + 1}: ${n} concepts`} />
               ))}
-              {unstarted > 0 && <i className="block h-full" style={{ flexGrow: unstarted, background: 'rgba(238,243,247,.15)', borderRadius: 2 }} title={`${unstarted} of ${total} not started`} />}
+              {unstarted > 0 && <i className="block h-full" style={{ flexGrow: unstarted, background: 'rgba(243,234,215,.15)', borderRadius: 2 }} title={`${unstarted} of ${total} not started`} />}
             </div>
           </div>
         ))}
       </div>
+      ))}
     </Box>
   )
 }
 
 function RedZoneCard({ save, go }) {
   const f = save.frq
+  const templates = frqTemplates()
+  if (!templates.length) return null // no registered course has written-answer questions
   return (
     <Box>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <Title color="#e63946" className="text-[11px]">🚩 RED ZONE RUSH</Title>
+        <Title color="#e8604c" className="text-[11px]">🚩 RED ZONE RUSH</Title>
         <button className="btn btn-sm btn-red" onClick={() => go('redzone')}>RUN A DRIVE ▸</button>
       </div>
       {f.runs ? (
         <>
           <p className="term mt-2 text-xl">{f.runs} drive{f.runs > 1 ? 's' : ''} · {Math.round((100 * f.earned) / Math.max(1, f.possible))}% of rubric points earned (self-scored)</p>
           <div className="mt-2 grid gap-1">
-            {FRQ_TEMPLATES.map((t) => (
+            {templates.map((t) => (
               <div key={t.id} className="term flex items-center gap-2 text-lg">
-                <span className="w-10 text-white/50">{t.subject === 'stats' ? 'STATS' : 'BIO'}</span>
+                <span className="w-16 shrink-0 truncate text-white/50">{COURSE_BY_ID[t.courseId]?.shortLabel.toUpperCase()}</span>
                 <span className="min-w-0 flex-1 truncate">{t.title}</span>
                 <span className={f.best[t.id] >= 0.8 ? 'text-gold' : 'text-white/60'}>{f.best[t.id] != null ? `best ${Math.round(f.best[t.id] * 100)}%` : 'not run'}</span>
               </div>
@@ -273,14 +278,14 @@ function Tape({ save, setSave, openStudy }) {
     <>
       {patterns.length > 0 && (
         <Box tone="nes-red">
-          <Title color="#e63946" className="text-[11px]">YOUR MOST-MISSED CONCEPTS</Title>
+          <Title color="#e8604c" className="text-[11px]">YOUR MOST-MISSED CONCEPTS</Title>
           <div className="mt-2 grid gap-2">
             {patterns.map((p) => {
               const [unitId, concept] = p.key.split('/')
               const u = UNIT_BY_ID[unitId]
               return (
-                <div key={p.key} className="flex flex-wrap items-center gap-2 bg-ink px-3 py-2" style={{ boxShadow: '0 0 0 2px rgba(238,243,247,.2)' }}>
-                  <span className="pixel text-[8px]" style={{ color: u.color }}>{u.subject === 'stats' ? 'STATS' : 'BIO'} U{u.num}</span>
+                <div key={p.key} className="flex flex-wrap items-center gap-2 bg-ink px-3 py-2" style={{ boxShadow: '0 0 0 2px rgba(243,234,215,.2)' }}>
+                  <UnitTag unitId={u.id} className="pixel text-[8px]" />
                   <span className="term min-w-0 flex-1 text-xl">{conceptTitle(unitId, concept)}{WILDCARD_BY_KEY[p.key] && <span className="text-white/40"> · {WILDCARD_BY_KEY[p.key].name}</span>}</span>
                   <span className="term text-lg text-white/60">{p.misses} miss{p.misses > 1 ? 'es' : ''}{p.open ? ` · ${p.open} open` : ''}</span>
                   <button className="btn btn-sm btn-blue" onClick={() => openStudy(unitId, concept)}>📖 STUDY</button>
@@ -312,16 +317,16 @@ function Tape({ save, setSave, openStudy }) {
             const u = UNIT_BY_ID[m.unitId]
             const picked = m.choices.find((c) => c.id === m.picked)
             return (
-              <div key={m.id} className="bg-ink px-3 py-2" style={{ boxShadow: `0 0 0 2px ${m.fixed ? '#69be28' : 'rgba(238,243,247,.25)'}` }}>
+              <div key={m.id} className="bg-ink px-3 py-2" style={{ boxShadow: `0 0 0 2px ${m.fixed ? '#8fd45a' : 'rgba(243,234,215,.25)'}` }}>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="pixel text-[8px]" style={{ color: u.color }}>{u.subject === 'stats' ? 'STATS' : 'BIO'} U{u.num}</span>
+                  <UnitTag unitId={u.id} className="pixel text-[8px]" />
                   {m.concept && <span className="term text-base text-white/50">{conceptTitle(m.unitId, m.concept)}</span>}
                   <span className="term ml-auto text-base text-white/40">{new Date(m.at).toLocaleDateString()} · {m.misses > 1 ? `missed ${m.misses}×` : 'missed once'}</span>
                 </div>
                 <p className="prose-study mt-1 line-clamp-2 text-white/90">{m.prompt}</p>
-                {picked && <p className="term mt-1 text-lg text-white/60">You picked: <span className="text-blood">{picked.text}</span></p>}
+                {picked && <p className="term mt-1 text-lg text-white/60">You picked: <span className="text-rust">{picked.text}</span></p>}
                 <div className="mt-2 flex flex-wrap gap-2">
-                  {m.fixed ? <span className="pixel text-[9px] text-hawk">✓ FIXED</span> : null}
+                  {m.fixed ? <span className="pixel text-[9px] text-moss">✓ FIXED</span> : null}
                   <button className="btn btn-sm btn-gold" onClick={() => { sfx.playClick(); setReplay((r) => ({ id: m.id, n: (r?.n || 0) + 1 })); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>▶ RE-RUN THE PLAY</button>
                   {m.concept && <button className="btn btn-sm btn-dark" onClick={() => openStudy(m.unitId, m.concept)}>📖 STUDY</button>}
                 </div>

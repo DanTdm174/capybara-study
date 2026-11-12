@@ -1,74 +1,7 @@
-// Music client. Two sources:
-//  1. 'apple': drives Music.app through the local Vite bridge (server/music-bridge.js)
-//  2. 'local': plays audio files the user picks, entirely in the browser
-// Both expose the same shape to the UI: { state, track, position, duration, shuffle }.
+// Music client: plays audio files the player picks, entirely on this device.
+// (There is deliberately no bridge to any music app or streaming service.)
+// Shape for the UI: { status, state, track, position, duration, shuffle }.
 import { useCallback, useEffect, useRef, useState } from 'react'
-
-async function call(action, { method = 'POST', query = '' } = {}) {
-  const res = await fetch(`/api/music/${action}${query}`, { method })
-  const body = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }))
-  if (!body.ok) throw new Error(body.error || `HTTP ${res.status}`)
-  return body
-}
-
-export function useAppleMusic(enabled, playlistId) {
-  const [st, setSt] = useState({ status: 'connecting' }) // connecting | ready | offline
-  const [busy, setBusy] = useState(false)
-  const alive = useRef(true)
-
-  const refresh = useCallback(async () => {
-    try {
-      const s = await call('state', { method: 'GET' })
-      if (alive.current) setSt({ status: 'ready', ...s })
-    } catch (e) {
-      if (alive.current) setSt({ status: 'offline', error: e.message })
-    }
-  }, [])
-
-  useEffect(() => {
-    alive.current = true
-    if (!enabled) return undefined
-    // polling an external system (Music.app); refresh only sets state after its await
-    // oxlint-disable-next-line react/set-state-in-effect
-    refresh()
-    const id = setInterval(() => { if (document.visibilityState === 'visible') refresh() }, 2500)
-    return () => { alive.current = false; clearInterval(id) }
-  }, [enabled, refresh])
-
-  const act = useCallback(async (action, query = '') => {
-    setBusy(true)
-    try {
-      const s = await call(action, { query })
-      setSt({ status: 'ready', ...s })
-    } catch (e) {
-      setSt((p) => ({ ...p, error: e.message }))
-    } finally {
-      setBusy(false)
-    }
-  }, [])
-
-  // Nothing loaded in Music.app yet → start our playlist shuffled; otherwise plain play/pause.
-  const playPause = useCallback(() => {
-    // stopped, or paused on some other playlist → shuffle-start the chosen one
-    if (st.state === 'stopped' || !st.track || (st.state !== 'playing' && st.playlistId && st.playlistId !== playlistId)) return act('start', `?id=${playlistId}`)
-    return act('toggle')
-  }, [act, st.state, st.track, st.playlistId, playlistId])
-
-  return {
-    ...st,
-    busy,
-    playPause,
-    startPlaylist: () => act('start', `?id=${playlistId}`),
-    next: () => act('next'),
-    prev: () => act('prev'),
-    setShuffle: (on) => act(on ? 'shuffle-on' : 'shuffle-off'),
-    refresh,
-  }
-}
-
-export async function fetchPlaylists() {
-  return (await call('playlists', { method: 'GET' })).playlists
-}
 
 // ---------------------------------------------------------------------------
 // Local files: an <audio> element plus a shuffled play order.

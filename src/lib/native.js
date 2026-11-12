@@ -2,14 +2,14 @@
 // here is a no-op, so the web build behaves exactly as before.
 //
 // Swift → JS: window events 'native:tab' (detail: tab id) and 'native:export'.
-// JS → Swift: window.webkit.messageHandlers.dopamine.postMessage({ type, ... })
+// JS → Swift: window.webkit.messageHandlers.capybara.postMessage({ type, ... })
 //   { type: 'reviews', due, nextDue }  → Dock badge + a notification when the next concept comes due
 //   { type: 'exportSave', json, name } → native Save panel
 //   { type: 'copy', text }             → system clipboard
 import { useEffect, useRef } from 'react'
 import { dueConcepts, SAVE_KEY } from './engine.js'
 
-const handler = () => (typeof window !== 'undefined' ? window.webkit?.messageHandlers?.dopamine : null)
+const handler = () => (typeof window !== 'undefined' ? window.webkit?.messageHandlers?.capybara : null)
 export const isNative = () => !!handler()
 const post = (msg) => { try { handler()?.postMessage(msg) } catch { /* bridge gone */ } }
 
@@ -19,7 +19,7 @@ export async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true } catch { return false }
 }
 
-export const saveFileName = () => `dopamine-casino-save-${new Date().toLocaleDateString('en-CA')}.json`
+export const saveFileName = () => `capybara-study-save-${new Date().toLocaleDateString('en-CA')}.json`
 
 /** Hand the save to the user as a file: native Save panel in the app, a download in the browser. */
 export function exportSave(save) {
@@ -41,7 +41,7 @@ export function exportSave(save) {
 export function importSaveText(text) {
   let data
   try { data = JSON.parse(text) } catch { return 'That file is not a save (not JSON).' }
-  if (!data || typeof data !== 'object' || !data.heroes || typeof data.chips !== 'number') return 'That file is not a Dopamine Casino save.'
+  if (!data || typeof data !== 'object' || !data.heroes || typeof data.chips !== 'number') return 'That file is not a save from this game.'
   try {
     const cur = localStorage.getItem(SAVE_KEY)
     if (cur) localStorage.setItem(`${SAVE_KEY}:backup-${Date.now()}`, cur)

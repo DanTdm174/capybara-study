@@ -10,7 +10,7 @@
 //   BUDDY   one signed Wildcard rides the sideline in Boss Kickoff and adds an assist hit
 //
 // Names are original. Blurbs are one line in the theme voice and must stay
-// true for the AP exam (stats blurbs are scanned for 2027-removed topics).
+// accurate for their course (blurbs are scanned against the course's bannedTerms, if it has any).
 
 export const WILDCARD_STAGES = [
   null,

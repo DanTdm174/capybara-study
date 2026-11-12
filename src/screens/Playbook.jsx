@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react'
-import { UNITS, UNIT_BY_ID } from '../data/units.js'
-import { UNIT_THEME, PALACE, VOICE } from '../data/theme.js'
+import { UNIT_BY_ID } from '../data/units.js'
+import { COURSES, unitTag } from '../data/courses.js'
+import { CHAPTERS as chapters } from '../data/chapters.glob.js'
+import { UNIT_THEME, PALACE, VOICE, routeStop } from '../data/theme.js'
 import { nextQuestion, bankSize } from '../gen/index.js'
 import { campAnswer, bumpDaily } from '../lib/engine.js'
-import { Box, Title, BossSprite } from '../components/ui.jsx'
+import { Box, Title, BossSprite, UnitTag, CourseNotice } from '../components/ui.jsx'
 import { QuestionCard } from '../components/QuestionCard.jsx'
 import * as sfx from '../lib/audio.js'
 
-const chapters = Object.fromEntries(Object.values(import.meta.glob('../data/playbook/*.js', { eager: true })).map((m) => [m.default.unitId, m.default]))
-
 const BOX_LABEL = ['', 'NEW/MISSED', 'LEARNING', 'FAMILIAR', 'SOLID', 'LOCKED IN']
-const BOX_COLOR = ['', '#e63946', '#ff9f1c', '#ffd23f', '#00a3e0', '#69be28']
+const BOX_COLOR = ['', '#e8604c', '#ff9f1c', '#f6c945', '#4cc9c0', '#8fd45a']
 
 export default function Playbook({ save, setSave, seen, study }) {
   const [unitId, setUnitId] = useState(study?.unitId || null)
@@ -40,7 +40,7 @@ export default function Playbook({ save, setSave, seen, study }) {
     const ch = chapters[unitId]
     const unit = UNIT_BY_ID[unitId]
     const t = UNIT_THEME[unitId]
-    const locus = PALACE.route.find((r) => r.unitId === unitId)
+    const locus = routeStop(unit)
     return (
       <div className="grid gap-4">
         <div className="flex flex-wrap gap-1">
@@ -51,7 +51,7 @@ export default function Playbook({ save, setSave, seen, study }) {
           <div className="flex items-center gap-3">
             <BossSprite unitId={unitId} scale={3} />
             <div className="min-w-0 flex-1">
-              <div className="pixel text-[9px] text-white/50">{unit.subject === 'stats' ? 'AP STATS' : 'AP BIO'} · UNIT {unit.num} · EXAM WEIGHT {unit.range}</div>
+              <div className="pixel text-[9px] text-white/50">{unitTag(unit).toUpperCase()}{unit.range ? ` · EXAM WEIGHT ${unit.range}` : ''}</div>
               <Title color={unit.color}>{unit.name.toUpperCase()}</Title>
               <div className="term text-lg text-white/50">{bankSize(unitId).toLocaleString()} distinct questions in this unit</div>
             </div>
@@ -60,14 +60,16 @@ export default function Playbook({ save, setSave, seen, study }) {
           {ch && <p className="prose-study mt-2"><b>Big idea:</b> {ch.bigIdea}</p>}
         </Box>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Lens title="🏈 THE HAWKS LENS" color="#69be28" text={t.hawkLens} breaks={t.hawkBreaks} />
-          <Lens title="🎰 THE CASINO LENS" color="#ffd23f" text={t.casinoLens} breaks={t.casinoBreaks} />
-        </div>
+        {(t.hawkLens || t.casinoLens) && (
+          <div className="grid gap-4 sm:grid-cols-2">
+            {t.hawkLens && <Lens title="🏈 THE HAWKS LENS" color="#8fd45a" text={t.hawkLens} breaks={t.hawkBreaks} />}
+            {t.casinoLens && <Lens title="🎰 THE CASINO LENS" color="#f6c945" text={t.casinoLens} breaks={t.casinoBreaks} />}
+          </div>
+        )}
 
         {locus && (
           <Box tone="nes-rarity-rare">
-            <Title color="#00a3e0">🏟 PALACE LOCUS: {locus.locus.toUpperCase()}</Title>
+            <Title color="#4cc9c0">🏟 PALACE LOCUS: {locus.locus.toUpperCase()}</Title>
             <p className="term mt-1 text-lg text-white/60">{locus.walk}</p>
             <p className="prose-study mt-2">{locus.image}</p>
           </Box>
@@ -78,21 +80,21 @@ export default function Playbook({ save, setSave, seen, study }) {
           return (
             <div key={c.id} id={`c-${c.id}`} className={`nes p-4 ${focus === c.id ? 'nes-gold' : ''}`}>
               <div className="flex flex-wrap items-center gap-2">
-                <Title color="#eef3f7" className="flex-1">{c.title}</Title>
-                {m && <span className="pixel px-1.5 py-0.5 text-[8px]" style={{ background: BOX_COLOR[m.box], color: '#05070f' }}>{BOX_LABEL[m.box]} · {m.correct}/{m.attempts}</span>}
+                <Title color="#f3ead7" className="flex-1">{c.title}</Title>
+                {m && <span className="pixel px-1.5 py-0.5 text-[8px]" style={{ background: BOX_COLOR[m.box], color: '#0e1a18' }}>{BOX_LABEL[m.box]} · {m.correct}/{m.attempts}</span>}
               </div>
-              <p className="prose-study mt-2">{c.core}</p>
+              {c.core && <p className="prose-study mt-2 whitespace-pre-line">{c.core}</p>}
               {c.keyTerms?.length > 0 && (
                 <dl className="mt-3 grid gap-1">
                   {c.keyTerms.map(([term, def]) => <div key={term} className="prose-study"><b className="text-gold">{term}:</b> {def}</div>)}
                 </dl>
               )}
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                <Analogy icon="🎰" label="READ IT LIKE A PAYTABLE" a={c.casino} color="#ffd23f" />
-                <Analogy icon="🏈" label="HAWKS FILM ROOM" a={c.hawks} color="#69be28" />
+                <Analogy icon="🎰" label="READ IT LIKE A PAYTABLE" a={c.casino} color="#f6c945" />
+                <Analogy icon="🏈" label="HAWKS FILM ROOM" a={c.hawks} color="#8fd45a" />
               </div>
               {c.table && (
-                <div className="mt-3 overflow-x-auto bg-ink p-2" style={{ boxShadow: '0 0 0 3px #ffd23f' }}>
+                <div className="mt-3 overflow-x-auto bg-ink p-2" style={{ boxShadow: '0 0 0 3px #f6c945' }}>
                   <div className="pixel mb-1 text-[9px] text-gold">📜 {c.table.caption}</div>
                   <table className="paytable">
                     <thead><tr>{c.table.cols.map((h) => <th key={h}>{h}</th>)}</tr></thead>
@@ -100,24 +102,32 @@ export default function Playbook({ save, setSave, seen, study }) {
                   </table>
                 </div>
               )}
+              {(c.mnemonic || c.palace) && (
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {c.mnemonic && (
+                    <div className="bg-ink p-3" style={{ boxShadow: '0 0 0 2px #b79cf2' }}>
+                      <div className="pixel text-[9px] text-violet">🧠 MNEMONIC</div>
+                      <p className="prose-study mt-1">{c.mnemonic}</p>
+                    </div>
+                  )}
+                  {c.palace && (
+                    <div className="bg-ink p-3" style={{ boxShadow: '0 0 0 2px #4cc9c0' }}>
+                      <div className="pixel text-[9px] text-spring">🏟 PALACE IMAGE{locus ? ` @ ${locus.locus}` : ''}</div>
+                      <p className="prose-study mt-1">{c.palace}</p>
+                    </div>
+                  )}
+                </div>
+              )}
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                <div className="bg-ink p-3" style={{ boxShadow: '0 0 0 2px #b45cff' }}>
-                  <div className="pixel text-[9px] text-violet">🧠 MNEMONIC</div>
-                  <p className="prose-study mt-1">{c.mnemonic}</p>
-                </div>
-                <div className="bg-ink p-3" style={{ boxShadow: '0 0 0 2px #00a3e0' }}>
-                  <div className="pixel text-[9px] text-sea">🏟 PALACE IMAGE @ {locus?.locus}</div>
-                  <p className="prose-study mt-1">{c.palace}</p>
-                </div>
-              </div>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                <div>
-                  <div className="pixel text-[9px] text-hawk">▶ RUN THE PLAY (APPLY)</div>
-                  <ol className="prose-study mt-1 list-decimal pl-5">{c.apply.map((s, i) => <li key={i}>{s}</li>)}</ol>
-                </div>
+                {c.apply?.length > 0 && (
+                  <div>
+                    <div className="pixel text-[9px] text-moss">▶ RUN THE PLAY (APPLY)</div>
+                    <ol className="prose-study mt-1 list-decimal pl-5">{c.apply.map((s, i) => <li key={i}>{s}</li>)}</ol>
+                  </div>
+                )}
                 {c.traps?.length > 0 && (
                   <div>
-                    <div className="pixel text-[9px] text-blood">⚠ TRAP PLAYS</div>
+                    <div className="pixel text-[9px] text-rust">⚠ TRAP PLAYS</div>
                     <ul className="prose-study mt-1 list-disc pl-5">{c.traps.map((s, i) => <li key={i}>{s}</li>)}</ul>
                   </div>
                 )}
@@ -139,7 +149,7 @@ export default function Playbook({ save, setSave, seen, study }) {
 
         {ch?.strategy && (
           <Box tone="nes-green">
-            <Title color="#69be28">GAME PLAN FOR THIS UNIT</Title>
+            <Title color="#8fd45a">GAME PLAN FOR THIS UNIT</Title>
             <div className="mt-2 grid gap-4 sm:grid-cols-2">
               <div>
                 <div className="pixel text-[9px] text-violet">🧠 MEMORIZE</div>
@@ -167,11 +177,13 @@ export default function Playbook({ save, setSave, seen, study }) {
           <button className="btn btn-dark" onClick={() => setView('methods')}>🧠 HOW TO STUDY (METHODS)</button>
         </div>
       </Box>
-      {['stats', 'bio'].map((subj) => (
-        <div key={subj}>
-          <Title color={subj === 'stats' ? '#00a3e0' : '#69be28'} className="mb-2">{subj === 'stats' ? 'AP STATISTICS' : 'AP BIOLOGY'}</Title>
+      {COURSES.map((course) => (
+        <div key={course.id}>
+          <Title color={course.color} className="mb-1">{course.name.toUpperCase()}</Title>
+          {course.edition && <p className="term mb-1 text-base leading-tight text-white/50">{course.edition}</p>}
+          <CourseNotice courseId={course.id} className="mb-2" />
           <div className="grid gap-2 sm:grid-cols-2">
-            {UNITS.filter((u) => u.subject === subj).map((u) => {
+            {course.units.map((u) => {
               const ch = chapters[u.id]
               const keys = Object.keys(save.concepts).filter((k) => k.startsWith(`${u.id}/`))
               const locked = keys.filter((k) => save.concepts[k].box >= 4).length
@@ -197,7 +209,7 @@ function Lens({ title, color, text, breaks }) {
     <div className="nes p-3">
       <div className="pixel text-[9px]" style={{ color }}>{title}</div>
       <p className="prose-study mt-1">{text}</p>
-      {breaks && <p className="prose-study mt-2 text-sm text-white/60"><b className="text-blood">Where it breaks:</b> {breaks}</p>}
+      {breaks && <p className="prose-study mt-2 text-sm text-white/60"><b className="text-rust">Where it breaks:</b> {breaks}</p>}
     </div>
   )
 }
@@ -208,7 +220,7 @@ function Analogy({ icon, label, a, color }) {
     <div className="bg-ink p-3" style={{ boxShadow: `0 0 0 2px ${color}` }}>
       <div className="pixel text-[9px]" style={{ color }}>{icon} {label}</div>
       <p className="prose-study mt-1">{a.analogy}</p>
-      <p className="prose-study mt-2 text-sm text-white/60"><b className="text-blood">Where it breaks:</b> {a.breaks.replace(/^Breaks:\s*/i, '')}</p>
+      <p className="prose-study mt-2 text-sm text-white/60"><b className="text-rust">Where it breaks:</b> {a.breaks.replace(/^Breaks:\s*/i, '')}</p>
     </div>
   )
 }
@@ -222,9 +234,9 @@ function PalaceWalk({ back, open }) {
     <div className="grid gap-4">
       <button className="btn btn-sm btn-dark w-fit" onClick={back}>◂ PLAYBOOK</button>
       <Box tone="nes-rarity-rare">
-        <Title color="#00a3e0">🏟 MEMORY PALACE: {PALACE.venue.toUpperCase()}</Title>
+        <Title color="#4cc9c0">🏟 MEMORY PALACE: {PALACE.venue.toUpperCase()}</Title>
         <p className="prose-study mt-2">{PALACE.intro}</p>
-        <p className="term mt-2 text-lg text-white/60">How to use it: walk the 13 stops in order. At each stop, cover the image and try to recall it, and every unit idea it encodes, before revealing it. Recall first, then check. That retrieval is what makes it stick.</p>
+        <p className="term mt-2 text-lg text-white/60">How to use it: walk the {PALACE.route.length} stops in order. At each stop, cover the image and try to recall it, and every unit idea it encodes, before revealing it. Recall first, then check. That retrieval is what makes it stick.</p>
       </Box>
       <Box>
         <div className="flex items-center gap-3">
@@ -232,7 +244,7 @@ function PalaceWalk({ back, open }) {
           <div>
             <div className="pixel text-[9px] text-white/50">STOP {step + 1} / {PALACE.route.length}</div>
             <Title color={unit.color}>{r.locus.toUpperCase()}</Title>
-            <div className="term text-lg text-white/60">{unit.subject === 'stats' ? 'Stats' : 'Bio'} U{unit.num}: {unit.name}</div>
+            <div className="term text-lg text-white/60"><UnitTag unitId={unit.id} className="" />: {unit.name}</div>
           </div>
         </div>
         <p className="term mt-3 text-xl text-white/70">🚶 {r.walk}</p>
@@ -271,10 +283,10 @@ function Methods({ back }) {
     <div className="grid gap-4">
       <button className="btn btn-sm btn-dark w-fit" onClick={back}>◂ PLAYBOOK</button>
       {methods.map(([t, d]) => (
-        <Box key={t}><Title color="#ffd23f">{t}</Title><p className="prose-study mt-2">{d}</p></Box>
+        <Box key={t}><Title color="#f6c945">{t}</Title><p className="prose-study mt-2">{d}</p></Box>
       ))}
       <Box tone="nes-green">
-        <Title color="#69be28">COACH’S TIPS</Title>
+        <Title color="#8fd45a">COACH’S TIPS</Title>
         <ul className="prose-study mt-2 list-disc pl-5">{VOICE.studyTips.map((s) => <li key={s}>{s}</li>)}</ul>
       </Box>
     </div>

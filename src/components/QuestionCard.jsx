@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { UNIT_BY_ID } from '../data/units.js'
+import { UnitTag } from './ui.jsx'
 
 const LETTERS = ['A', 'B', 'C', 'D']
 
@@ -36,26 +36,25 @@ export function QuestionCard({ q, onAnswer, onNext, nextLabel = 'NEXT ▸', gold
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  const unit = UNIT_BY_ID[q.unitId]
   const correct = picked && picked === q.correctId
   const left = timerSeconds ? Math.max(0, timerSeconds - elapsed) : null
 
   return (
     <div className={`nes p-4 ${golden ? 'nes-gold' : ''}`}>
       <div className="mb-2 flex flex-wrap items-center gap-2">
-        <span className="pixel text-[9px]" style={{ color: unit.color }}>{unit.subject === 'stats' ? 'AP STATS' : 'AP BIO'} · U{unit.num}</span>
+        <UnitTag unitId={q.unitId} />
         {golden && <span className="pixel blink text-[9px] text-gold">★ GOLDEN QUESTION ×5 ★</span>}
         {q.kind && <span className="term ml-auto text-base text-white/40">{q.kind === 'calc' ? 'CALC' : q.kind === 'classic' ? 'CLASSIC' : q.kind.toUpperCase()}</span>}
-        {left != null && !picked && <span className={`pixel text-[9px] ${left > 0 ? 'text-hawk' : 'text-white/40'}`}>⏱ {left > 0 ? `${Math.ceil(left)}s BONUS` : 'NO BONUS'}</span>}
+        {left != null && !picked && <span className={`pixel text-[9px] ${left > 0 ? 'text-moss' : 'text-white/40'}`}>⏱ {left > 0 ? `${Math.ceil(left)}s BONUS` : 'NO BONUS'}</span>}
       </div>
       <p className="prose-study whitespace-pre-line text-base sm:text-[17px]">{q.prompt}</p>
       <div className="mt-4 grid gap-3">
         {q.choices.map((c, i) => {
           const isKey = c.id === q.correctId
-          let style = 'bg-ink hover:bg-[#13284d]'
-          if (picked) style = isKey ? 'bg-[#1d4d12]' : picked === c.id ? 'bg-[#5a1218]' : 'bg-ink opacity-50'
+          let style = 'bg-ink hover:bg-[#1f3d38]'
+          if (picked) style = isKey ? 'bg-[#27521f]' : picked === c.id ? 'bg-[#5e241c]' : 'bg-ink opacity-50'
           return (
-            <button key={c.id} disabled={!!picked} onClick={() => choose(c.id)} className={`flex items-start gap-3 px-3 py-2.5 text-left ${style}`} style={{ boxShadow: '0 0 0 3px #eef3f7' }}>
+            <button key={c.id} disabled={!!picked} onClick={() => choose(c.id)} className={`flex items-start gap-3 px-3 py-2.5 text-left ${style}`} style={{ boxShadow: '0 0 0 3px #f3ead7' }}>
               <span className="pixel mt-0.5 text-[11px] text-gold">{LETTERS[i]}</span>
               <span className="prose-study">{c.text}</span>
             </button>
@@ -64,7 +63,7 @@ export function QuestionCard({ q, onAnswer, onNext, nextLabel = 'NEXT ▸', gold
       </div>
       {picked && (
         <div className="pop mt-4">
-          <div className={`pixel text-sm ${correct ? 'text-hawk' : 'text-blood'}`}>{correct ? '▶ TOUCHDOWN! CORRECT' : '✖ INTERCEPTED. WRONG'}</div>
+          <div className={`pixel text-sm ${correct ? 'text-moss' : 'text-rust'}`}>{correct ? '▶ TOUCHDOWN! CORRECT' : '✖ INTERCEPTED. WRONG'}</div>
           <p className="prose-study mt-2"><b>Why:</b> {q.explanation}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {onNext && <button className="btn btn-blue" onClick={onNext}>{nextLabel}</button>}

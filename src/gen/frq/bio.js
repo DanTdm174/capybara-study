@@ -13,7 +13,6 @@ const ENZ = [
 ]
 const enzyme = {
   id: 'frq-bio-enzyme',
-  subject: 'bio',
   unitId: 'bio-3',
   concept: 'enzyme-environment',
   title: 'Enzyme activity and temperature',
@@ -82,7 +81,6 @@ const HW = [
 ]
 const hardyWeinberg = {
   id: 'frq-bio-hardy-weinberg',
-  subject: 'bio',
   unitId: 'bio-7',
   concept: 'hardy-weinberg',
   title: 'Allele frequencies (Hardy–Weinberg)',
@@ -146,7 +144,6 @@ const CROSSES = [
 ]
 const chiSquare = {
   id: 'frq-bio-chi-square',
-  subject: 'bio',
   unitId: 'bio-5',
   concept: 'chi-square',
   title: 'Test a genetic cross (chi-square)',
@@ -215,7 +212,6 @@ const BASES = ['A', 'U', 'G', 'C']
 const ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th', '13th', '14th', '15th']
 const mutation = {
   id: 'frq-bio-mutation',
-  subject: 'bio',
   unitId: 'bio-6',
   concept: 'mutations',
   title: 'Gene to protein, and a mutation',
@@ -296,7 +292,6 @@ const POP = [
 ]
 const logistic = {
   id: 'frq-bio-logistic',
-  subject: 'bio',
   unitId: 'bio-8',
   concept: 'population-growth',
   title: 'Population growth near carrying capacity',

@@ -98,7 +98,7 @@ export default function App() {
         {tab === 'challenge' && <Suspense fallback={<Loading what="THE CHALLENGE BOARD" />}><Challenge {...ctx} incoming={incoming} clearIncoming={clearIncoming} /></Suspense>}
         {tab === 'roster' && <Roster {...ctx} />}
       </main>
-      <MusicBar save={save} setSave={setSave} />
+      <MusicBar />
     </div>
   )
 }
@@ -124,7 +124,7 @@ function Header({ save, setSave }) {
           <HeroSprite heroId={hero.id} scale={3} className="bob" />
           <div className="min-w-0 flex-1">
             <div className="pixel truncate text-[10px]">{hero.name} <span className="text-gold">{'★'.repeat(h.stars)}</span> <span className="text-white/50">LV {h.level}</span></div>
-            <Bar value={h.xp} max={xpToNext(h.level)} color="#00a3e0" className="mt-1" />
+            <Bar value={h.xp} max={xpToNext(h.level)} color="#4cc9c0" className="mt-1" />
           </div>
           <div className="term hidden text-lg leading-tight text-white/70 sm:block">ATK {st.atk} · DEF {st.def}<br />HP {st.hp} · PWR {power(save)}</div>
         </div>

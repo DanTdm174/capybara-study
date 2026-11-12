@@ -1,8 +1,7 @@
-// Dopamine Casino for macOS: a native shell around the web game.
+// Capybara Study for macOS: a native shell around the web game.
 //
 // What the Swift side adds over a browser tab:
 //   • serves the built game from inside the app bundle (works offline, no dev server)
-//   • drives Music.app directly (Music.swift), so the jukebox works without `npm run dev`
 //   • Dock badge = concepts due for review; a notification when the next one comes due
 //   • native menus: ⌘1–⌘9 switch tabs, File → Export Save…, standard Edit shortcuts
 //   • native Save/Open panels, alerts and confirms for the web UI
@@ -12,17 +11,21 @@ import Cocoa
 import UserNotifications
 import WebKit
 
+/// The product name, in one place. scripts/build-mac.sh writes the same name
+/// (from package.json "productName") into Info.plist.
+let appName = "Capybara Study"
+
 let tabs: [(id: String, title: String)] = [
   ("lobby", "Lobby"), ("machine", "Reel"), ("camp", "Training Camp"), ("redzone", "Red Zone Rush"), ("arena", "Bosses"),
   ("playbook", "Playbook"), ("binder", "Wildcards"), ("film", "Film Room"), ("roster", "Roster"),
 ]
 
 // ---------------------------------------------------------------------------
-// app:// scheme: static files from the bundle + the native music API
+// app:// scheme: static files from the bundle. Nothing else: the app makes no
+// network requests and controls no other app.
 // ---------------------------------------------------------------------------
 final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
   let root: URL
-  private var live = Set<ObjectIdentifier>() // tasks WebKit has not cancelled (main thread only)
   init(root: URL) { self.root = root.standardizedFileURL }
 
   private static let mime: [String: String] = [
@@ -33,7 +36,6 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
 
   func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
     guard let url = task.request.url else { return task.didFailWithError(URLError(.badURL)) }
-    if url.path.hasPrefix("/api/music") { return music(task, url) }
     var path = url.path
     if path.isEmpty || path == "/" { path = "/index.html" }
     let file = root.appendingPathComponent(String(path.dropFirst())).standardizedFileURL
@@ -44,30 +46,13 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
     respond(task, url, 200, Self.mime[file.pathExtension.lowercased()] ?? "application/octet-stream", data)
   }
 
-  func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) { live.remove(ObjectIdentifier(task)) }
+  func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
 
   private func respond(_ task: WKURLSchemeTask, _ url: URL, _ status: Int, _ type: String, _ body: Data) {
     let headers = ["Content-Type": type, "Content-Length": String(body.count), "Cache-Control": "no-store"]
     task.didReceive(HTTPURLResponse(url: url, statusCode: status, httpVersion: "HTTP/1.1", headerFields: headers)!)
     task.didReceive(body)
     task.didFinish()
-  }
-
-  private func music(_ task: WKURLSchemeTask, _ url: URL) {
-    var action = url.path.replacingOccurrences(of: "/api/music", with: "").trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-    if action.isEmpty { action = "state" }
-    let id = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "id" }?.value
-    let method = task.request.httpMethod ?? "GET"
-    let key = ObjectIdentifier(task)
-    live.insert(key)
-    DispatchQueue.global(qos: .userInitiated).async {
-      let (status, body) = Music.handle(action: action, method: method, playlistID: id)
-      let data = (try? JSONSerialization.data(withJSONObject: body)) ?? Data("{\"ok\":false}".utf8)
-      DispatchQueue.main.async {
-        guard self.live.remove(key) != nil else { return } // WebKit stopped this task; touching it now would throw
-        self.respond(task, url, status, "application/json", data)
-      }
-    }
   }
 }
 
@@ -80,16 +65,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
   let webRoot: URL
   let selfTestDir: URL?
   let persistentStore: Bool // self-test only: use the app's real data store (for the relaunch check)
+  let selfTestWidth: CGFloat // self-test only: window width for the screenshots (1200 desktop, 390 phone)
   private var askedForNotifications = false
   // Notifications need a real app bundle, and the self-test must never prompt for them.
   private var canNotify: Bool { selfTestDir == nil && Bundle.main.bundleIdentifier != nil }
 
-  init(webRoot: URL, selfTestDir: URL?, persistentStore: Bool = false) { self.webRoot = webRoot; self.selfTestDir = selfTestDir; self.persistentStore = persistentStore }
+  init(webRoot: URL, selfTestDir: URL?, persistentStore: Bool = false, selfTestWidth: CGFloat = 900) {
+    self.webRoot = webRoot; self.selfTestDir = selfTestDir; self.persistentStore = persistentStore; self.selfTestWidth = selfTestWidth
+  }
 
   func applicationDidFinishLaunching(_ note: Notification) {
     let cfg = WKWebViewConfiguration()
     cfg.setURLSchemeHandler(GameSchemeHandler(root: webRoot), forURLScheme: "app")
-    cfg.userContentController.add(self, name: "dopamine")
+    cfg.userContentController.add(self, name: "capybara")
     cfg.mediaTypesRequiringUserActionForPlayback = [] // 8-bit sound effects without a click first
     cfg.websiteDataStore = selfTestDir == nil || persistentStore ? .default() : .nonPersistent() // a self-test uses a throwaway store unless told otherwise
 
@@ -100,12 +88,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     web.allowsBackForwardNavigationGestures = false
 
     window = NSWindow(contentRect: web.frame, styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-    window.title = "Dopamine Casino"
+    window.title = appName
     window.backgroundColor = NSColor(red: 0.02, green: 0.027, blue: 0.059, alpha: 1)
-    window.minSize = NSSize(width: 420, height: 560)
+    window.minSize = NSSize(width: 360, height: 560)
     window.contentView = web
     window.center()
-    window.setFrameAutosaveName("DopamineCasinoMain")
+    window.setFrameAutosaveName("CapybaraStudyMain")
     window.isReleasedWhenClosed = false
 
     NSApp.mainMenu = buildMenu()
@@ -131,11 +119,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
       it.target = target
       return it
     }
-    add("Dopamine Casino", [
-      item("About Dopamine Casino", #selector(NSApplication.orderFrontStandardAboutPanel(_:))),
+    add(appName, [
+      item("About \(appName)", #selector(NSApplication.orderFrontStandardAboutPanel(_:))),
       .separator(),
-      item("Hide Dopamine Casino", #selector(NSApplication.hide(_:)), "h"),
-      item("Quit Dopamine Casino", #selector(NSApplication.terminate(_:)), "q"),
+      item("Hide \(appName)", #selector(NSApplication.hide(_:)), "h"),
+      item("Quit \(appName)", #selector(NSApplication.terminate(_:)), "q"),
     ])
     add("File", [
       item("Export Save…", #selector(exportSave), "e", target: self),
@@ -185,7 +173,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     case "exportSave":
       guard let json = body["json"] as? String else { return }
       let panel = NSSavePanel()
-      panel.nameFieldStringValue = body["name"] as? String ?? "dopamine-casino-save.json"
+      panel.nameFieldStringValue = body["name"] as? String ?? "capybara-study-save.json"
       panel.allowedContentTypes = [.json]
       panel.beginSheetModal(for: window) { r in
         if r == .OK, let url = panel.url { try? json.write(to: url, atomically: true, encoding: .utf8) }
@@ -279,7 +267,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     }
   }
   private func runSelfTest() {
-    window.setFrame(NSRect(x: 0, y: 0, width: 900, height: 1300), display: false)
+    window.minSize = NSSize(width: 200, height: 200)
+    window.setFrame(NSRect(x: 0, y: 0, width: selfTestWidth, height: 1300), display: false)
     window.orderFrontRegardless() // WebKit only paints (and snapshots) a window that is on screen
     let scriptURL = selfTestDir!.appendingPathComponent("steps.json")
     // steps.json: [{ "name": "...", "js": "async JS run in the page; its return value is recorded", "wait": seconds }]
