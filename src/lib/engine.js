@@ -238,7 +238,7 @@ export function questPool(courseIds) {
   const hasFrq = courses.some((c) => c.frq.length)
   const hasBuiltin = courses.some((c) => c.source === 'builtin')
   const base = BASE_QUESTS.filter((q) => (!q.needsFrq || hasFrq) && (!q.needsBuiltin || hasBuiltin))
-  return [...base.slice(0, 8), ...courses.map(courseQuest), ...base.slice(8)]
+  return [...base.slice(0, 8), ...courses.filter((c) => !c.empty).map(courseQuest), ...base.slice(8)]
 }
 
 /** Three quests for the day, deterministic from the date. `courseIds` defaults to every registered course. */

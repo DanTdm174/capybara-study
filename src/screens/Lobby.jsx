@@ -163,6 +163,7 @@ function SaveTools({ save }) {
         <label className="btn btn-sm btn-dark">⬆ IMPORT SAVE<input type="file" accept="application/json,.json" className="hidden" onChange={onFile} /></label>
       </div>
       <p className="term mt-1 text-base text-white/50">{isNative() ? 'The Mac app keeps its own save, separate from your browser. Export in one, import in the other to carry progress over.' : 'Each browser and the Mac app keep separate saves. Export here and import there to move your progress.'}</p>
+      <p className="term text-base text-white/50">Courses you made are not in this file. They are exported separately from the Workshop: import them there before importing a save.</p>
       {err && <p className="term text-lg text-rust">{err}</p>}
     </div>
   )

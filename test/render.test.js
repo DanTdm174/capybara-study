@@ -85,6 +85,8 @@ async function renderEverything(label, { courses = [] } = {}) {
   await screen('FilmRoom', '/src/screens/FilmRoom.jsx')
   await screen('Challenge', '/src/screens/Challenge.jsx')
   await screen('Roster', '/src/screens/Roster.jsx')
+  const W = await mod('/src/lib/workshop.js')
+  await screen('Workshop', '/src/screens/Workshop.jsx', { workshop: W.emptyStore(), changeWorkshop: noop })
   await screen('PalaceWalk', '/src/screens/Playbook.jsx', { back: noop, open: noop }, 'PalaceWalk')
   // every unit: its chapter page, a question card, and a fight in each phase
   for (const unitId of units) {
@@ -138,4 +140,86 @@ test('every screen renders with a non-exam fixture course, with no screen or eng
   assert.match(only.Arena, /KITCHEN GARDEN BASICS/)
   assert.doesNotMatch(only.Arena, /AP STATISTICS|AP BIOLOGY/, 'courses that are switched off stay out of the rival board')
   assert.match(only.RedZone, /None of the courses you have switched on include written-answer questions/)
+})
+
+/** A course made the way a player makes one, through the Workshop's own functions. */
+function workshopCourse(W) {
+  const ok = (r) => { assert.equal(r.error, undefined, r.error); return r }
+  let r = ok(W.createCourse(W.emptyStore(), 'Tide Pools <b>& Kin</b>'))
+  const id = r.id
+  const ids = []
+  for (const [unit, concept] of [['Rock Shelf', 'Anemones'], ['Sandy Floor', 'Crabs']]) {
+    r = ok(W.addUnit(r.store, id, unit))
+    const num = r.num
+    r = ok(W.addConcept(r.store, id, num, concept, `${concept} live here.\nLook closely.`))
+    ids.push({ num, conceptId: r.conceptId })
+    r = { ...r, ...ok(W.quickPaste(r.store, id, r.conceptId, `${concept} front one? | ${concept} one\n${concept} front two? | ${concept} two\n<img src=x> ${concept}? | yes | no | maybe | never`)) }
+  }
+  return { store: r.store, id, ...ids[0] }
+}
+
+test('every screen renders with a course made in the Workshop', async (t) => {
+  const W = await mod('/src/lib/workshop.js')
+  const G = await mod('/src/gen/index.js')
+  const C = await mod('/src/data/courses.js')
+  const made = workshopCourse(W)
+  const fingerprint = G.fingerprint
+  W.installStore(made.store, G)
+  t.after(() => W.installStore(W.emptyStore(), G))
+  assert.equal(C.COURSE_BY_ID[made.id].source, 'user')
+  assert.equal(G.fingerprint, fingerprint)
+
+  const all = await renderEverything('with a Workshop course')
+  for (const name of ['Camp', 'Arena', 'Playbook', 'Binder', 'FilmRoom']) assert.match(all[name], /Tide Pools|TIDE POOLS/, `${name} does not show the course`)
+  assert.match(all[`Playbook ${made.id}-1`], /Anemones live here\./, 'concept notes read as a chapter')
+  assert.doesNotMatch(all[`Playbook ${made.id}-1`], /Big idea|still being written/)
+  assert.doesNotMatch(Object.values(all).join(''), /<img src=x|<b>&/, 'typed markup stays text')
+  assert.match(all.Playbook, /&lt;B&gt;&amp; KIN/)
+  const only = await renderEverything('Workshop course only', { courses: [made.id] })
+  assert.doesNotMatch(only.Arena, /AP STATISTICS/)
+
+  // the Workshop itself, at every depth
+  const E = await mod('/src/lib/engine.js')
+  const Workshop = (await mod('/src/screens/Workshop.jsx')).default
+  const view = (start, store = made.store) => html(h(Workshop, { save: E.newSave(), go: noop, workshop: store, changeWorkshop: noop, start }))
+  const views = [view(null), view({ courseId: made.id }), view({ courseId: made.id, num: made.num }), view({ courseId: made.id, num: made.num, conceptId: made.conceptId })]
+  for (const [i, text] of views.entries()) {
+    assert.ok(!text.includes('<!--$!-->') && text.length > 200, `Workshop view ${i} failed`)
+    assert.ok(text.includes(W.NOTICE), `Workshop view ${i} has no notice`)
+    assert.doesNotMatch(text, /<img src=x|<b>&/)
+    assert.doesNotMatch(text.replace(/<[^>]+>/g, ' '), /undefined|NaN|\[object Object\]/)
+  }
+  assert.match(views[1], /Rock Shelf/)
+  assert.match(views[3], /QUICK PASTE/)
+
+  // a half-built course: nothing playable yet, and no screen minds
+  let half = W.createCourse(W.emptyStore(), 'Half Built')
+  const halfId = half.id
+  half = W.addUnit(half.store, halfId, 'Start')
+  half = W.addConcept(half.store, halfId, half.num, 'Only a card')
+  half = W.saveQuestion(half.store, halfId, half.conceptId, { kind: 'card', front: 'f', back: 'b' })
+  W.installStore(half.store, G)
+  const ctx = { save: { ...E.newSave(), settings: { muted: false, weakness: false, courses: [halfId] } }, setSave: noop, go: noop, seen: new Set(), openStudy: noop, setLocked: noop }
+  const page = async (path, props = {}) => html(h((await mod(path)).default, { ...ctx, ...props }))
+  assert.match(await page('/src/screens/Arena.jsx'), /disabled=""[^]*no questions yet/)
+  assert.match(await page('/src/screens/Camp.jsx'), /have no questions yet/)
+  assert.match(await page('/src/screens/Playbook.jsx', { study: { unitId: `${halfId}-1`, concept: null, n: 1 } }), /No playable questions/)
+  assert.match(view({ courseId: halfId }, half.store), /different back/)
+})
+
+test('the app installs stored courses before it loads the save', async (t) => {
+  const fresh = await createServer({ root, configFile: false, logLevel: 'silent', appType: 'custom', plugins: [react()], server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true, include: [] } })
+  t.after(async () => { store.clear(); await fresh.close() })
+  const W = await mod('/src/lib/workshop.js')
+  const made = workshopCourse(W)
+  const E = await mod('/src/lib/engine.js')
+  const unitId = `${made.id}-${made.num}`
+  const mistake = { id: 'm1', at: 1, unitId, concept: made.conceptId, prompt: 'p', choices: [0, 1, 2, 3].map((i) => ({ id: `c${i}`, text: `t${i}` })), correctId: 'c0', explanation: 'e', picked: 'c1', fixed: false, misses: 1 }
+  store.clear()
+  store.set(W.WORKSHOP_KEY, JSON.stringify(made.store))
+  store.set(E.SAVE_KEY, JSON.stringify({ ...E.newSave(), mistakes: [mistake], settings: { courses: [made.id] } }))
+  await fresh.ssrLoadModule('/src/App.jsx') // nothing else: importing the app has to be enough
+  const loaded = (await fresh.ssrLoadModule('/src/lib/engine.js')).loadSave()
+  assert.deepEqual(loaded.settings.courses, [made.id])
+  assert.equal(loaded.mistakes.length, 1)
 })

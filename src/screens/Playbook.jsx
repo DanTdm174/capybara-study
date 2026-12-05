@@ -24,7 +24,7 @@ export default function Playbook({ save, setSave, seen, study }) {
 
   const startDrill = (concept) => {
     sfx.playClick()
-    setDrill({ concept, q: nextQuestion(unitId, { seen, concept }) })
+    setDrill({ concept, n: (drill?.n || 0) + 1, q: nextQuestion(unitId, { seen, concept }) })
     const key = `${unitId}/${concept}`
     setSave((s) => {
       const drilled = s.daily.drilled || []
@@ -56,8 +56,9 @@ export default function Playbook({ save, setSave, seen, study }) {
               <div className="term text-lg text-white/50">{bankSize(unitId).toLocaleString()} distinct questions in this unit</div>
             </div>
           </div>
-          {ch ? <p className="prose-study mt-3 italic">{ch.hook}</p> : <p className="prose-study mt-3 text-white/60">This chapter is still being written.</p>}
-          {ch && <p className="prose-study mt-2"><b>Big idea:</b> {ch.bigIdea}</p>}
+          {!ch && <p className="prose-study mt-3 text-white/60">This chapter is still being written.</p>}
+          {ch?.hook && <p className="prose-study mt-3 italic">{ch.hook}</p>}
+          {ch?.bigIdea && <p className="prose-study mt-2"><b>Big idea:</b> {ch.bigIdea}</p>}
         </Box>
 
         {(t.valleyLens || t.everydayLens) && (
@@ -132,14 +133,16 @@ export default function Playbook({ save, setSave, seen, study }) {
                   </div>
                 )}
               </div>
-              <button className="btn btn-sm mt-3" onClick={() => startDrill(c.id)}>♨️ PRACTICE THIS</button>
+              {c.practice === false
+                ? <p className="term mt-3 text-lg text-white/50">No playable questions for this concept yet.</p>
+                : <button className="btn btn-sm mt-3" onClick={() => startDrill(c.id)}>♨️ PRACTICE THIS</button>}
               {drill?.concept === c.id && drill.q && (
                 <div className="mt-3">
                   <QuestionCard
-                    key={drill.q.key}
+                    key={`${drill.n}:${drill.q.key}`}
                     q={drill.q}
                     onAnswer={(correct, picked) => { setSave((s) => campAnswer(s, drill.q, correct, Date.now(), { picked }).save); if (correct) sfx.playHit(); else sfx.playMiss() }}
-                    onNext={() => setDrill({ concept: c.id, q: nextQuestion(unitId, { seen, concept: c.id }) })}
+                    onNext={() => setDrill({ concept: c.id, n: drill.n + 1, q: nextQuestion(unitId, { seen, concept: c.id }) })}
                   />
                 </div>
               )}

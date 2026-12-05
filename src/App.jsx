@@ -14,9 +14,16 @@ const Binder = lazy(() => import('./screens/Binder.jsx'))
 const RedZone = lazy(() => import('./screens/RedZone.jsx'))
 const FilmRoom = lazy(() => import('./screens/FilmRoom.jsx'))
 const Challenge = lazy(() => import('./screens/Challenge.jsx'))
+const Workshop = lazy(() => import('./screens/Workshop.jsx'))
 import Roster from './screens/Roster.jsx'
 import { challengeFromHash } from './lib/challenge.js'
 import { useNative } from './lib/native.js'
+import * as bank from './gen/index.js'
+import { bootUserCourses, installStore, installedUserIds, reconcileSave, saveStore } from './lib/workshop.js'
+
+// Courses made on this device join the registry now, before any save is loaded:
+// loading a save drops ids it does not recognise.
+const booted = bootUserCourses({ bank })
 
 const TABS = MODES.map((m) => [m.id, m.icon, m.tab])
 // Screens reachable by link or button but not shown in the tab bar.
@@ -35,6 +42,19 @@ export default function App() {
   const [study, setStudy] = useState(null) // { unitId, concept } deep-link into the playbook
   const [locked, setLocked] = useState(false) // true mid-fight: no tab switching
   const [seen] = useState(() => new Set()) // per-session question keys: no repeats
+
+  const [workshop, setWorkshop] = useState(booted.store)
+  /** Apply an edited set of courses. `error` is a message for the player if it could not be saved. */
+  const changeWorkshop = useCallback((next) => {
+    const written = saveStore(next)
+    if (written.tooBig) return { applied: false, error: written.error }
+    const before = installedUserIds()
+    installStore(next, bank)
+    const added = installedUserIds().filter((id) => !before.includes(id))
+    setWorkshop(next)
+    setSave((s) => reconcileSave(s, next, added)) // a new save object, so every screen re-reads the registry
+    return { applied: true, error: written.error }
+  }, [])
 
   useEffect(() => writeSave(save), [save])
   useEffect(() => sfx.setMuted(save.settings.muted), [save.settings.muted])
@@ -87,6 +107,7 @@ export default function App() {
         {tab === 'film' && <Suspense fallback={<Loading id="film" />}><FilmRoom {...ctx} /></Suspense>}
         {tab === 'challenge' && <Suspense fallback={<Loading id="challenge" />}><Challenge {...ctx} incoming={incoming} clearIncoming={clearIncoming} /></Suspense>}
         {tab === 'roster' && <Roster {...ctx} />}
+        {tab === 'workshop' && <Suspense fallback={<Loading id="workshop" />}><Workshop {...ctx} workshop={workshop} changeWorkshop={changeWorkshop} problem={booted.problem} /></Suspense>}
       </main>
       <MusicBar />
     </div>

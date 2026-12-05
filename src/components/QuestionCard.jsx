@@ -57,7 +57,7 @@ export function QuestionCard({ q, onAnswer, onNext, nextLabel = 'NEXT ▸', gold
           return (
             <button key={c.id} disabled={!!picked} onClick={() => choose(c.id)} className={`flex items-start gap-3 px-3 py-2.5 text-left ${style}`} style={{ boxShadow: '0 0 0 3px #f3ead7' }}>
               <span className="pixel mt-0.5 text-[11px] text-gold">{LETTERS[i]}</span>
-              <span className="prose-study">{c.text}</span>
+              <span className="prose-study min-w-0">{c.text}</span>
             </button>
           )
         })}

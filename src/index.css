@@ -51,6 +51,9 @@ canvas.sprite, img.sprite { image-rendering: pixelated; image-rendering: crisp-e
     0 0 0 4px #0e1a18, 6px 6px 0 4px rgba(0,0,0,.6);
   margin: 4px;
 }
+/* players type their own course names and notes: a very long word wraps instead of widening the page */
+main, .nes { overflow-wrap: anywhere; }
+main table { overflow-wrap: normal; }
 .nes-dark { background: #0e1a18; }
 .nes-green { box-shadow: 0 -4px 0 0 #8fd45a, 0 4px 0 0 #8fd45a, -4px 0 0 0 #8fd45a, 4px 0 0 0 #8fd45a, 0 0 0 4px #0e1a18, 6px 6px 0 4px rgba(0,0,0,.6); }
 .nes-gold { box-shadow: 0 -4px 0 0 #f6c945, 0 4px 0 0 #f6c945, -4px 0 0 0 #f6c945, 4px 0 0 0 #f6c945, 0 0 0 4px #0e1a18, 0 0 28px 6px rgba(246,201,69,.45); }

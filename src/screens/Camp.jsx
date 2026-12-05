@@ -3,7 +3,7 @@ import confetti from 'canvas-confetti'
 import { UNIT_BY_ID } from '../data/units.js'
 import { enabledUnits, enabledCourseIds } from '../data/courses.js'
 import { WORLD, VOICE } from '../data/theme.js'
-import { nextQuestion, ALL_CONCEPTS } from '../gen/index.js'
+import { nextQuestion, bankSize, ALL_CONCEPTS } from '../gen/index.js'
 import { campAnswer, pickUnit, dueConcepts, FEVER_AT, HERO_BY_ID, canEncounter, signWildcard, evolutions, ENCOUNTER_P, SIGN_STREAK, SIGN_BONUS, EVOLVE_BONUS } from '../lib/engine.js'
 import { WILDCARD_BY_KEY, WILDCARD_STAGES } from '../data/wildcards.js'
 import { Box, Title, HeroSprite, Floaters, CritterSprite, CourseToggles, UnitSelect } from '../components/ui.jsx'
@@ -16,6 +16,7 @@ const GOLDEN_P = 0.04
 export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) {
   const [mode, setMode] = useState('auto') // auto | due | unitId
   const [q, setQ] = useState(null)
+  const [draws, setDraws] = useState(0) // the same card can come up twice running: each draw gets a fresh card
   const [golden, setGolden] = useState(false)
   const [floaters, pushFloat] = useFloaters()
   const [banner, setBanner] = useState(null)
@@ -25,9 +26,10 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
   // no tab-hopping mid-encounter (it would silently drop the Wildcard)
   useEffect(() => { setLocked(!!encounter); return () => setLocked(false) }, [encounter, setLocked])
   const set = (k, v) => setSave((s) => ({ ...s, settings: { ...s.settings, [k]: v } }))
-  const due = dueConcepts(save)
+  const quizzable = new Set(ALL_CONCEPTS) // a card removed in the Workshop can leave a review with nothing to ask
+  const due = dueConcepts(save).filter((k) => quizzable.has(k))
   // concepts never answered yet, limited to the courses that are switched on
-  const units = enabledUnits(save.settings)
+  const units = enabledUnits(save.settings).filter((u) => bankSize(u.id))
   const unitIds = new Set(units.map((u) => u.id))
   const fresh = ALL_CONCEPTS.filter((k) => !save.concepts[k] && unitIds.has(k.split('/')[0]))
 
@@ -46,6 +48,7 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
     // a unit can be empty (a course still being written): fall back to any enabled unit that has questions
     for (let i = 0; !next && i < units.length; i++) next = nextQuestion(units[i].id, { seen })
     setQ(next)
+    setDraws((n) => n + 1)
     setGolden(Math.random() < GOLDEN_P)
     setBanner(null)
     setMoment(null)
@@ -145,10 +148,11 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
       <div className="relative z-10">
         <Floaters items={floaters} />
         {q ? (
-          <QuestionCard key={q.id + q.key} q={q} golden={golden} onAnswer={onAnswer} onNext={() => draw()} onStudy={openStudy} nextLabel={encounter ? `▶ ${WILDCARD_BY_KEY[encounter.key].name.toUpperCase()} QUESTION` : undefined} />
+          <QuestionCard key={`${draws}:${q.key}`} q={q} golden={golden} onAnswer={onAnswer} onNext={() => draw()} onStudy={openStudy} nextLabel={encounter ? `▶ ${WILDCARD_BY_KEY[encounter.key].name.toUpperCase()} QUESTION` : undefined} />
         ) : (
           <Box className="text-center">
-            <button className="btn btn-lg btn-gold" onClick={() => { sfx.unlockAudio(); draw() }}>▶ START</button>
+            <button className="btn btn-lg btn-gold" disabled={!units.length} onClick={() => { sfx.unlockAudio(); draw() }}>▶ START</button>
+            {!units.length && <p className="term mt-3 text-lg text-gold">The courses you have switched on have no questions yet.</p>}
             <p className="term mt-3 text-lg text-white/50">Keys: A–D or 1–4 to answer · Enter for next</p>
           </Box>
         )}

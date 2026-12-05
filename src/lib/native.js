@@ -22,11 +22,13 @@ export async function copyText(text) {
 export const saveFileName = () => `capybara-study-save-${new Date().toLocaleDateString('en-CA')}.json`
 
 /** Hand the save to the user as a file: native Save panel in the app, a download in the browser. */
-export function exportSave(save) {
-  const json = JSON.stringify(save, null, 1)
-  if (isNative()) return post({ type: 'exportSave', json, name: saveFileName() })
+export const exportSave = (save) => exportJson(JSON.stringify(save, null, 1), saveFileName())
+
+/** Hand any JSON text to the user as a file (the save, or one course). */
+export function exportJson(json, name) {
+  if (isNative()) return post({ type: 'exportSave', json, name })
   const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }))
-  const a = Object.assign(document.createElement('a'), { href: url, download: saveFileName() })
+  const a = Object.assign(document.createElement('a'), { href: url, download: name })
   document.body.append(a)
   a.click()
   a.remove()

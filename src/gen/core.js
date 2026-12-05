@@ -105,10 +105,14 @@ export function build(gen, rng, unitId) {
   if (!prompt || correct == null || !Array.isArray(wrongs) || wrongs.length !== 3 || !explanation) return null
   const texts = [String(correct), ...wrongs.map(String)]
   if (new Set(texts.map((t) => t.trim().toLowerCase())).size !== 4) return null
-  if (texts.some((t) => !t.trim() || BAD.test(t)) || BAD.test(prompt) || BAD.test(explanation)) return null
+  if (texts.some((t) => !t.trim())) return null
+  // `ownCard` generators (Course Workshop) carry text a player typed, where a word
+  // like "undefined" is meant. For generated text those words mean a bug.
+  if (!gen.ownCard && [...texts, prompt, explanation].some((t) => BAD.test(t))) return null
   // Identity = prompt + key + the SET of distractors (order-free): a different set of
   // options is a different question to the student, which is what `space` counts.
-  const key = `${gen.id}|${prompt}|${texts[0]}|${texts.slice(1).map((t) => t.trim()).sort().join('|')}`
+  // A player's card is one question whichever other answers are drawn beside it.
+  const key = gen.ownCard ? gen.id : `${gen.id}|${prompt}|${texts[0]}|${texts.slice(1).map((t) => t.trim()).sort().join('|')}`
   const choices = texts.map((text, i) => ({ id: `c${i}`, text }))
   return {
     id: `${gen.id}:${hash(key)}`,

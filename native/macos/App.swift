@@ -18,6 +18,7 @@ let appName = "Capybara Study"
 let tabs: [(id: String, title: String)] = [
   ("lobby", "The Porch"), ("machine", "The Gift Pond"), ("camp", "The Study Springs"), ("redzone", "The Long Soak"), ("arena", "The Debate Deck"),
   ("playbook", "The Field Guide"), ("binder", "The Guest Book"), ("film", "The Journal"), ("roster", "The Lodge"),
+  ("workshop", "The Course Workshop"),
 ]
 
 // ---------------------------------------------------------------------------
@@ -136,7 +137,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
       item("Paste", #selector(NSText.paste(_:)), "v"), item("Select All", #selector(NSText.selectAll(_:)), "a"),
     ])
     var go: [NSMenuItem] = tabs.enumerated().map { i, t in
-      let it = item(t.title, #selector(switchTab(_:)), String(i + 1), target: self)
+      let it = item(t.title, #selector(switchTab(_:)), i < 9 ? String(i + 1) : "", target: self) // there is no ⌘10
       it.representedObject = t.id
       return it
     }

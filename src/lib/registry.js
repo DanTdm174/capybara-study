@@ -54,10 +54,14 @@ export function uninstallCourse(id) {
   if (!course) return
   const unitIds = course.units.map((u) => u.id)
   for (const uid of unitIds) if (UNIT_THEME[uid]?.procedural) delete UNIT_THEME[uid]
-  for (let i = WILDCARDS.length - 1; i >= 0; i--) {
-    const w = WILDCARDS[i]
-    if (w.procedural && unitIds.includes(w.key.split('/')[0])) { WILDCARDS.splice(i, 1); delete WILDCARD_BY_KEY[w.key] }
+  // one pass, compacting in place: a large course has thousands of critters
+  const gone = new Set(unitIds)
+  let kept = 0
+  for (const w of WILDCARDS) {
+    if (w.procedural && gone.has(w.key.split('/')[0])) delete WILDCARD_BY_KEY[w.key]
+    else WILDCARDS[kept++] = w
   }
+  WILDCARDS.length = kept
   removeChapters(unitIds)
   unregisterCourse(id)
 }

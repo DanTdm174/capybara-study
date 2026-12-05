@@ -35,6 +35,7 @@ export const MODES = [
   { id: "film", icon: "📓", tab: "JOURNAL", name: "The Journal" },
   { id: "machine", icon: "🧺", tab: "POND", name: "The Gift Pond" },
   { id: "roster", icon: "🛖", tab: "LODGE", name: "The Lodge" },
+  { id: "workshop", icon: "🧰", tab: "WORKSHOP", name: "The Course Workshop" },
 ]
 // Reachable by button or link, not on the tab bar.
 export const HIDDEN_MODES = [

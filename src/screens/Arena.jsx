@@ -3,7 +3,7 @@ import confetti from 'canvas-confetti'
 import { UNIT_BY_ID } from '../data/units.js'
 import { enabledCourses, unitTag } from '../data/courses.js'
 import { UNIT_THEME, VOICE, WORLD } from '../data/theme.js'
-import { nextQuestion } from '../gen/index.js'
+import { nextQuestion, bankSize } from '../gen/index.js'
 import {
   startFight, resolveRound, finishFight, recordAnswer, heroStats, power, fightRewards,
   HERO_BY_ID, GEAR_BY_ID, MAX_CHARGE, DRILL_SECONDS, movesFor, buddyAssist, elementBonus,
@@ -56,12 +56,13 @@ export default function Arena({ save, setSave, seen, setLocked }) {
           const b = save.bosses[u.id] || { level: 1, wins: 0 }
           const rec = Math.max(1, 2 * b.level - 1) // from fight simulations: ~85% win rate at 75% accuracy
           const myLv = save.heroes[save.activeHero].level
+          const empty = !bankSize(u.id) // a unit still being written in the Workshop: nothing to debate yet
           return (
-            <button key={u.id} className="nes flex items-center gap-3 p-3 text-left hover:brightness-125" onClick={() => { sfx.unlockAudio(); sfx.playFever(); setFight(startFight(save, u.id, Math.random())) }}>
+            <button key={u.id} disabled={empty} className="nes flex items-center gap-3 p-3 text-left hover:brightness-125 disabled:opacity-50" onClick={() => { sfx.unlockAudio(); sfx.playFever(); setFight(startFight(save, u.id, Math.random())) }}>
               <BossSprite unitId={u.id} scale={3} />
               <div className="min-w-0 flex-1">
                 <div className="pixel text-[9px] leading-snug" style={{ color: t.bossColor }}>{t.boss}</div>
-                <div className="term text-lg leading-tight text-white/60">{unitTag(u)} · {t.arena}</div>
+                <div className="term text-lg leading-tight text-white/60">{unitTag(u)} · {t.arena}{empty ? ' · no questions yet' : ''}</div>
                 <div className="term text-lg leading-tight">LV {b.level} · wins {b.wins} · <span className={myLv >= rec ? 'text-moss' : 'text-rust'}>suggested LV {rec}</span></div>
               </div>
             </button>
