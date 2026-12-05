@@ -56,8 +56,8 @@ function Lobby({ save, begin, incoming }) {
   return (
     <>
       <Box tone="nes-rarity-epic">
-        <Title color="#b79cf2">🤝 HEAD-TO-HEAD CHALLENGES</Title>
-        <p className="prose-study mt-2">A challenge code rebuilds the exact same questions on any device, with no account and no server. Make one, send it to a friend, and race the same set. Most correct wins; time breaks ties.</p>
+        <Title color="#b79cf2">💌 POSTCARDS</Title>
+        <p className="prose-study mt-2">A postcard code rebuilds the exact same questions on any device, with no account and no server. Make one, send it to a friend, and compare notes on the same set.</p>
       </Box>
 
       <Box>

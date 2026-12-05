@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { UnitTag } from './ui.jsx'
+import { WORLD } from '../data/theme.js'
 
 const LETTERS = ['A', 'B', 'C', 'D']
 
@@ -43,7 +44,7 @@ export function QuestionCard({ q, onAnswer, onNext, nextLabel = 'NEXT ▸', gold
     <div className={`nes p-4 ${golden ? 'nes-gold' : ''}`}>
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <UnitTag unitId={q.unitId} />
-        {golden && <span className="pixel blink text-[9px] text-gold">★ GOLDEN QUESTION ×5 ★</span>}
+        {golden && <span className="pixel blink text-[9px] text-gold">★ GOLDEN YUZU QUESTION ×5 ★</span>}
         {q.kind && <span className="term ml-auto text-base text-white/40">{q.kind === 'calc' ? 'CALC' : q.kind === 'classic' ? 'CLASSIC' : q.kind.toUpperCase()}</span>}
         {left != null && !picked && <span className={`pixel text-[9px] ${left > 0 ? 'text-moss' : 'text-white/40'}`}>⏱ {left > 0 ? `${Math.ceil(left)}s BONUS` : 'NO BONUS'}</span>}
       </div>
@@ -63,11 +64,11 @@ export function QuestionCard({ q, onAnswer, onNext, nextLabel = 'NEXT ▸', gold
       </div>
       {picked && (
         <div className="pop mt-4">
-          <div className={`pixel text-sm ${correct ? 'text-moss' : 'text-rust'}`}>{correct ? '▶ TOUCHDOWN! CORRECT' : '✖ INTERCEPTED. WRONG'}</div>
+          <div className={`pixel text-sm ${correct ? 'text-moss' : 'text-rust'}`}>{correct ? WORLD.answer.right : WORLD.answer.wrong}</div>
           <p className="prose-study mt-2"><b>Why:</b> {q.explanation}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {onNext && <button className="btn btn-blue" onClick={onNext}>{nextLabel}</button>}
-            {!correct && onStudy && q.concept && <button className="btn btn-dark" onClick={() => onStudy(q.unitId, q.concept)}>📖 Study this play</button>}
+            {!correct && onStudy && q.concept && <button className="btn btn-dark" onClick={() => onStudy(q.unitId, q.concept)}>📖 Read about this</button>}
           </div>
         </div>
       )}

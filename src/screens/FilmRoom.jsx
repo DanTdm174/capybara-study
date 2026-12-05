@@ -29,11 +29,11 @@ export default function FilmRoom({ save, setSave, openStudy, go }) {
   return (
     <div className="grid gap-4">
       <Box>
-        <Title color="#4cc9c0">🎞 THE FILM ROOM</Title>
-        <p className="term mt-1 text-xl text-white/70">Every team watches the tape. Your progress over time, and every play you got wrong, ready to re-run.</p>
+        <Title color="#4cc9c0">📓 THE JOURNAL</Title>
+        <p className="term mt-1 text-xl text-white/70">Your progress over time, and every question worth a second look.</p>
         <div className="mt-3 flex flex-wrap gap-1">
           <button className={`btn btn-sm ${view === 'progress' ? 'btn-gold' : 'btn-dark'}`} onClick={() => setView('progress')}>📊 PROGRESS</button>
-          <button className={`btn btn-sm ${view === 'tape' ? 'btn-gold' : 'btn-dark'}`} onClick={() => setView('tape')}>📼 MISTAKE TAPE ({open})</button>
+          <button className={`btn btn-sm ${view === 'tape' ? 'btn-gold' : 'btn-dark'}`} onClick={() => setView('tape')}>🔁 SECOND LOOK ({open})</button>
         </div>
       </Box>
       {view === 'progress' ? <Progress save={save} go={go} /> : <Tape save={save} setSave={setSave} openStudy={openStudy} />}
@@ -68,19 +68,19 @@ function Progress({ save, go }) {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Tile label="Questions" value={tot.a.toLocaleString()} />
         <Tile label="Accuracy" value={tot.a ? `${Math.round((100 * tot.c) / tot.a)}%` : '—'} />
-        <Tile label="Days trained" value={`${tot.active}/${range}`} />
-        <Tile label="Red Zone drives" value={tot.f} />
+        <Tile label="Days studied" value={`${tot.active}/${range}`} />
+        <Tile label="Long soaks" value={tot.f} />
       </div>
 
       <Box>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <Title className="text-[11px]">DAILY REPS</Title>
+          <Title className="text-[11px]">DAY BY DAY</Title>
           <button className="btn btn-sm btn-dark" onClick={() => setTable((t) => !t)}>{table ? '📊 CHART' : '▦ TABLE'}</button>
         </div>
         <Legend items={[['Correct', C.correct], ['Missed', C.missed]]} />
         {table ? <DayTable days={days} /> : <DayBars days={days} />}
         <p className="term mt-2 text-base text-white/50">
-          Counts every multiple-choice answer: Camp, bosses, Playbook drills, challenges.{' '}
+          Counts every multiple-choice answer: Study Springs, rivals, Field Guide practice, postcards.{' '}
           {historyStart ? `Tracking since ${historyStart}.` : 'Tracking starts with your next answer; earlier play was not recorded by day.'}
         </p>
       </Box>
@@ -156,7 +156,7 @@ function DayBars({ days }) {
               <div><b className="text-white">{tip.c}</b> <span className="text-white/60"><i className="mr-1 inline-block align-middle" style={{ width: 12, height: 2, background: C.correct }} />correct</span></div>
               <div><b className="text-white">{tip.m}</b> <span className="text-white/60"><i className="mr-1 inline-block align-middle" style={{ width: 12, height: 2, background: C.missed }} />missed</span></div>
               {tip.a > 0 && <div className="text-white/60">{Math.round((100 * tip.c) / tip.a)}% accuracy</div>}
-              {tip.f > 0 && <div className="text-white/60">{tip.f} Red Zone drive{tip.f > 1 ? 's' : ''}</div>}
+              {tip.f > 0 && <div className="text-white/60">{tip.f} long soak{tip.f > 1 ? 's' : ''}</div>}
             </div>
           )}
         </div>
@@ -175,7 +175,7 @@ function DayTable({ days }) {
   return (
     <div className="mt-3 max-h-72 overflow-y-auto">
       <table className="term w-full text-left text-lg">
-        <thead className="text-white/60"><tr><th className="pr-3 font-normal">Date</th><th className="pr-3 text-right font-normal">Correct</th><th className="pr-3 text-right font-normal">Missed</th><th className="pr-3 text-right font-normal">Accuracy</th><th className="text-right font-normal">Red Zone</th></tr></thead>
+        <thead className="text-white/60"><tr><th className="pr-3 font-normal">Date</th><th className="pr-3 text-right font-normal">Correct</th><th className="pr-3 text-right font-normal">Missed</th><th className="pr-3 text-right font-normal">Accuracy</th><th className="text-right font-normal">Soaks</th></tr></thead>
         <tbody>
           {rows.map((d) => (
             <tr key={d.k} className="border-t border-white/10">
@@ -238,23 +238,23 @@ function RedZoneCard({ save, go }) {
   return (
     <Box>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <Title color="#e8604c" className="text-[11px]">🚩 RED ZONE RUSH</Title>
-        <button className="btn btn-sm btn-red" onClick={() => go('redzone')}>RUN A DRIVE ▸</button>
+        <Title color="#e8604c" className="text-[11px]">✍️ THE LONG SOAK</Title>
+        <button className="btn btn-sm btn-red" onClick={() => go('redzone')}>START A SOAK ▸</button>
       </div>
       {f.runs ? (
         <>
-          <p className="term mt-2 text-xl">{f.runs} drive{f.runs > 1 ? 's' : ''} · {Math.round((100 * f.earned) / Math.max(1, f.possible))}% of rubric points earned (self-scored)</p>
+          <p className="term mt-2 text-xl">{f.runs} soak{f.runs > 1 ? 's' : ''} · {Math.round((100 * f.earned) / Math.max(1, f.possible))}% of rubric points earned (self-scored)</p>
           <div className="mt-2 grid gap-1">
             {templates.map((t) => (
               <div key={t.id} className="term flex items-center gap-2 text-lg">
                 <span className="w-16 shrink-0 truncate text-white/50">{COURSE_BY_ID[t.courseId]?.shortLabel.toUpperCase()}</span>
                 <span className="min-w-0 flex-1 truncate">{t.title}</span>
-                <span className={f.best[t.id] >= 0.8 ? 'text-gold' : 'text-white/60'}>{f.best[t.id] != null ? `best ${Math.round(f.best[t.id] * 100)}%` : 'not run'}</span>
+                <span className={f.best[t.id] >= 0.8 ? 'text-gold' : 'text-white/60'}>{f.best[t.id] != null ? `best ${Math.round(f.best[t.id] * 100)}%` : 'not tried'}</span>
               </div>
             ))}
           </div>
         </>
-      ) : <p className="term mt-2 text-xl text-white/60">No free-response drives yet. Each one is a multi-part question scored against a rubric.</p>}
+      ) : <p className="term mt-2 text-xl text-white/60">No written answers yet. Each one is a multi-part question scored against a rubric.</p>}
     </Box>
   )
 }
@@ -271,7 +271,7 @@ function Tape({ save, setSave, openStudy }) {
   const current = replay && save.mistakes.find((m) => m.id === replay.id)
 
   if (!save.mistakes.length) {
-    return <Box><p className="term text-xl text-white/70">The tape is empty. Every multiple-choice question you miss lands here (the last {MISTAKE_CAP}), with the answer you picked, so you can re-run it later.</p></Box>
+    return <Box><p className="term text-xl text-white/70">Nothing here yet. Every multiple-choice question you miss lands here (the last {MISTAKE_CAP}), with the answer you picked, so you can try it again later.</p></Box>
   }
 
   return (
@@ -300,7 +300,7 @@ function Tape({ save, setSave, openStudy }) {
         <div>
           <QuestionCard key={`${current.id}-${replay.n}`} q={current}
             onAnswer={(correct, picked) => { if (correct) sfx.playHit(); else sfx.playMiss(); setSave((s) => retryMistake(s, current.id, correct, picked, Date.now())) }}
-            onNext={() => setReplay(null)} nextLabel="BACK TO THE TAPE" onStudy={openStudy} />
+            onNext={() => setReplay(null)} nextLabel="BACK TO THE PILE" onStudy={openStudy} />
         </div>
       )}
 
@@ -312,7 +312,7 @@ function Tape({ save, setSave, openStudy }) {
           {fixedN > 0 && <button className="btn btn-sm btn-dark ml-auto" onClick={() => setSave(clearFixedMistakes)}>CLEAR FIXED</button>}
         </div>
         <div className="mt-3 grid gap-2">
-          {list.length === 0 && <p className="term text-lg text-white/50">{filter === 'open' ? 'Nothing open. Every taped play has been re-run correctly.' : 'Nothing here yet.'}</p>}
+          {list.length === 0 && <p className="term text-lg text-white/50">{filter === 'open' ? 'Nothing open. You have answered every one correctly since.' : 'Nothing here yet.'}</p>}
           {list.map((m) => {
             const u = UNIT_BY_ID[m.unitId]
             const picked = m.choices.find((c) => c.id === m.picked)
@@ -327,7 +327,7 @@ function Tape({ save, setSave, openStudy }) {
                 {picked && <p className="term mt-1 text-lg text-white/60">You picked: <span className="text-rust">{picked.text}</span></p>}
                 <div className="mt-2 flex flex-wrap gap-2">
                   {m.fixed ? <span className="pixel text-[9px] text-moss">✓ FIXED</span> : null}
-                  <button className="btn btn-sm btn-gold" onClick={() => { sfx.playClick(); setReplay((r) => ({ id: m.id, n: (r?.n || 0) + 1 })); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>▶ RE-RUN THE PLAY</button>
+                  <button className="btn btn-sm btn-gold" onClick={() => { sfx.playClick(); setReplay((r) => ({ id: m.id, n: (r?.n || 0) + 1 })); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>▶ TRY IT AGAIN</button>
                   {m.concept && <button className="btn btn-sm btn-dark" onClick={() => openStudy(m.unitId, m.concept)}>📖 STUDY</button>}
                 </div>
               </div>
@@ -335,7 +335,7 @@ function Tape({ save, setSave, openStudy }) {
           })}
         </div>
       </Box>
-      <p className="term text-center text-base text-white/40">Re-running a play does not move its review box; Camp reps do.</p>
+      <p className="term text-center text-base text-white/40">Trying again here does not move its review box; the Study Springs do.</p>
     </>
   )
 }

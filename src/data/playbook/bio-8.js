@@ -1,7 +1,7 @@
-// bio-8: Ecology. Boss: The Biogeochemical Leviathan. Locus: The Roof Arches.
+// bio-8: Ecology. Rival: Brook the Otter. Stop: The Tea Porch, in the lantern-lit evening.
 export default {
   unitId: 'bio-8',
-  hook: 'UP ON THE ROOF ARCHES, THE SOUND IS CHURNING. The Biogeochemical Leviathan surfaces with a whole food pyramid on its back, roaring that energy cycles just like matter. It does not. Matter rides the Ferris wheel; energy leaks out as heat. Climb up and call its bluff.',
+  hook: 'The Tea Porch, in the lantern-lit evening. Brook the Otter sits on top of the snack stand, certain that energy cycles through an ecosystem just like matter. Not so: matter cycles, but energy flows one way and leaves as heat. Pull up a cushion and follow both.',
   bigIdea: 'Organisms respond to their environment and to each other; energy flows one way through ecosystems and is lost as heat while matter cycles; populations grow until resources limit them; and community interactions and biodiversity determine how ecosystems respond to disruption.',
   concepts: [
     {
@@ -15,16 +15,16 @@ export default {
         ['innate vs learned behavior', 'inherited and performed without practice vs shaped by experience'],
         ['pheromone', 'chemical signal between members of the same species'],
       ],
-      casino: {
-        analogy: 'Read a signal like the lights and sounds on a casino floor: a flashing light (visual), a bell (auditory), the smell from the buffet pulling people one way (chemical), a tap on the shoulder from staff (tactile). Each channel carries a specific message to the receivers who are tuned to it.',
-        breaks: 'Breaks: casino signals are designed to keep people playing, even though the house edge means the long-run expectation is a loss, while animal signals evolved because they raised the reproductive success of the senders and receivers.',
+      valley: {
+        analogy: 'In the valley a firefly blinks (visual), the bamboo spout clacks (auditory), the smell of steaming buns drifts over (chemical) and a friend taps your paw (tactile), each reaching receivers that can sense that channel. A capybara who walks straight toward the smell is showing taxis; one who only ambles faster, in no particular direction, when the clacking speeds up is showing kinesis.',
+        breaks: 'A capybara can stop and decide whether the buns are worth it. Many animal responses are innate or learned through simple associations, and they persist when they raise reproductive success, not because anyone judged them a good idea.',
       },
-      hawks: {
-        analogy: 'The 12s communicate in every channel: the roar on third down (auditory), the sea of blue towels (visual), the shoulder-squeeze in the huddle (tactile). A fan who moves toward the noise is showing taxis; one who just wanders faster when it gets loud is showing kinesis.',
-        breaks: 'Breaks: fans choose how to react, but most animal responses are innate or learned through simple associations, and they persist because of natural selection, not because anyone decided they were a good idea.',
+      everyday: {
+        analogy: 'A phone reaches you by screen flash (visual), ringtone (auditory) and buzz in your pocket (tactile), while the smell of toast is a chemical cue. Walking toward the toast is like taxis; fidgeting and turning more often in a stuffy room, with no particular heading, is like kinesis.',
+        breaks: 'Phone signals were designed by engineers and you choose how to answer. Animal signals and responses were shaped by evolution, and many work with no learning or decision at all.',
       },
       table: {
-        caption: 'Signal channel paytable',
+        caption: 'Signal channels',
         cols: ['Channel', 'Example', 'Best in'],
         rows: [
           ['Visual', 'Firefly flashes, courtship displays', 'Light, open habitats'],
@@ -35,7 +35,7 @@ export default {
         ],
       },
       mnemonic: '"VACTE" for the signal channels: Visual, Auditory, Chemical, Tactile, Electrical. "Taxis Targets, Kinesis Kicks speed."',
-      palace: 'Standing on the Roof Arches, a firefly blinks a code on the railing, a frog croaks from a gutter, a trail of ants follows a sweet smell up the arch, two crows groom each other, and an electric eel crackles in a puddle; meanwhile a potted plant on the ledge bends toward the sunrise (phototropism).',
+      palace: 'On the Tea Porch in the lantern-lit evening, a firefly blinks a code over the teapot, a frog croaks from under a cushion, ants march along a sweet trail of spilled syrup, two crows groom each other and an electric fish crackles in the rinse bowl. Meanwhile a potted seedling on the rail leans with a tiny creak toward the nearest lantern (phototropism).',
       apply: [
         'Identify the stimulus and the response, then ask whether the movement is directed (taxis) or not (kinesis).',
         'Name the signal channel from the sense the receiver uses.',
@@ -59,27 +59,27 @@ export default {
         ['metabolic rate', 'energy used per unit time; per gram, higher in small endotherms'],
         ['Q10', 'factor by which a rate increases for each 10°C rise'],
       ],
-      casino: {
-        analogy: 'Energy flow is the rake: at every table the pot passes through, the house takes most of it as heat, so only a small slice ever reaches the next level up. Read it like a paytable where every level returns about 10%: say producers start with 10,000 units, primary consumers get 1,000, secondary 100, tertiary 10.',
-        breaks: 'Breaks: the house keeps its rake and can spend it again, but energy lost as heat is gone from the ecosystem for good, while matter such as carbon and nitrogen truly does recycle.',
+      valley: {
+        analogy: 'The tiers of the porch snack stand are trophic levels: say the pond weed tray holds 10,000 units of energy, the minnow tray gets 1,000, the trout tray 100 and the otter on top 10. At every step most of the energy is used in metabolism, lost as warmth or never eaten (the 10% rule).',
+        breaks: 'Food on a snack stand can be shuffled back down to a lower tray. Energy in an ecosystem flows one way, and what leaves as heat does not return, while matter such as carbon and nitrogen truly does recycle.',
       },
-      hawks: {
-        analogy: 'Picture the stadium food chain on game day: the concession stands stock a mountain of food (producers), fans eat a fraction of it (primary consumers), and most of what they eat burns off as heat while they scream through four quarters. A fan who sits outside in the cold (an endotherm) burns more just staying warm.',
-        breaks: 'Breaks: the stadium restocks food from outside trucks every week, but in an ecosystem new energy comes only from producers capturing light or chemical energy.',
+      everyday: {
+        analogy: 'Most of the energy in your lunch is spent keeping you running and leaves you as heat, so only a small part becomes new body tissue that a next consumer could ever get. Someone waiting at a cold bus stop (an endotherm) burns more just staying warm.',
+        breaks: 'Your kitchen is restocked from a shop. In an ecosystem, new energy enters only through producers capturing light or chemical energy.',
       },
       table: {
-        caption: 'Energy pyramid paytable (illustrative, 10% rule)',
-        cols: ['Level', 'Example (Puget Sound)', 'Energy, say 10,000 at the base'],
+        caption: 'Energy pyramid (illustrative, 10% rule)',
+        cols: ['Level', 'Example (pond food chain)', 'Energy, say 10,000 at the base'],
         rows: [
-          ['Producers', 'Phytoplankton', '10,000'],
-          ['Primary consumers', 'Zooplankton', '1,000'],
-          ['Secondary consumers', 'Herring', '100'],
-          ['Tertiary consumers', 'Salmon', '10'],
-          ['Quaternary consumers', 'Orcas', '1'],
+          ['Producers', 'Pond algae', '10,000'],
+          ['Primary consumers', 'Water fleas', '1,000'],
+          ['Secondary consumers', 'Minnows', '100'],
+          ['Tertiary consumers', 'Trout', '10'],
+          ['Quaternary consumers', 'Otters', '1'],
         ],
       },
       mnemonic: '"Matter Merry-go-rounds, Energy Exits": matter cycles, energy leaves as heat. "Divide by ten per level, up the chain."',
-      palace: 'On the leviathan\'s back below the Roof Arches stands the pyramid: a wide floor of plankton, fewer herring, fewer salmon, one orca on top, each layer shrinking as heat shimmers off it onto your face.',
+      palace: 'On the Tea Porch in the lantern-lit evening, the tiered snack stand holds a wide tray of pond weed, a smaller tray of splashing minnows, a few trout and Brook the Otter perched on top. Each tray holds about a tenth of the one below, and the rest wafts up past your whiskers as warm steam (the 10% rule).',
       apply: [
         'Count transfers, not organisms: from producers to secondary consumers is 2 transfers, so multiply by 0.1 twice.',
         'Going down the chain, divide by the efficiency for each transfer.',
@@ -104,16 +104,16 @@ export default {
         ['carrying capacity (K)', 'the maximum population an environment can sustain'],
         ['density-dependent / independent', 'effect grows with crowding / effect does not depend on density'],
       ],
-      casino: {
-        analogy: 'Read exponential growth like a compounding chart: the per capita rate r stays the same, but the number added each period grows because N is bigger. Logistic growth adds a cap like a table limit: as you approach the maximum allowed (K), each step can only add a little, and at the limit it adds nothing.',
-        breaks: 'Breaks: a table limit is a fixed rule, but carrying capacity shifts with resources, predators, and seasons; and compounding winnings is not a real gambling outcome, since the house edge makes the long-run expectation a loss.',
+      valley: {
+        analogy: 'Lily pads on a quiet pool spread slowly at first and then faster as more pads make more pads (exponential growth), until open water starts running short and the spread slows. If the pool can hold K pads, new pads appear fastest when it is about half covered and net growth reaches zero when it is full (logistic growth).',
+        breaks: 'A pool’s surface is a fixed size. A real carrying capacity moves with resources, predators, disease and the seasons, and a population can overshoot it and then decline.',
       },
-      hawks: {
-        analogy: 'Lumen Field has a carrying capacity: ticket sales can take off fast at first, but growth has to level out as the seats, the concourses, and the parking fill up. Halfway full is when the gates are busiest; at a sellout, nobody else gets in.',
-        breaks: 'Breaks: a stadium\'s capacity is a fixed number set by the building, but a real carrying capacity moves with resources, predators, disease, and the seasons.',
+      everyday: {
+        analogy: 'A bit of news in a class group chat spreads slowly, then quickly as more people can pass it on, then slowly again as hardly anyone is left to tell. The number of students is like carrying capacity (K), and new readers arrive fastest when about half have seen it.',
+        breaks: 'Nobody in the chat is born or dies, and no one can unread the news. Real populations have births and deaths, so numbers can fall as well as level off.',
       },
       table: {
-        caption: 'Growth model paytable',
+        caption: 'Growth models',
         cols: ['Model', 'Equation', 'Curve', 'When'],
         rows: [
           ['Exponential', 'dN/dt = rN', 'J-shaped', 'Unlimited resources'],
@@ -122,8 +122,8 @@ export default {
           ['At N = K', 'dN/dt = 0', 'Flat', 'Population steady'],
         ],
       },
-      mnemonic: '"J is for Jackpot-free resources, S is for Seats filling up." For factors: "Density-Dependent = Disease, Diet (food), Dens (space); Independent = weather."',
-      palace: 'One of the Roof Arches shoots up like a rocket (exponential growth) and then bends flat at the top where the stadium is full (carrying capacity), with a sign at the halfway bend reading K/2: FASTEST HERE.',
+      mnemonic: '"J is for Just keeps climbing (unlimited resources), S is for Seats filling up." For factors: "Density-Dependent = Disease, Diet (food), Dens (space); Independent = weather."',
+      palace: 'On the Tea Porch in the lantern-lit evening, the guest tally chalked by the door shoots up like a squealing kettle (exponential growth) and then bends flat once every cushion is taken (carrying capacity). A bell dings at the halfway bend, where a sign reads K/2: FASTEST HERE.',
       apply: [
         'Plug carefully: write r, N, and K, then compute (K − N)/K before multiplying.',
         'For birth and death data, r = (B − D)/N; dN/dt = B − D.',
@@ -149,27 +149,27 @@ export default {
         ['keystone species', 'effect on community far exceeds its abundance'],
         ['trophic cascade', 'effects at one trophic level spreading through others'],
       ],
-      casino: {
-        analogy: 'Read species interactions like a payout table with two columns, one per species: mutualism pays +/+, commensalism +/0, parasitism and predation +/−, competition −/−. To classify, you only need to read the sign in each column.',
-        breaks: 'Breaks: a payout table is fixed, but the same pair of species can shift between categories as conditions change, and the "payouts" are effects on survival and reproduction, not choices or bets.',
+      valley: {
+        analogy: 'Write two columns in the porch ledger, one per species: a bird that picks ticks off a capybara and gets a meal is mutualism (+/+), a frog resting in its shade without bothering it is commensalism (+/0), and the tick itself is parasitism (+/−). An otter eating a trout is predation (+/−), and two kinds of birds fighting over the same scarce seeds is competition (−/−).',
+        breaks: 'The bird and the capybara look like friends doing favors. These signs record effects on survival and reproduction, not intentions, and the same pair can shift categories as conditions change.',
       },
-      hawks: {
-        analogy: 'A great left tackle and a quarterback both thrive together (mutualism); a backup who gets a highlight from a starter\'s block without affecting the starter is commensalism; two receivers competing for the same targets both lose snaps (competition). One elite pass rusher can reshape a whole opponent\'s game plan out of proportion to being one player, like a keystone species.',
-        breaks: 'Breaks: teammates cooperate on purpose and share a goal, but species interactions are not intentional, and each species\' "interest" is only its own survival and reproduction.',
+      everyday: {
+        analogy: 'Think of flatmates as different species: trading cooking for dishwashing helps both (mutualism), reading over someone’s shoulder on the bus helps you and costs them nothing (commensalism), and someone steadily raiding your snacks gains at your expense (parasitism). Two people needing the one phone charger both lose out (competition).',
+        breaks: 'Flatmates can talk it over and agree on rules. Species interactions are not negotiated, and each side’s outcome is only a matter of its own survival and reproduction.',
       },
       table: {
-        caption: 'Interaction paytable',
+        caption: 'Species interactions',
         cols: ['Interaction', 'Species A', 'Species B', 'Example'],
         rows: [
           ['Mutualism', '+', '+', 'Mycorrhizal fungi and conifers'],
           ['Commensalism', '+', '0', 'Cattle egrets and cattle'],
           ['Parasitism', '+', '−', 'Sea lice on salmon'],
-          ['Predation', '+', '−', 'Orcas eating seals'],
+          ['Predation', '+', '−', 'Otters eating trout'],
           ['Competition', '−', '−', 'Two barnacle species sharing rock'],
         ],
       },
       mnemonic: '"Mutual = Mutual win, Commensal = Company that costs nothing, Parasite = Pays with the host\'s health, Competition = Cuts both."',
-      palace: 'Across the Roof Arches, a sea star perched on one arch keeps the mussels from taking over the whole roof (keystone species), while a bee and a flower high-five (mutualism), an egret hitchhikes on a cow (commensalism), and two barnacles elbow each other for the same rivet (competition).',
+      palace: 'On the Tea Porch in the lantern-lit evening, a sea star lounging on a cushion keeps the mussels from taking over every seat (keystone species), while a bee and a flower clink teacups (mutualism), an egret rides a grumbling cow up the steps (commensalism) and two barnacles elbow each other for the same spot on the rail (competition).',
       apply: [
         'Write the +/0/− sign for each species before choosing a term.',
         'Parasites usually feed on a living host over time; predators kill their prey.',
@@ -193,16 +193,16 @@ export default {
         ['biomagnification', 'toxin concentration rising at each higher trophic level'],
         ['primary / secondary succession', 'starts with no soil / starts with soil left after disturbance'],
       ],
-      casino: {
-        analogy: 'Biodiversity is a diversified bankroll: say one shock wipes out a single kind of holding; a portfolio spread across many holdings loses only a slice, while an all-in position loses everything. Simpson\'s index reads like a concentration score: the more the total is spread across many, evenly sized holdings, the closer it gets to 1.',
-        breaks: 'Breaks: diversifying bets does not beat the house edge in gambling, while diversity in an ecosystem really does improve resilience; and species interact with each other, unlike independent holdings.',
+      valley: {
+        analogy: 'A herb terrace with many kinds of plants in similar amounts can lose one kind to a blight and still have plenty growing, while a terrace of only mint can lose nearly everything (resilience). Simpson’s index climbs toward 1 as there are more species and their numbers are more even, and it is 0 when there is only one.',
+        breaks: 'A gardener chooses what to plant and the plots just sit side by side. In an ecosystem the species interact, so losing one can set off effects in others, and diversity improves resilience in general without guaranteeing it.',
       },
-      hawks: {
-        analogy: 'A roster with depth at every position survives injuries (resilience); a roster with one star and no backups collapses when the star goes down. An outside free agent who takes over the locker room and pushes out the homegrown players is an invasive species.',
-        breaks: 'Breaks: front offices build depth on purpose, but ecosystem diversity arises from evolution and history, and an invasion is not a decision by anyone in the community.',
+      everyday: {
+        analogy: 'A kitchen stocked with many different foods can still make dinner if one of them spoils, but a shelf of only bread cannot (resilience). A fruit fly arriving where nothing in the house eats it, and multiplying all over the counter, behaves like an invasive species.',
+        breaks: 'You can shop for a replacement the same day. Lost biodiversity is not restocked on demand, and recovery through succession or evolution can take a very long time.',
       },
       table: {
-        caption: 'Disruption paytable',
+        caption: 'Disruptions and their effects',
         cols: ['Disruption', 'Chain of events', 'Outcome'],
         rows: [
           ['Eutrophication', 'Nutrients → algal bloom → decomposers use O₂', 'Fish die-offs, dead zones'],
@@ -212,7 +212,7 @@ export default {
         ],
       },
       mnemonic: '"HIPPO" for the human threats: Habitat loss, Invasive species, Pollution, Population (human) growth, Overharvesting. Succession: "Primary = Pure rock; Secondary = Soil stays."',
-      palace: 'On the Roof Arches, a scoreboard flashes the Simpson index, 1 − Σ(n/N)², over a crowd of mixed jerseys; when everyone switches to one jersey, the number crashes to 0. Below, the Sound turns green with algae and fish float up (eutrophication), while a glowing orca shows the highest toxin level in the food chain (biomagnification).',
+      palace: 'On the Tea Porch in the lantern-lit evening, the Simpson index, 1 − Σ(n/N)², is chalked over a tray of mixed teacups; swap them all for one kind and the number crashes to 0 with a clatter. Below the rail the pond turns pea-soup green and smelly as fish gasp at the surface (eutrophication), while Brook, at the top of the chain, glows with the highest toxin level (biomagnification).',
       apply: [
         'For Simpson\'s index, convert each count to a proportion, square, sum, then subtract from 1.',
         'Compare communities: more species AND more even counts give a higher index.',
@@ -237,16 +237,16 @@ export default {
         ['ammonification', 'decomposers release ammonium from organic nitrogen'],
         ['reservoir', 'where an element is stored (atmosphere, ocean, rock, fossil fuels)'],
       ],
-      casino: {
-        analogy: 'Matter is the chips, not the energy: the same chips move from table to cage to player to table all night, and none are created or destroyed. Each cycle is a chip route on the floor map. Carbon routes through the air, nitrogen needs a bacterial cashier to convert it into playable form, and phosphorus never goes up to the "air" level at all.',
-        breaks: 'Breaks: chips are moved by people on purpose, but elements move through chemical reactions and physical processes, and some reservoirs (like fossil fuels or rock) hold matter for millions of years.',
+      valley: {
+        analogy: 'The porch’s tea leaves go from pot to compost to bush and back to the pot, the way atoms cycle between living things and reservoirs with none created or destroyed. Carbon passes through the air as CO₂, nitrogen gas needs bacteria to turn it into a usable form (nitrogen fixation), and phosphorus comes from weathering rock with no significant stop in the air.',
+        breaks: 'Someone carries the tea leaves round on purpose, in one tidy loop. Elements move by chemical reactions and physical processes along many branching paths, and some stay locked in rock or fossil fuels for millions of years.',
       },
-      hawks: {
-        analogy: 'Think of the same footballs cycling through a game: kicked into the stands, tossed back, swapped by the refs, used again. Nitrogen-fixing bacteria are the equipment staff who turn a raw ball (N₂) into one the offense can actually use (ammonia).',
-        breaks: 'Breaks: equipment staff work on a schedule, while bacterial conversions depend on oxygen levels, temperature, and which microbes are present, and they run continuously.',
+      everyday: {
+        analogy: 'The same cups go from shelf to table to sink and back, just as the same atoms are used again and again. Nitrogen-fixing bacteria are like a can opener: N₂ is all around but sealed, and they convert it into ammonia that can enter the food web.',
+        breaks: 'A cup stays a cup wherever it goes. Elements change chemical form at each step, and bacterial conversions depend on oxygen levels, temperature and which microbes are present.',
       },
       table: {
-        caption: 'Nitrogen cycle paytable',
+        caption: 'Nitrogen cycle steps',
         cols: ['Step', 'From → to', 'Who does it'],
         rows: [
           ['Fixation', 'N₂ → NH₃/NH₄⁺', 'Nitrogen-fixing bacteria (nodules), lightning'],
@@ -257,7 +257,7 @@ export default {
         ],
       },
       mnemonic: 'Nitrogen order: "Fix, Ammo, Nitrify, Denitrify" (FAND). "Phosphorus Prefers Pebbles": no atmospheric reservoir, comes from rock.',
-      palace: 'Beside the Roof Arches, carbon and nitrogen ride a Ferris wheel around and around and never leave: a fir tree pulls a CO₂ balloon into its needles, a fan breathes it back out, a bacterium in a root nodule turns an N₂ balloon into ammonia, and a rock on the ground cracks open and leaks phosphate, because phosphorus never rides the wheel up into the air.',
+      palace: 'On the Tea Porch in the lantern-lit evening, a big wooden tea tray spins round and round and nothing ever falls off it: a fir sapling sniffs a CO₂ bubble out of the steam, a guest breathes it back out, a bacterium in a bean root nodule turns an N₂ bubble into pungent ammonia, and a pebble under the porch cracks and leaks phosphate, because phosphorus never floats up with the steam.',
       apply: [
         'Name the reservoir and the process moving matter in or out of it.',
         'Match nitrogen steps by the molecules: N₂ in = fixation; nitrate to N₂ = denitrification; ammonium to nitrate = nitrification.',
@@ -274,7 +274,7 @@ export default {
   ],
   strategy: {
     memorize: [
-      'Palace walk on the Roof Arches: signals on the railing (behavior), food pyramid on the leviathan (energy), rocket-shaped arch bending flat (growth), sea star and mussels (community), green water and a glowing orca (disruptions), Ferris wheel of carbon and nitrogen (cycles).',
+      'Palace walk on the Tea Porch in the lantern-lit evening: firefly code over the teapot (behavior), tiered snack stand (energy), guest tally bending flat (growth), sea star on a cushion (community), green pond and glowing Brook (disruptions), spinning tea tray of carbon and nitrogen (cycles).',
       'Write the three growth equations (r = (B − D)/N, rN, and rN(K − N)/K) from memory at the start of each session for two weeks.',
       'Make a +/0/− flashcard deck for the interactions and shuffle in the scenario cards from this unit.',
       'Draw the nitrogen cycle from memory every few days until all five steps and their molecules come out in order.',

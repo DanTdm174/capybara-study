@@ -1,4 +1,4 @@
-// RED ZONE RUSH: AP Biology free-response templates. Same contract as stats.js.
+// THE LONG SOAK: AP Biology free-response templates. Same contract as stats.js.
 // All data are illustrative and generated.
 import { fmt, round } from '../core.js'
 import { CODON_TABLE, SENSE_CODONS, STOP_CODONS } from '../units/bio-6.js'
@@ -209,7 +209,7 @@ const chiSquare = {
 // ---------------------------------------------------------------------------
 const DNA_OF = { A: 'T', U: 'A', G: 'C', C: 'G' } // mRNA base -> template DNA base
 const BASES = ['A', 'U', 'G', 'C']
-const ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th', '13th', '14th', '15th']
+const ORD = Array.from({ length: 15 }, (_, i) => `${i + 1}${['st', 'nd', 'rd'][i] || 'th'}`)
 const mutation = {
   id: 'frq-bio-mutation',
   unitId: 'bio-6',
@@ -285,8 +285,8 @@ const mutation = {
 // 5. Logistic population growth
 // ---------------------------------------------------------------------------
 const POP = [
-  { org: 'harbor seals', place: 'a protected Puget Sound inlet' },
-  { org: 'mountain goats', place: 'an isolated Cascade ridge' },
+  { org: 'harbor seals', place: 'a protected rocky inlet' },
+  { org: 'mountain goats', place: 'an isolated mountain ridge' },
   { org: 'river otters', place: 'a restored wetland' },
   { org: 'pikas', place: 'an alpine talus slope' },
 ]

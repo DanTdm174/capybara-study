@@ -1,4 +1,4 @@
-// bio-7: Natural Selection. Boss: The Hardy-Weinberg Basilisk. Locus: The Spiral Ramps.
+// bio-7: Natural Selection. Rival: Bolt the Hare. Stop: The Cedar Tub.
 import { factPool, scenario, round, fmt } from '../core.js'
 
 // factPool / scenario keys are id|prompt|correct, so distractor sets do not make distinct
@@ -10,10 +10,10 @@ const f = (x, dp = 4) => String(round(x, dp))
 const comma = (n) => n.toLocaleString('en-US')
 
 const TRAITS = [
-  'Puget Sound sculpins, where a recessive allele causes pale fins',
-  'banana slugs, where a recessive allele causes an unspotted body',
-  'Pacific tree frogs, where a recessive allele causes a blue skin color',
-  'Douglas squirrels, where a recessive allele causes a white tail tip',
+  'mountain-stream sculpins, where a recessive allele causes pale fins',
+  'forest slugs, where a recessive allele causes an unspotted body',
+  'marsh tree frogs, where a recessive allele causes a blue skin color',
+  'pine squirrels, where a recessive allele causes a white tail tip',
   'a garden pea field, where a recessive allele causes wrinkled seeds',
   'deer mice on an island, where a recessive allele causes light fur',
   'a fruit fly lab stock, where a recessive allele causes ebony bodies',
@@ -94,12 +94,12 @@ const hwQ2 = {
 // CALC 2: allele frequencies from genotype counts (no equilibrium assumed)
 // --------------------------------------------------------------------------
 const COUNT_CTX = [
-  'a sample of salmon from the Ballard Locks',
-  'field crickets caught in Discovery Park',
+  'a sample of trout from a fish ladder',
+  'field crickets caught in a hillside meadow',
   'a lab population of fruit flies',
   'snapdragons in a community garden',
   'island lizards sampled after a storm',
-  'a herd of mountain goats on the Olympic Peninsula',
+  'a herd of mountain goats on a rocky ridge',
   'deer mice trapped in two habitats',
   'a sample of sea stars from a tide pool',
 ]

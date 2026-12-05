@@ -1,5 +1,5 @@
 // bio-5 · Heredity — question generators.
-// Arena: The Draft Room. Boss: The Crossing-Over Kraken.
+// Stop: The Stepping Stones. Rival: Speckle the Ladybug.
 import { factPool, scenario, fmt } from '../core.js'
 
 // ---------------------------------------------------------------------------
@@ -41,12 +41,12 @@ const COUPLES = [
 // CALC 1 · multi-gene cross probability (product rule), 2–4 unlinked genes
 // ---------------------------------------------------------------------------
 const CROSS_CTX = [
-  { org: 'a hypothetical Puget Sound sea slug', genes: [['A', 'orange', 'white'], ['B', 'banded', 'plain'], ['C', 'long-horned', 'short-horned'], ['D', 'spiky', 'smooth']] },
-  { org: 'a hypothetical Cascade rain-forest frog', genes: [['R', 'red', 'yellow'], ['S', 'spotted', 'unspotted'], ['L', 'long-toed', 'short-toed'], ['W', 'webbed', 'unwebbed']] },
-  { org: 'a hypothetical Olympic wildflower', genes: [['P', 'purple', 'white'], ['T', 'tall', 'dwarf'], ['F', 'fragrant', 'unscented'], ['H', 'hairy-leaved', 'smooth-leaved']] },
-  { org: 'a hypothetical Rainier beetle', genes: [['G', 'green', 'bronze'], ['M', 'matte', 'glossy'], ['N', 'notched-wing', 'round-wing'], ['E', 'large-eyed', 'small-eyed']] },
-  { org: 'a hypothetical Lumen Field pigeon', genes: [['K', 'checkered', 'barred'], ['C', 'crested', 'uncrested'], ['V', 'violet-necked', 'gray-necked'], ['Z', 'feather-footed', 'bare-footed']] },
-  { org: 'a hypothetical Salish Sea crab', genes: [['B', 'blue', 'brown'], ['J', 'jagged-shelled', 'smooth-shelled'], ['Q', 'large-clawed', 'small-clawed'], ['U', 'striped', 'solid']] },
+  { org: 'a hypothetical tide-pool sea slug', genes: [['A', 'orange', 'white'], ['B', 'banded', 'plain'], ['C', 'long-horned', 'short-horned'], ['D', 'spiky', 'smooth']] },
+  { org: 'a hypothetical cloud-forest frog', genes: [['R', 'red', 'yellow'], ['S', 'spotted', 'unspotted'], ['L', 'long-toed', 'short-toed'], ['W', 'webbed', 'unwebbed']] },
+  { org: 'a hypothetical alpine wildflower', genes: [['P', 'purple', 'white'], ['T', 'tall', 'dwarf'], ['F', 'fragrant', 'unscented'], ['H', 'hairy-leaved', 'smooth-leaved']] },
+  { org: 'a hypothetical mountain beetle', genes: [['G', 'green', 'bronze'], ['M', 'matte', 'glossy'], ['N', 'notched-wing', 'round-wing'], ['E', 'large-eyed', 'small-eyed']] },
+  { org: 'a hypothetical orchard pigeon', genes: [['K', 'checkered', 'barred'], ['C', 'crested', 'uncrested'], ['V', 'violet-necked', 'gray-necked'], ['Z', 'feather-footed', 'bare-footed']] },
+  { org: 'a hypothetical coral-reef crab', genes: [['B', 'blue', 'brown'], ['J', 'jagged-shelled', 'smooth-shelled'], ['Q', 'large-clawed', 'small-clawed'], ['U', 'striped', 'solid']] },
 ]
 const GENOS = ['AA', 'Aa', 'aa'] // h = number of dominant alleles in a parent: 2,1,0
 const H = { AA: 2, Aa: 1, aa: 0 }
@@ -170,7 +170,7 @@ const family = {
       const wrongs = pickWrongs(rng, correct, [
         fs(powF(p, k + 1)), // multiplied in the earlier children
         fs(q), // gave the probability of the opposite outcome
-        prevAff ? '0' : '1', // gambler's fallacy: earlier children "used up" an outcome
+        prevAff ? '0' : '1', // the it's-due fallacy: earlier children "used up" an outcome
         fs(mul(p, F(1, 2))), // multiplied by 1/2 for sex
         '1/4', '3/4', // used the Aa × Aa ratio no matter what the parents' genotypes are
       ])
@@ -179,7 +179,7 @@ const family = {
         prompt: `${head} ${hist} What is the probability that their next child is affected?`,
         correct,
         wrongs,
-        explanation: `Each child is an independent event: the earlier children do not change the odds, so P = ${correct}. Thinking an outcome is "due" (or "used up") is the gambler's fallacy.`,
+        explanation: `Each child is an independent event: the earlier children do not change the odds, so P = ${correct}. Thinking an outcome is "due" (or "used up") is a classic fallacy: independent events have no memory.`,
       }
     }
     if (mode === 'both') {
@@ -308,10 +308,10 @@ const sexLinked = {
 // CALC 4 · recombination frequency → map distance from a test cross
 // ---------------------------------------------------------------------------
 const LINK_CTX = [
-  { org: 'a hypothetical Puget Sound beetle', A: ['G', 'green body', 'tan body'], B: ['W', 'wide wings', 'narrow wings'] },
-  { org: 'a hypothetical Olympic fern', A: ['R', 'red stems', 'green stems'], B: ['L', 'lobed fronds', 'smooth fronds'] },
-  { org: 'a hypothetical Seattle fruit fly strain', A: ['E', 'dark eyes', 'pale eyes'], B: ['C', 'curly bristles', 'straight bristles'] },
-  { org: 'a hypothetical Cascade corn variety', A: ['P', 'purple kernels', 'yellow kernels'], B: ['S', 'smooth kernels', 'shrunken kernels'] },
+  { org: 'a hypothetical meadow beetle', A: ['G', 'green body', 'tan body'], B: ['W', 'wide wings', 'narrow wings'] },
+  { org: 'a hypothetical marsh fern', A: ['R', 'red stems', 'green stems'], B: ['L', 'lobed fronds', 'smooth fronds'] },
+  { org: 'a hypothetical orchard fruit fly strain', A: ['E', 'dark eyes', 'pale eyes'], B: ['C', 'curly bristles', 'straight bristles'] },
+  { org: 'a hypothetical hillside corn variety', A: ['P', 'purple kernels', 'yellow kernels'], B: ['S', 'smooth kernels', 'shrunken kernels'] },
 ]
 const recombination = {
   id: 'bio5-map-distance',
@@ -380,7 +380,7 @@ const geneOrder = {
     const ord = (a, m, c) => `${a}–${m}–${c} (${m} in the middle)`
     const correct = ord(x, y, z)
     return {
-      prompt: `Three linked genes in a hypothetical Draft Room fruit fly give these recombination frequencies: ${pairs.map(([p, d]) => `${p}: ${d}%`).join(', ')}. Which gene order fits the data?`,
+      prompt: `Three linked genes in a hypothetical streamside fruit fly give these recombination frequencies: ${pairs.map(([p, d]) => `${p}: ${d}%`).join(', ')}. Which gene order fits the data?`,
       correct,
       wrongs: [
         ord(y, x, z), // put a gene from the shortest pair in the middle
@@ -507,8 +507,8 @@ const chiDecision = {
 // CALC 8 · meiosis counts, 2^n gamete combinations, nondisjunction
 // ---------------------------------------------------------------------------
 const MEI_CTX = [
-  'a hypothetical Puget Sound sea slug', 'a hypothetical Cascade salamander', 'a hypothetical Olympic wildflower',
-  'a hypothetical Rainier beetle', 'a hypothetical Salish Sea crab', 'a hypothetical Lake Washington fish',
+  'a hypothetical tide-pool sea slug', 'a hypothetical highland salamander', 'a hypothetical alpine wildflower',
+  'a hypothetical mountain beetle', 'a hypothetical coral-reef crab', 'a hypothetical mountain-lake fish',
 ]
 const MEI_STAGES = [
   ['a cell in metaphase I', (n2, Y) => [n2, 2 * Y]],
@@ -911,7 +911,7 @@ const mendelPool = pool({
     "Each gamete carries both alleles of every gene.": "By the law of segregation, each gamete carries only ONE allele of each gene.",
     "Genotype is the observable trait, and phenotype is the allele combination.": "Swapped: genotype is the allele combination, and phenotype is the observable trait.",
     'A dominant allele is always the most common allele in a population.': 'Dominance describes how alleles interact in a heterozygote, not their frequency. Many dominant alleles (e.g., for Huntington\'s disease) are rare.',
-    'If two carrier parents have a child with a recessive disorder, their next three children are sure to be unaffected.': 'Each child is an independent 1/4 chance. Earlier children do not "use up" the risk; that is the gambler\'s fallacy.',
+    'If two carrier parents have a child with a recessive disorder, their next three children are sure to be unaffected.': 'Each child is an independent 1/4 chance. Earlier children do not "use up" the risk; independent events have no memory.',
   },
 })
 

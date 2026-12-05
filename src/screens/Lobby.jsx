@@ -4,10 +4,12 @@ import { bannerFor, questsForSave, claimQuest, dueConcepts, isRestless, HERO_BY_
 import { enabledCourses, daysToExam } from '../data/courses.js'
 import { WILDCARDS, WILDCARD_BY_KEY, WILDCARD_STAGES } from '../data/wildcards.js'
 import { bankSize } from '../gen/index.js'
-import { Box, Title, HeroSprite, CritterSprite } from '../components/ui.jsx'
+import { Box, Title, HeroSprite, CritterSprite, Scene } from '../components/ui.jsx'
 import * as sfx from '../lib/audio.js'
 import { exportSave, importSaveText, isNative } from '../lib/native.js'
 import { useInstall } from '../lib/install.js'
+
+const CLOSING_ANSWERS = 10
 
 export default function Lobby({ save, setSave, go }) {
   const banner = bannerFor(save.daily.date)
@@ -22,16 +24,17 @@ export default function Lobby({ save, setSave, go }) {
     <div className="grid gap-4">
       <Box>
         <Title color="#8fd45a">{WORLD.hubName.toUpperCase()}</Title>
+        <Scene slot="scene-porch" alt={WORLD.valley} className="mt-3" />
         <p className="term mt-1 text-xl text-white/70">“{tip}”</p>
         <div className="mt-3 grid gap-2 sm:grid-cols-3">
-          <button className="btn btn-lg btn-gold" onClick={() => go('camp')}>🏈 TRAIN</button>
-          <button className="btn btn-lg btn-red" onClick={() => go('arena')}>⚔ FIGHT</button>
-          <button className="btn btn-lg btn-blue" onClick={() => go('machine')}>🎰 PULL</button>
+          <button className="btn btn-lg btn-gold" onClick={() => go('camp')}>♨️ STUDY</button>
+          <button className="btn btn-lg btn-red" onClick={() => go('arena')}>💬 DEBATE</button>
+          <button className="btn btn-lg btn-blue" onClick={() => go('machine')}>🧺 GIFT POND</button>
         </div>
         <div className="mt-2 grid gap-2 sm:grid-cols-3">
-          <button className="btn btn-red" onClick={() => go('redzone')}>🚩 RED ZONE RUSH</button>
-          <button className="btn btn-violet" onClick={() => go('challenge')}>🤝 CHALLENGE A FRIEND</button>
-          <button className="btn btn-dark" onClick={() => go('film')}>🎞 FILM ROOM{save.mistakes.some((m) => !m.fixed) ? ` (${save.mistakes.filter((m) => !m.fixed).length})` : ''}</button>
+          <button className="btn btn-red" onClick={() => go('redzone')}>✍️ THE LONG SOAK</button>
+          <button className="btn btn-violet" onClick={() => go('challenge')}>💌 SEND A POSTCARD</button>
+          <button className="btn btn-dark" onClick={() => go('film')}>📓 JOURNAL{save.mistakes.some((m) => !m.fixed) ? ` (${save.mistakes.filter((m) => !m.fixed).length})` : ''}</button>
         </div>
         {exams.length > 0 && (
           <p className="term mt-3 text-lg text-white/70">
@@ -41,31 +44,32 @@ export default function Lobby({ save, setSave, go }) {
         <p className="term mt-3 text-lg text-white/50">The question bank currently holds <span className="text-gold">{total.toLocaleString()}</span> distinct questions, generated on the fly. Memorizing it is not an option. Understanding it is.</p>
       </Box>
 
+      <ClosingCard save={save} due={due} />
       <WildcardStrip save={save} go={go} />
       <InstallCard />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Box tone="nes-rarity-epic">
-          <Title color="#b79cf2">TODAY’S BANNER</Title>
+          <Title color="#b79cf2">TODAY’S VISITOR</Title>
           <div className="mt-2 flex items-center gap-3">
             {featured && <HeroSprite heroId={featured.id} scale={4} className="bob" />}
             <div>
               <div className="pixel text-[11px]">{banner.name}</div>
               <div className="term text-lg text-white/70">{banner.blurb}</div>
-              {featured && <div className="term text-lg text-gold">Featured: {featured.name}</div>}
+              {featured && <div className="term text-lg text-gold">Visiting: {featured.name}</div>}
             </div>
           </div>
         </Box>
         <Box tone="nes-green">
           <Title color="#8fd45a">SPACED REPS</Title>
-          <p className="term mt-2 text-xl">{due ? <><span className="text-gold">{due}</span> concept{due > 1 ? 's' : ''} due for review today.</> : 'Nothing due. Train to seed your review deck.'}</p>
+          <p className="term mt-2 text-xl">{due ? <><span className="text-gold">{due}</span> concept{due > 1 ? 's' : ''} due for review today.</> : 'Nothing due. Study a little to fill your review boxes.'}</p>
           <p className="term text-lg text-white/50">Leitner boxes: a miss sends a concept to box 1 (review today); each hit pushes it out to 1, 3, 7, then 16 days.</p>
           <button className="btn btn-sm mt-2" onClick={() => go('camp')} disabled={!due}>REVIEW DUE ▸</button>
         </Box>
       </div>
 
       <Box>
-        <Title>DAILY QUESTS</Title>
+        <Title>TODAY’S LITTLE GOALS</Title>
         <div className="mt-2 grid gap-2">
           {quests.map((q) => {
             const p = Math.min(q.goal, save.daily.progress[q.stat] || 0)
@@ -85,27 +89,41 @@ export default function Lobby({ save, setSave, go }) {
             )
           })}
         </div>
-        <p className="term mt-2 text-lg text-white/50">New quests and a new featured banner every day.</p>
+        <p className="term mt-2 text-lg text-white/50">New goals and a new visitor every day.</p>
       </Box>
 
       <Box>
-        <Title color="#4cc9c0">MEMORY PALACE: {PALACE.venue.toUpperCase()}</Title>
+        <Title color="#4cc9c0">MEMORY WALK: {PALACE.venue.toUpperCase()}</Title>
         <p className="prose-study mt-2">{PALACE.intro}</p>
-        <button className="btn btn-sm btn-blue mt-3" onClick={() => go('playbook')}>WALK THE PALACE ▸</button>
+        <button className="btn btn-sm btn-blue mt-3" onClick={() => go('playbook')}>WALK THE VALLEY ▸</button>
       </Box>
 
       <Box>
-        <Title color="#b9b2a3">CAREER STATS</Title>
+        <Title color="#b9b2a3">YOUR NUMBERS</Title>
         <div className="term mt-2 grid grid-cols-2 gap-x-4 text-xl sm:grid-cols-4">
           <div>Answered <span className="text-gold">{save.totals.answered}</span></div>
           <div>Accuracy <span className="text-gold">{save.totals.answered ? Math.round((100 * save.totals.correct) / save.totals.answered) : 0}%</span></div>
-          <div>Bosses <span className="text-gold">{save.totals.bossesBeaten}</span></div>
+          <div>Rivals convinced <span className="text-gold">{save.totals.bossesBeaten}</span></div>
           <div>Best streak <span className="text-gold">{save.combo.best}</span></div>
         </div>
         <SaveTools save={save} />
-        <button className="btn btn-sm btn-red mt-3" onClick={() => { if (confirm('Erase ALL progress: heroes, chips and mastery?')) { localStorage.removeItem(SAVE_KEY); location.reload() } }}>RESET SAVE</button>
+        <button className="btn btn-sm btn-red mt-3" onClick={() => { if (confirm('Erase ALL progress: companions, yuzu and mastery?')) { localStorage.removeItem(SAVE_KEY); location.reload() } }}>RESET SAVE</button>
       </Box>
     </div>
+  )
+}
+
+/** Once reviews are clear and a real session is done, the valley says goodnight. No "one more" hook. */
+function ClosingCard({ save, due }) {
+  const answered = save.daily.progress.answered || 0
+  if (due || answered < CLOSING_ANSWERS) return null
+  return (
+    <Box tone="nes-gold">
+      <Title color="#f6c945">🌙 THE VALLEY CLOSES FOR TODAY</Title>
+      <Scene slot="scene-closing" alt="Capybaras settling in for the night" className="mt-3" />
+      <p className="prose-study mt-2">You answered {answered} questions and nothing is waiting for review. The capybaras are settling in. Go rest: sleep is when this gets saved.</p>
+      <p className="term mt-1 text-lg text-white/60">Missing a day costs nothing. The water will still be warm.</p>
+    </Box>
   )
 }
 
@@ -116,12 +134,12 @@ function WildcardStrip({ save, go }) {
   const buddy = w.buddy && w.signed[w.buddy] ? w.buddy : null
   return (
     <button className="nes flex flex-wrap items-center gap-3 p-3 text-left hover:brightness-125" onClick={() => go('binder')}>
-      {buddy ? <CritterSprite wkey={buddy} stage={w.signed[buddy].stage} scale={3} className="bob" /> : <span className="text-3xl">🃏</span>}
+      {buddy ? <CritterSprite wkey={buddy} stage={w.signed[buddy].stage} scale={3} className="bob" /> : <span className="text-3xl">🐾</span>}
       <div className="min-w-0 flex-1">
-        <div className="pixel text-[10px] text-violet">WILDCARDS {signed.length}/{WILDCARDS.length}</div>
+        <div className="pixel text-[10px] text-violet">FRIENDS {signed.length}/{WILDCARDS.length}</div>
         <div className="term text-lg leading-tight text-white/70">
-          {buddy ? <>Buddy: {WILDCARD_BY_KEY[buddy].name} ({WILDCARD_STAGES[w.signed[buddy].stage].label}). </> : 'Get questions right in Camp to scout wild creatures, one for every concept. '}
-          {restless > 0 && <span className="text-gold">💤 {restless} restless: they want a review rep.</span>}
+          {buddy ? <>Buddy: {WILDCARD_BY_KEY[buddy].name} ({WILDCARD_STAGES[w.signed[buddy].stage].label}). </> : 'Get questions right in the Study Springs and little critters drop by, one for every concept. '}
+          {restless > 0 && <span className="text-gold">💤 {restless} miss you: one review each.</span>}
         </div>
       </div>
     </button>

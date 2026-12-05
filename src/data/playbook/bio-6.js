@@ -1,7 +1,7 @@
-// bio-6: Gene Expression and Regulation. Boss: The Operon Serpent. Locus: The Video Board Control Room.
+// bio-6: Gene Expression and Regulation. Rival: Inkwell the Snail. Stop: The Reed Pool, in the lantern-lit evening.
 export default {
   unitId: 'bio-6',
-  hook: 'THE VIDEO BOARD IS FLICKERING. The Operon Serpent is coiled around the master switch, hissing that every cell carries different DNA. Every cell carries the SAME playbook. Learn which pages get read, and the board lights up for you.',
+  hook: 'The Reed Pool, in the lantern-lit evening. Inkwell the Snail is settled beside the cedar box, sure that your cells differ because each one carries different DNA. Not so: nearly all of your cells carry the same genome and express different genes. Follow the ribbon from scroll to bead string and show how.',
   bigIdea: 'DNA is copied faithfully, transcribed into RNA and translated into protein, and cells control which genes are expressed, when and how much. That regulation, plus mutation and the tools that read and edit DNA, explains how one genome builds many cell types and how new variation arises.',
   concepts: [
     {
@@ -15,16 +15,16 @@ export default {
         ['primase / ligase', 'makes the RNA primer / seals the backbone between fragments'],
         ['Chargaff\'s rule', 'in double-stranded DNA, %A = %T and %G = %C'],
       ],
-      casino: {
-        analogy: 'Think of a slot cabinet\'s certified program being cloned onto a new chip. The machine does not write a fresh copy from scratch: it splits the old chip into two halves (the parental strands) and builds a matching half onto each one, so every new chip is half original and half new (semiconservative). The writing head (DNA polymerase) can only add code in one direction (5′ → 3′), so on one half it writes in a smooth run and on the other in short bursts (Okazaki fragments) that a sealer (ligase) joins afterward.',
-        breaks: 'Breaks: a chip copier is a designed machine with a single operator, but replication is a team of enzymes each doing one job, and the copy direction is forced by chemistry (a free 3′ hydroxyl), not by design.',
+      valley: {
+        analogy: 'A woven reed ladder is split down the middle of its rungs (helicase), and a weaver rebuilds the missing side on each half, so every new ladder is half old reed and half new (semiconservative replication). The weaving rule only runs one way (5′ → 3′), so one half grows in a smooth run (leading strand) and the other in short pieces (Okazaki fragments) that a knot-tier joins afterward (ligase).',
+        breaks: 'Weavers could choose to work in either direction. DNA polymerase cannot: it adds nucleotides only to a free 3′ hydroxyl, and a whole team of enzymes is needed, each doing one chemical job.',
       },
-      hawks: {
-        analogy: 'Unzip the master playbook down the spine (helicase) and give each half to a new assistant, who rebuilds the missing page opposite every page using the matching rule (A with T, G with C). One assistant writes forward toward the coach in one long run (leading strand); the other has to keep jogging back and writing short sections (lagging strand) that get taped together at the end (ligase).',
-        breaks: 'Breaks: assistants read and understand the plays, but DNA polymerase only matches base shapes, and it must start from a primer, which no assistant needs.',
+      everyday: {
+        analogy: 'A two-column recipe card is cut down the middle (helicase), and two friends each take a column and rewrite the missing one using a fixed matching rule (A with T, G with C). One writes along in a single run as more of the card is cut (leading strand), while the other keeps jumping back to write short sections (lagging strand) that get taped together at the end (ligase).',
+        breaks: 'Friends read and understand a recipe, but DNA polymerase only fits matching base shapes, and it must start from an RNA primer, which no friend with a pen needs.',
       },
       table: {
-        caption: 'Replication crew paytable: who does what at the fork',
+        caption: 'Replication crew: who does what at the fork',
         cols: ['Enzyme', 'Job', 'Trap to avoid'],
         rows: [
           ['Helicase', 'Unwinds the helix and breaks base-pair hydrogen bonds', 'It does not seal anything'],
@@ -34,8 +34,8 @@ export default {
           ['Ligase', 'Seals nicks between Okazaki fragments', 'It works mostly on the lagging strand'],
         ],
       },
-      mnemonic: '"Happy Teams Pass Plays Like Pros": Helicase unzips, Topoisomerase untwists, Primase primes, Polymerase builds (3′ end only), Ligase links.',
-      palace: 'In the Video Board Control Room, the master playbook zips open like a jacket (helicase) while a stagehand unspins a twisted cable reel above it (topoisomerase). A runner slaps a sticky note on each half (RNA primer), a typist copies forward smoothly on one half but in short choppy bursts on the other, and a guy with a hot-glue gun seals the bursts together with a sizzle (ligase).',
+      mnemonic: '"Happy Toads Pass Pears Like Pros": Helicase unzips, Topoisomerase untwists, Primase primes, Polymerase builds (3′ end only), Ligase links.',
+      palace: 'At the Reed Pool in the lantern-lit evening, the master scroll’s two woven halves zip apart with a wet rip (helicase) while a dragonfly untwists the cords just ahead (topoisomerase). A frog slaps a sticky lily petal on each half (RNA primer), Inkwell writes smoothly along one half but in short, squelchy bursts on the other, and a beetle dabs warm pine glue between the bursts (ligase).',
       apply: [
         'Label 5′ and 3′ on every strand before you do anything else; antiparallel means the partner strand\'s labels are flipped.',
         'For "which strand is lagging," find the direction the fork is opening: the strand that must be built AWAY from the fork is lagging.',
@@ -62,16 +62,16 @@ export default {
         ['5′ cap and poly-A tail', 'eukaryotic mRNA additions that protect the transcript and help with export and translation'],
         ['alternative splicing', 'different exon combinations from one pre-mRNA give different proteins'],
       ],
-      casino: {
-        analogy: 'The master paytable (DNA) is locked in the vault, so the floor manager prints a working copy for one machine (mRNA). The printer reads the vault copy in mirror image, so the printout matches the OTHER side of the vault sheet (the coding strand), not the side the printer read (the template). Before it leaves the back office, the copy gets a header and footer (cap and tail), and the fine-print sections that do not apply are cut out (introns), so the same master can yield different printouts (alternative splicing).',
-        breaks: 'Breaks: a printer copies a sheet exactly, but transcription produces a complementary strand in a different chemical language (RNA, with U for T), and cells edit the copy as it is made, without a manager deciding.',
+      valley: {
+        analogy: 'The master scroll (DNA) stays in its cedar box while Inkwell reads one column of it (the template strand) and writes the partner of each mark onto a ribbon, so the ribbon (pre-mRNA) reads like the other column (coding strand), with U in place of T. Before the ribbon leaves, it gets a knot at the front (5′ cap) and a long fringe at the end (poly-A tail), and the margin doodles are snipped out (introns) while the rest is stitched together (exons, sometimes in different combinations: alternative splicing).',
+        breaks: 'A snail copies one line because it feels like it. RNA polymerase starts only where proteins at a promoter bring it, and it builds RNA 5′ → 3′ by base pairing without understanding any of it.',
       },
-      hawks: {
-        analogy: 'The master playbook never leaves the vault (nucleus). A runner copies one play onto a wristband (mRNA) by writing the mirror image of the page he is reading (the template), so the wristband reads like the facing page (the coding strand). The coach crosses out the notes that are not part of the play (introns) and keeps the actual calls (exons) before the band goes to the field.',
-        breaks: 'Breaks: a runner chooses which play to copy, but RNA polymerase starts only where proteins at a promoter recruit it, and it reads strictly in one direction with no understanding.',
+      everyday: {
+        analogy: 'The family cookbook never leaves its kitchen shelf (nucleus), so you make a working copy with a rubber stamp cut as the mirror partner of one page (template strand): the print matches the original wording (coding strand). Then you add a header and a footer (cap and tail), cut out the long side stories (introns) and keep the steps (exons).',
+        breaks: 'A stamp prints the whole page at once in the same ink. RNA polymerase adds one nucleotide at a time, and the product is RNA, a different molecule from DNA, with U where DNA would have T.',
       },
       table: {
-        caption: 'Strand-reading paytable',
+        caption: 'Strand-reading guide',
         cols: ['You are given', 'To get mRNA 5′ → 3′', 'Classic wrong move'],
         rows: [
           ['Template 3′ → 5′', 'Pair each base (A→U, T→A, G→C, C→G), keep the order', 'Copying the template and swapping T for U'],
@@ -80,7 +80,7 @@ export default {
         ],
       },
       mnemonic: '"Template is the Twin\'s Opposite, Coding is the Copy": mRNA is complementary to the template and matches the coding strand (U for T). For processing, "Cap, Tail, Cut": 5′ cap, poly-A tail, cut out introns.',
-      palace: 'In the control room, a runner holds the master playbook up to a mirror and copies the reflection onto a wristband, then a technician jams a tiny helmet on the front (5′ cap), ties a long string of A-shaped beads on the back (poly-A tail), and snips out the commercials with scissors that clack (introns out, exons spliced).',
+      palace: 'At the Reed Pool in the lantern-lit evening, Inkwell holds the master scroll up to the still water and copies the reflection onto a ribbon with a slow squeak. A frog squashes a tiny acorn cap onto the front (5′ cap), a duckling ties a long string of A-shaped beads on the back (poly-A tail), and a crayfish snips out the doodles with pincers that clack (introns out, exons spliced).',
       apply: [
         'Write 5′ and 3′ on the given strand, then decide whether it is the template or the coding strand.',
         'Remember the product runs antiparallel to the template: if the template is given 5′ → 3′, reverse your answer.',
@@ -105,27 +105,27 @@ export default {
         ['stop codons', 'UAA, UAG, UGA: end translation and code for no amino acid'],
         ['redundancy', 'several codons can code for the same amino acid'],
       ],
-      casino: {
-        analogy: 'The ribosome is a reel that only ever reads three symbols per line and always starts at the same marker (AUG). The codon table is the paytable: each three-symbol line pays exactly one prize (an amino acid), several different lines can pay the same prize (redundancy), and three lines pay nothing at all and end the game (stop codons).',
-        breaks: 'Breaks: a slot\'s reels are random on every spin, but translation is fully determined by the mRNA sequence; the same mRNA always gives the same polypeptide.',
+      valley: {
+        analogy: 'A reed-cutter feeds a ribbon (mRNA) across a workbench (ribosome), starting at the mark AUG and moving three marks at a time (codons), and helpers bring one bead each (amino acid) on a tag that fits just those three marks (a tRNA anticodon). Several triples can call for the same bead (redundancy), and three triples call for no bead at all, so the finished string is released (stop codons).',
+        breaks: 'A reed-cutter could glance at a chart and choose the bead. A ribosome never looks anything up: the match comes from base pairing between codon and anticodon, with each tRNA already carrying its amino acid.',
       },
-      hawks: {
-        analogy: 'The offense reads the wristband in three-letter calls, starting at the huddle call AUG. Each tRNA is a player who only answers to one call (the anticodon) and brings one specific piece of equipment (an amino acid); the ribosome is the field where the pieces get linked into one formation. "Whistle" calls (UAA, UAG, UGA) end the drive.',
-        breaks: 'Breaks: a player can improvise when a call is unclear, but the ribosome has no judgment, so one inserted letter shifts every call after it (a frameshift).',
+      everyday: {
+        analogy: 'A sandwich counter (ribosome) reads an order text (mRNA) in three-letter codes, beginning at the start code AUG, and for each code a runner who answers only to it (tRNA with its anticodon) brings one specific ingredient (amino acid) to add to the line. A stop code (UAA, UAG or UGA) brings no ingredient and sends the order out.',
+        breaks: 'A counter worker would notice a garbled order and ask about it. The ribosome has no judgment, so one inserted letter shifts every code after it (a frameshift).',
       },
       table: {
-        caption: 'Codon paytable highlights (the AP exam provides the full table)',
-        cols: ['Codon(s)', 'Pays', 'Note'],
+        caption: 'Codon highlights (the AP exam provides the full table)',
+        cols: ['Codon(s)', 'Codes for', 'Note'],
         rows: [
           ['AUG', 'Met', 'Also the START signal'],
-          ['UAA, UAG, UGA', 'Nothing (STOP)', 'A release factor ends translation'],
+          ['UAA, UAG, UGA', 'No amino acid (STOP)', 'A release factor ends translation'],
           ['UGG', 'Trp', 'Only one codon'],
           ['GAA, GAG', 'Glu', 'Redundancy: third-base changes are often silent'],
           ['UUA, UUG, CUU, CUC, CUA, CUG', 'Leu', 'Six codons for one amino acid'],
         ],
       },
       mnemonic: 'Stops: "U Are Away, U Are Gone, U Go Away" (UAA, UAG, UGA). Start: "AUG = Always Up and Going."',
-      palace: 'At the control-room console, a machine bites the wristband three letters at a time with a loud CHOMP-CHOMP-CHOMP; little tRNA robots with matching three-letter badges snap colored pixels into a chain that folds into a picture on the board. When "UAA" scrolls by, a referee blows a whistle and the chain drops free.',
+      palace: 'At the Reed Pool in the lantern-lit evening, a reed-cutter bites along the ribbon three marks at a time with a loud CHOMP-CHOMP-CHOMP, while little frogs with matching three-mark badges (tRNA anticodons) hand over beads that click into a chain and fold into a shape. When UAA comes up, no frog steps forward; a bamboo clapper snaps (release factor) and the chain drops free.',
       apply: [
         'Find the first AUG reading 5′ → 3′; start counting triplets there, not at the first base.',
         'Read codon by codon until you hit UAA, UAG, or UGA; the stop codon adds no amino acid.',
@@ -150,16 +150,16 @@ export default {
         ['repressible operon (trp)', 'normally on; a corepressor activates the repressor to turn it off'],
         ['CAP–cAMP', 'activator complex that boosts lac transcription when glucose is low'],
       ],
-      casino: {
-        analogy: 'Read the lac operon like a machine with two settings on its config sheet. The lock (repressor) blocks play unless the right token (allolactose) is in the slot, and the bonus multiplier (CAP–cAMP) only switches on when the house is low on its preferred currency (glucose). The paytable: lock on means no play; lock off with no multiplier means low output; lock off with the multiplier means high output.',
-        breaks: 'Breaks: a machine\'s settings are flipped by a technician, but the repressor and CAP change shape only because small molecules bind them, with no one deciding anything.',
+      valley: {
+        analogy: 'A toad (repressor) sits on the lid of the cedar box (operator) and hops off only when handed a milk-sweet dumpling (allolactose, made from lactose), and a lantern keeper (CAP–cAMP) lights the copying bright only when the favorite snack, glucose, has run low. A second toad (trp repressor) does the reverse job on another box: it can sit down only after it has been handed tryptophan.',
+        breaks: 'A toad decides when to hop. A repressor decides nothing: it binds the operator or lets go purely because a small molecule changes its shape.',
       },
-      hawks: {
-        analogy: 'The repressor is a lineman parked on the switch (operator). For lac, he only gets off when someone hands him the right snack (allolactose), and the play runs at full speed only when the offensive coordinator (CAP–cAMP) is also calling it, which happens when the favorite play (glucose) is not available. For trp, the lineman only sits on the switch after he has been handed tryptophan.',
-        breaks: 'Breaks: a lineman decides where to stand, but a repressor binds DNA purely because its shape fits, and the snack works by changing that shape.',
+      everyday: {
+        analogy: 'A latch (lac repressor) holds a kitchen cupboard shut (operator) until the right key, allolactose, pulls it off, and you only turn the cooking up high (CAP–cAMP) when your favorite quick food, glucose, has run out. The trp latch works the other way round: it clicks shut only while it is holding tryptophan, so a full supply stops the making of more.',
+        breaks: 'A cupboard is simply open or shut. Repressors bind and let go all the time, so even an operon that is off is transcribed a little now and then.',
       },
       table: {
-        caption: 'Lac operon paytable (wild-type E. coli)',
+        caption: 'Lac operon states (wild-type E. coli)',
         cols: ['Lactose', 'Glucose', 'Repressor', 'CAP–cAMP', 'Transcription'],
         rows: [
           ['Absent', 'Present', 'On operator', 'Not bound', 'Off'],
@@ -169,7 +169,7 @@ export default {
         ],
       },
       mnemonic: '"LAC: Lactose Activates (by removing the repressor) when Carbs are low. TRP: Tryptophan Represses Production." Inducible = breakdown; repressible = build.',
-      palace: 'On the control-room wall is the giant light switch with the grumpy repressor sitting on it; he hops off only when handed a lactose donut, and a second dimmer knob (CAP) cranks the board to full brightness only when the glucose candy jar is empty. Next to it, a tryptophan turkey leg makes a second repressor sit DOWN on the trp switch.',
+      palace: 'At the Reed Pool in the lantern-lit evening, a grumpy toad sits on the cedar box lid (lac repressor on the operator) and hops off with a plop only when handed a lactose dumpling, and a big lantern (CAP) flares to full brightness only when the glucose candy jar is empty. On the next box, a second toad sits DOWN heavily only after someone hands it a tryptophan rice cake (trp corepressor).',
       apply: [
         'Ask first: is the repressor on the operator? If yes, the operon is off, whatever CAP is doing.',
         'For lac, if the repressor is off, check glucose: low glucose means CAP–cAMP bound and high transcription; high glucose means low transcription.',
@@ -195,13 +195,13 @@ export default {
         ['epigenetic', 'heritable change in expression without a change in DNA sequence'],
         ['miRNA', 'small RNA that base-pairs with mRNA to block translation or cause degradation'],
       ],
-      casino: {
-        analogy: 'Every cabinet on the floor runs the same full program, but each one is configured to show only certain games: same code, different switches. Read the regulation levels like a series of gates on a payout: access to the program (chromatin), whether a game is loaded (transcription factors), which features are included (splicing), and whether the payout is voided after it is printed (miRNA).',
-        breaks: 'Breaks: a technician sets a cabinet once from outside, but cells change their own settings continuously in response to signals, and some settings (epigenetic marks) are copied to daughter cells when they divide.',
+      valley: {
+        analogy: 'Every pool keeper in the valley holds a copy of the same full master scroll (genome), but the tea keeper unrolls the tea lines and the towel keeper unrolls the towel lines (differential gene expression). A section wound tight and sealed with wax is hard to read (DNA methylation), a loosened wrapping opens it up (histone acetylation), and a lantern held to one line is a transcription factor.',
+        breaks: 'Keepers choose their lines on purpose. In cells, which genes open is set by molecular signals and DNA-binding proteins, with no intent, and some marks are copied to daughter cells.',
       },
-      hawks: {
-        analogy: 'Every player gets the full playbook, but the kicker only runs the special-teams pages and the quarterback only runs the offense pages. That is cell specialization: same genome, different genes expressed. Taping some pages shut is methylation; the position coach who points to "your" pages is a transcription factor.',
-        breaks: 'Breaks: players read their pages on purpose, but in cells, which pages open is set by molecular signals and DNA-binding proteins, with no intent.',
+      everyday: {
+        analogy: 'Two phones of the same model ship with identical software (same genome), but one owner locks some apps away (methylation) and another pins a few to the front screen (transcription factors), so the phones behave very differently. A last-second filter that deletes certain outgoing messages before they are read acts like miRNA destroying or blocking mRNA.',
+        breaks: 'An owner sets a phone up from outside, now and then. Cells adjust their own gene expression continuously in response to signals, at several levels from chromatin to finished protein.',
       },
       table: {
         caption: 'Levels of eukaryotic control',
@@ -214,8 +214,8 @@ export default {
           ['After translation', 'Protein modification or breakdown', 'Activates, inactivates, or removes the protein'],
         ],
       },
-      mnemonic: '"Can The Ref Throw Penalties?": Chromatin, Transcription factors, RNA processing, Translation and miRNA, Post-translational changes, in order from DNA to finished protein.',
-      palace: 'In the control room, every monitor shows the same full playbook, but sticky tape covers different pages on each screen (methylation); a coach with a laser pointer lights up one page per screen (transcription factor), and a tiny RNA ninja slices wristbands before they reach the field (miRNA).',
+      mnemonic: '"Can The Rabbit Taste Plums?": Chromatin, Transcription factors, RNA processing, Translation and miRNA, Post-translational changes, in order from DNA to finished protein.',
+      palace: 'At the Reed Pool in the lantern-lit evening, a row of identical cedar boxes holds identical scrolls, but sticky pine sap seals different lines in each (methylation) and loosened cords let other lines spring open (histone acetylation). A heron points a humming lantern at one line (transcription factor), and a tiny dragonfly slices up a finished ribbon with a zip before anyone can read it (miRNA).',
       apply: [
         'When two cell types in one body differ, say "same DNA, different gene expression" and name a mechanism (transcription factors, chromatin).',
         'Match the level to the clue: acetyl or methyl groups → chromatin; enhancer or activator → transcription; exon choice → splicing; short RNA → post-transcriptional.',
@@ -241,16 +241,16 @@ export default {
         ['germ-line vs somatic', 'heritable mutation in gamete-making cells vs non-heritable mutation in body cells'],
         ['horizontal gene transfer', 'bacteria acquiring genes by transformation, transduction, or conjugation'],
       ],
-      casino: {
-        analogy: 'Read the mutation types like a paytable of misprints on a game\'s code: a misprint that still pays the same prize is silent, one that pays a different prize is missense, one that ends the game early is nonsense, and one that slides every symbol over by one (frameshift) scrambles every line after it.',
-        breaks: 'Breaks: a code misprint is just a defect, but a mutation\'s value depends on the environment; the same change can be harmful in one setting and beneficial in another.',
+      valley: {
+        analogy: 'Inkwell copies a line that is read in three-mark groups (codons): a changed mark that still calls for the same bead is silent, one that calls for a different bead is missense, and one that turns a group into a stop is nonsense. Skip or add a single mark and every group after it is read from the wrong place (frameshift).',
+        breaks: 'A copying slip sounds like something that is always bad. A mutation can be harmful, neutral or beneficial, and which one often depends on the environment.',
       },
-      hawks: {
-        analogy: 'A typo on the wristband: changing "RUN" to "RUM" might still be read as a run (silent), "RUN" to "PAS" calls a different play (missense), and "STOP" in the middle ends the drive (nonsense). Drop one letter and every call after it is read three letters at a time from the wrong place (frameshift).',
-        breaks: 'Breaks: a quarterback can spot a typo and fix it on the fly, but a ribosome cannot, and mutations happen at random, not because the team needed a new play.',
+      everyday: {
+        analogy: 'Picture a text made only of three-letter words, THE CAT ATE THE RAT: writing a word a different way that means the same is like a silent change, CAT becoming HAT is missense, and a STOP landing early cuts the message short (nonsense). Delete one letter and regroup in threes, and everything after it turns to gibberish (frameshift).',
+        breaks: 'You would spot the typo and read around it, but a ribosome cannot, and mutations happen at random, not because the organism needs a new message.',
       },
       table: {
-        caption: 'Mutation paytable',
+        caption: 'Mutation types at a glance',
         cols: ['Change', 'Type', 'Usual effect on protein'],
         rows: [
           ['One base swapped, same amino acid', 'Silent', 'None'],
@@ -261,7 +261,7 @@ export default {
         ],
       },
       mnemonic: '"SMNF: Same, Mis-matched, Now-stop, Frame-slide": Silent, Missense, Nonsense, Frameshift.',
-      palace: 'The Operon Serpent\'s fang flicks one letter out of place on the scrolling video board, and every word after it turns into gibberish (frameshift); next to it, one pixel turns red and the whole picture stops halfway (nonsense), while another pixel changes color but the picture looks the same (silent).',
+      palace: 'At the Reed Pool in the lantern-lit evening, one mark on Inkwell’s ribbon slides a single space over and every bead after it comes out wrong and rattly (frameshift). On the next string a bead of the wrong color clunks into place (missense), another string stops dead halfway with a thud (nonsense), and on a third a mark changes but the very same bead clicks on (silent).',
       apply: [
         'Line up both sequences from AUG and split them into codons.',
         'If the length changed by a number that is not a multiple of 3, call it a frameshift and stop.',
@@ -287,16 +287,16 @@ export default {
         ['transformation', 'a cell takes up foreign DNA from its surroundings'],
         ['DNA sequencing', 'reads the exact order of bases'],
       ],
-      casino: {
-        analogy: 'PCR reads like a bankroll that doubles every round: say you start with 10 copies, after 3 cycles you have about 80, and after 30 cycles about 10 billion. That is why one hair is enough for a forensic test. The gel is a sorting table where the smallest chips slide farthest toward the + end.',
-        breaks: 'Breaks: no real bankroll doubles every round (the house edge means the long-run expectation is a loss), and PCR doubling also stalls after many cycles as primers and nucleotides run out.',
+      valley: {
+        analogy: 'PCR is a round of copying in which every recipe slip gets one copy each time: say you start with 10 slips, after 3 rounds you have about 80, and after 30 rounds about 10 billion. In the gel, fragments wriggle through a thick reed bed toward a lantern marking the + end, and the smallest ones get farthest from the starting line (the wells).',
+        breaks: 'Copying slips could go on as long as someone has patience. PCR doubling stalls after many cycles as primers and nucleotides run out, so growth does not stay exponential.',
       },
-      hawks: {
-        analogy: 'A gel is a 40-yard dash through a crowd: everyone sprints toward the same end zone (the + electrode), and the small, quick players get through the crowd farthest, while the big linemen are still near the start (the wells). A restriction enzyme is a scout who only cuts the film at a specific play call.',
-        breaks: 'Breaks: in a dash, effort and skill matter, but on a gel a fragment\'s speed depends only on its size (and the gel and voltage), since all DNA carries about the same charge per length.',
+      everyday: {
+        analogy: 'A gel is like getting off a packed bus: everyone heads for the same front door (the + electrode), and a small kid slips through the crowd much farther in the same time than someone hauling a huge suitcase. A restriction enzyme is a pair of scissors that cuts a printed page only where one exact word appears (its recognition sequence).',
+        breaks: 'On a bus, effort and cleverness matter. On a gel, how far a linear fragment travels depends on its size (along with the gel, voltage and run time), since all DNA carries about the same charge per length.',
       },
       table: {
-        caption: 'Biotech toolkit paytable',
+        caption: 'Biotech toolkit',
         cols: ['Tool', 'What it does', 'Read it like'],
         rows: [
           ['PCR', 'Copies a target DNA region (about 2× per cycle)', 'Few copies → billions'],
@@ -307,7 +307,7 @@ export default {
         ],
       },
       mnemonic: '"Run to Red": DNA is negative, so it runs toward the red (+) electrode. "Small is speedy": small fragments go farthest.',
-      palace: 'Behind the control-room glass, a photocopier spits out copies that double with every whir (PCR), a pair of scissors only snaps shut on one word (restriction enzyme), and on a glowing gel tray tiny fragments race down toward a red plus sign while the chunky ones barely leave the starting wells.',
+      palace: 'At the Reed Pool in the lantern-lit evening, Inkwell’s copies double with every wet slap (PCR) and a crayfish’s pincers snap shut only on one exact word (restriction enzyme). In a tray of wobbly jelly, tiny fragments race toward a red lantern marked plus while the chunky ones barely leave the starting wells (gel electrophoresis), as a frog gulps down a little glowing ring (plasmid transformation) and a heron calls out the letters one by one (sequencing).',
       apply: [
         'For band sizes, sketch the molecule: two cuts in linear DNA make 3 pieces; two cuts in a circular plasmid make 2 pieces.',
         'Fragment sizes are distances between cuts (and ends), never the cut positions themselves.',
@@ -324,8 +324,8 @@ export default {
   ],
   strategy: {
     memorize: [
-      'Palace walk: stand in the Video Board Control Room and replay it left to right: zipper playbook (replication), mirror and wristband (transcription), chomping reader (translation), switch with repressor (operons), taped monitors (eukaryotic control), fang typo (mutations), photocopier and gel (biotech).',
-      'Drill the four stop/start codons until automatic: AUG start; UAA, UAG, UGA stop. Write them from memory at the start of each study session.',
+      'Palace walk: stand at the Reed Pool in the lantern-lit evening and replay it in order: zipping scroll halves (replication), reflection copied onto a ribbon (transcription), chomping reed-cutter (translation), toad on the lid (operons), sap-sealed scrolls (eukaryotic control), slipped mark on the ribbon (mutations), pincers and jelly tray (biotech).',
+      'Practice the four stop/start codons until automatic: AUG start; UAA, UAG, UGA stop. Write them from memory at the start of each study session.',
       'Spaced repetition: review the lac table on day 1, day 3, day 7, and day 14, covering the last column and predicting it each time.',
       'Chunk the strand rules into one card: "template → complement; coding → copy with U; 5′ end of mRNA pairs with 3′ end of template."',
       'Make a one-line "who does it" list for the enzymes (helicase, topoisomerase, primase, polymerase, ligase, RNA polymerase, spliceosome, ribosome) and quiz it backward from the job.',

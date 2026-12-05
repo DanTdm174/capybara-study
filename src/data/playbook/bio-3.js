@@ -1,7 +1,7 @@
-// bio-3 — Cellular Energetics. Boss: Synthase-9000. Locus: The Generator Room.
+// bio-3 · Cellular Energetics — concept chapter.
 export default {
   unitId: 'bio-3',
-  hook: 'DOWN THE SERVICE CORRIDOR, THE FLOOR IS HUMMING. A robot has dammed a screaming crowd of protons behind a wall, and every click of its single turnstile stamps out an ATP coin. Learn how the energy flows and the turnstile works for YOU.',
+  hook: 'The Footbath, in the lantern-lit evening. A crowd of ducklings is penned behind a low wall, and each time one slips back through the little water wheel, out pops a warm coin of ATP. Flicker the Firefly is sure she has it all figured out. Learn how the energy flows and the wheel turns for you.',
   bigIdea: 'Cells capture, store, and spend energy through enzyme-run pathways: photosynthesis turns light into sugar, cellular respiration turns sugar into ATP, and ATP hydrolysis is coupled to the cell\'s energy-requiring work.',
   concepts: [
     {
@@ -15,13 +15,13 @@ export default {
         ['induced fit', 'small shape change in the active site when the substrate binds'],
         ['cofactor / coenzyme', 'inorganic / organic helper an enzyme needs to function'],
       ],
-      casino: {
-        analogy: 'An enzyme is like a dealer who speeds up the game without changing the paytable: the payout for each outcome (ΔG) is fixed, but a good dealer cuts the setup time (activation energy) so hands resolve much faster. Say a hand takes ten minutes without a dealer and ten seconds with one; the odds and payouts never changed, only the speed.',
-        breaks: 'Breaks: a dealer chooses how to run the table, but an enzyme works only through its shape and chemistry, and it speeds the reverse reaction just as much as the forward one.',
+      valley: {
+        analogy: 'A yuzu sits behind a little ridge above the footbath, and a notched board laid across the ridge lets it roll over with far less of a push. The ridge is the activation energy, the drop from start to finish is ΔG, and the board is the enzyme: say the trip falls from ten minutes to ten seconds while the drop stays the same, and the board is ready for the next yuzu.',
+        breaks: 'A board only helps a yuzu roll downhill, but an enzyme speeds the reverse reaction just as much as the forward one, and it works only on a substrate that fits its active site.',
       },
-      hawks: {
-        analogy: 'A lead blocker does not change where the end zone is (ΔG), he just clears a path so the runner gets there with less effort (lower activation energy). And the blocker is back in the huddle for the next play: enzymes are not used up.',
-        breaks: 'Breaks: a blocker can get tired or hurt every snap, but an enzyme comes out of each reaction unchanged, and it only "blocks" for the one substrate whose shape fits its active site.',
+      everyday: {
+        analogy: 'A tunnel through a hill does not change how high your start and finish are (ΔG); it only lowers the climb in between (activation energy). The tunnel is still there for the next traveler, just as an enzyme is not used up.',
+        breaks: 'A tunnel is a rigid hole that any traveler can use. An active site shifts shape to grip its particular substrate (induced fit), and heat or the wrong pH can wreck that shape.',
       },
       table: {
         caption: 'What an enzyme changes vs what it does not',
@@ -34,8 +34,8 @@ export default {
           ['The enzyme itself', 'No, it is reused'],
         ],
       },
-      mnemonic: '"Enzymes LAP the field": Lower Activation energy, Aren\'t used up, Preserve ΔG.',
-      palace: 'In the Generator Room, a robot dealer slides a ramp under a boulder sitting at the top of a tiny hill so it rolls down in a second; the bottom of the valley (ΔG) is painted in the same spot whether the ramp is there or not.',
+      mnemonic: '"Enzymes do LAPs": Lower Activation energy, Aren\'t used up, Preserve ΔG.',
+      palace: 'At the Footbath in the lantern-lit evening, Flicker slides a smooth wooden ramp under a warm rice ball stuck behind a little ridge, and it tumbles over in a blink; the painted marks at its start and finish heights (ΔG) stay exactly where they were, ramp or no ramp.',
       apply: [
         'On an energy diagram, the enzyme lowers only the hump (activation energy); the start and end levels stay put.',
         'When asked why an enzyme is specific, point to the shape and charge of the active site.',
@@ -44,7 +44,7 @@ export default {
       ],
       traps: [
         'Saying enzymes make a reaction more exergonic.',
-        'Saying enzymes are used up (Synthase-9000\'s lie).',
+        'Saying enzymes are used up (Flicker\'s claim).',
         'Saying enzymes raise activation energy.',
       ],
     },
@@ -61,7 +61,7 @@ export default {
         ['Q₁₀', '(R₂/R₁)^(10/ΔT): factor by which rate rises per 10 °C'],
       ],
       table: {
-        caption: 'Rate-changer paytable',
+        caption: 'Rate changes at a glance',
         cols: ['Change', 'Effect on rate', 'Reversible?'],
         rows: [
           ['Warm toward optimum', 'Up (more collisions)', 'Yes'],
@@ -73,16 +73,16 @@ export default {
           ['Noncompetitive inhibitor', 'Down; max rate stays lower', 'Depends on binding'],
         ],
       },
-      casino: {
-        analogy: 'Read a rate curve like a machine\'s payout log over the night: the slope between two readings is the payout rate, Δchips ÷ Δtime. A competitive inhibitor is a decoy player hogging seats at your table; flood the room with real players (substrate) and they win the seats back. A noncompetitive inhibitor is someone who broke the machine\'s lever: more players do not help, the max payout rate is just lower.',
-        breaks: 'Breaks: players choose seats on purpose, but molecules bind by random collisions, and how often each one wins a seat depends only on concentration and binding strength.',
+      valley: {
+        analogy: 'A tea pourer (enzyme) fills the cups (substrate) that reach her, and the rate is the slope: Δcups ÷ Δtime. A look-alike bowl that jams under the spout is a competitive inhibitor, beaten by sending far more real cups; a pebble wedged in her elbow is a noncompetitive inhibitor, so more cups cannot restore her top speed.',
+        breaks: 'Cups wait in line and a pourer can spot a fake bowl, but molecules bind by random collisions, and how often each one wins the active site depends on concentration and binding strength.',
       },
-      hawks: {
-        analogy: 'A competitive inhibitor is a defender standing in the exact spot your receiver needs; send more receivers (substrate) and someone gets open. A noncompetitive inhibitor is a rule change that shrinks the field: no matter how many receivers you send, the maximum gain per play is lower.',
-        breaks: 'Breaks: football players adapt and plan, while enzyme inhibition is pure chemistry; and denaturation is not a bad play, it is the field itself being torn up by heat or acid.',
+      everyday: {
+        analogy: 'At a bus door, someone who keeps stepping into the doorway without riding is a competitive inhibitor: with a big enough crowd of real riders (substrate), they rarely get the spot. A door stuck half open is the effect of a noncompetitive inhibitor: more riders do not help, because the top boarding rate is now lower.',
+        breaks: 'People get annoyed and change their behavior, while inhibition is pure chemistry. Denaturation is not a blocked doorway at all; it is the doorway itself warping out of shape from heat or the wrong pH.',
       },
       mnemonic: '"COMPETITIVE = COMPETES for the seat; NON-competitive = NOT the seat, it bends the chair." For rate: "Rise over Run, then call it done."',
-      palace: 'In the Generator Room, a decoy fan in a fake jersey squats in the turnstile slot until a flood of real fans pushes him out (competitive), while a second saboteur bends the turnstile frame from the side so it never spins at full speed again (noncompetitive). The pyro overhead melts one turnstile into slag (denaturation).',
+      palace: 'At the Footbath, a decoy pebble painted like a duckling squats in the water-wheel slot until a splashing flood of real ducklings pushes it out (competitive), while a second troublemaker bends the wheel frame from the side so it never spins at full speed again (noncompetitive). Flicker\'s brazier gets so hot that one wooden paddle warps out of shape with a sharp, scorched smell (denaturation).',
       apply: [
         'For a rate question, compute slope = (y₂ − y₁)/(t₂ − t₁) using the interval, not the clock time.',
         'For a graph of rate vs substrate with an inhibitor, ask: does the curve reach the same maximum at high substrate? Yes → competitive; no → noncompetitive.',
@@ -108,7 +108,7 @@ export default {
         ['phosphorylation', 'adding a phosphate group, often from ATP'],
       ],
       table: {
-        caption: 'ΔG sign paytable',
+        caption: 'ΔG signs at a glance',
         cols: ['ΔG', 'Name', 'Energy', 'Example'],
         rows: [
           ['Negative', 'Exergonic', 'Released', 'ATP hydrolysis, cellular respiration'],
@@ -116,16 +116,16 @@ export default {
           ['Coupled total', 'Add the ΔGs', 'Must be negative to proceed', 'Say +20 + (−30.5) = −10.5 kJ/mol'],
         ],
       },
-      casino: {
-        analogy: 'ΔG is a bankroll ledger. Exergonic reactions are deposits (negative ΔG means the system gives energy up), endergonic ones are withdrawals that need funds. Coupling is paying for a withdrawal with a deposit in the same transaction: say a step costs +20 and you attach one ATP worth −30.5; the combined line reads −10.5, so the transaction clears.',
-        breaks: 'Breaks: a casino can carry a debt to next week, but a cell cannot; each coupled reaction must have a negative total right then, and some energy is always lost as heat.',
+      valley: {
+        analogy: 'Water tumbling down at the mill releases energy (exergonic, negative ΔG), and hauling a bucket up the bank needs it (endergonic, positive ΔG). Tie the two together through the wheel: say the haul costs +20 and the falling water from one ATP is worth −30.5, so the combined total is −10.5 and the bucket rises.',
+        breaks: 'A rope and wheel join the two jobs mechanically, but in cells the coupling is chemical: often a phosphate moves from ATP onto a specific reactant. Some energy is also always lost as heat.',
       },
-      hawks: {
-        analogy: 'Crowd noise as stored energy: the 12s build pressure (an exergonic source) and that pressure is spent to drive a hard play, like forcing a false start (endergonic work). Pair a hard job with a bigger energy release and it happens.',
-        breaks: 'Breaks: crowd noise is sound, not chemical free energy, and in cells the coupling is literal: a phosphate is transferred from ATP to a specific molecule.',
+      everyday: {
+        analogy: 'On a seesaw, a heavy bag dropping on one end can lift a lighter one on the other. Say the lift costs +20 and the drop supplies −30.5: the pair together totals −10.5, so it goes, just as an exergonic reaction drives a coupled endergonic one when the sum of the ΔG values is negative.',
+        breaks: 'A seesaw moves as fast as gravity pushes it, but ΔG says only which direction a reaction can go, not how fast. And molecules need a shared chemical step, such as a transferred phosphate, not a plank.',
       },
       mnemonic: '"EXergonic = EXits energy (ΔG negative); ENdergonic = ENergy goes IN (ΔG positive)."',
-      palace: 'In the Generator Room, an ATP coin snaps in half and a puff of hot air shoves a boulder up a ramp beside it; the scoreboard over the ramp reads +20, the coin reads −30.5, and the total flashes −10.5 in green.',
+      palace: 'At the Footbath, a warm ATP coin snaps in half and a puff of steam shoves a boulder up a ramp beside it; the wooden sign over the ramp reads +20, the coin reads −30.5, and the total glows −10.5 in green.',
       apply: [
         'Add ΔG values of coupled reactions; the total sign decides whether the coupled process proceeds.',
         'Remember ΔG predicts direction, not speed; enzymes affect speed.',
@@ -150,7 +150,7 @@ export default {
         ['G3P', 'three-carbon sugar made by the Calvin cycle'],
       ],
       table: {
-        caption: 'Photosynthesis paytable',
+        caption: 'Photosynthesis at a glance',
         cols: ['Stage', 'Location', 'Inputs', 'Outputs'],
         rows: [
           ['Light reactions', 'Thylakoid membrane', 'Light, H₂O, ADP + Pᵢ, NADP⁺', 'ATP, NADPH, O₂'],
@@ -158,16 +158,16 @@ export default {
           ['Per net G3P', 'Stroma', '3 CO₂, 9 ATP, 6 NADPH', '1 G3P'],
         ],
       },
-      casino: {
-        analogy: 'The light reactions are the cage where daylight is exchanged for two kinds of chips, ATP and NADPH. The Calvin cycle is the table where those chips are spent to buy sugar from CO₂. Read the price list: say one G3P "costs" 3 CO₂, 9 ATP chips, and 6 NADPH chips.',
-        breaks: 'Breaks: a cage hands out chips no matter what, but the light reactions only run while light arrives and depend on water as the electron source; and chips do not lose value, while real energy is lost as heat at every step.',
+      valley: {
+        analogy: 'Sunny leaves over the footbath (thylakoid membranes) charge two kinds of warming stones, ATP and NADPH, and the builders below (the Calvin cycle in the stroma) spend them to make sugar from CO₂. Say the price list is read per G3P: 3 CO₂, 9 ATP stones, and 6 NADPH stones.',
+        breaks: 'A warm stone appears to come from sunshine alone, but the light reactions also need water as the electron source and release its oxygen as O₂. Some energy is lost as heat at every step.',
       },
-      hawks: {
-        analogy: 'The solar roof cables in the Generator Room: the roof (thylakoid) catches sunlight and charges two battery packs (ATP and NADPH), and the crew on the floor (stroma) uses them to build sugar out of CO₂, the way a special-teams unit uses field position the offense earned.',
-        breaks: 'Breaks: special teams can play without the offense, but the Calvin cycle cannot run long without the light reactions\' ATP and NADPH.',
+      everyday: {
+        analogy: 'A windowsill solar charger (the light reactions) fills two kinds of batteries, ATP and NADPH, while a kitchen gadget across the room (the Calvin cycle) drains them to build something: sugar from CO₂. Drained batteries (ADP + Pᵢ and NADP⁺) go back to the charger.',
+        breaks: 'A charged battery can sit in a drawer for weeks, but a chloroplast holds only a small supply of ATP and NADPH, so the Calvin cycle cannot run long without the light reactions.',
       },
       mnemonic: '"Light makes the LOAN, Calvin SPENDS it": light reactions make ATP + NADPH (and O₂ from water); the Calvin cycle spends them to fix CO₂. Prices: "3-9-6 per G3P."',
-      palace: 'In the Generator Room, cables from the solar roof drip water that bursts into O₂ bubbles as it splits, while a robot arm (rubisco) on the floor grabs CO₂ out of the air and staples it onto a sugar chain.',
+      palace: 'Over the Footbath, leaves catch the light and drip water that fizzes into O₂ bubbles as it splits, while a small crab (rubisco) on the stones below snatches CO₂ out of the evening air and clips it onto a sugar chain.',
       apply: [
         'Name the stage, location, inputs, and outputs for any step you are asked about (use the table).',
         'For isotope questions, O₂ comes from H₂O; carbon in sugar comes from CO₂.',
@@ -193,7 +193,7 @@ export default {
         ['final electron acceptor', 'O₂, reduced to H₂O in aerobic respiration'],
       ],
       table: {
-        caption: 'Respiration paytable (per glucose)',
+        caption: 'Respiration stages (per glucose)',
         cols: ['Stage', 'Location (eukaryote)', 'Key outputs', 'CO₂'],
         rows: [
           ['Glycolysis', 'Cytosol', 'Net 2 ATP, 2 NADH, 2 pyruvate', '0'],
@@ -202,16 +202,16 @@ export default {
           ['Oxidative phosphorylation', 'Inner membrane', 'Most of the ATP; H₂O from O₂', '0'],
         ],
       },
-      casino: {
-        analogy: 'Glucose is a big bill, and respiration is the cage breaking it into spendable chips. Glycolysis and the Krebs cycle hand out a few chips directly, plus IOUs (NADH, FADH₂). The IOUs are cashed at the final window, the electron transport chain, which pays out most of the chips. Read the table per glucose, not per pyruvate, or your count will be off by half.',
-        breaks: 'Breaks: a cage just moves value around, but every step of respiration loses some energy as heat, and the final window only pays because O₂ is there to take the spent electrons.',
+      valley: {
+        analogy: 'The ducklings behind the footbath wall are H⁺: the electron transport chain keeps crowding them into the intermembrane space, and the way back is through a little water wheel (ATP synthase) that stamps out an ATP coin as it turns. O₂ waits at the end of the line to take the spent electrons and become water.',
+        breaks: 'Ducklings push back because they want to get across, but H⁺ flows because of a concentration and charge gradient. If the wall leaks (an uncoupler), that energy is released as heat instead of ATP.',
       },
-      hawks: {
-        analogy: 'The proton dam is the 12s packed into one end of the stadium: the ETC keeps cramming fans (H⁺) into the intermembrane space, and the only exit is a turnstile (ATP synthase) that stamps out an ATP coin with every spin. O₂ is the usher at the end of the line taking the spent electrons.',
-        breaks: 'Breaks: fans leave because they want to, but H⁺ flows because of a concentration and charge gradient, and if the wall leaks (uncoupler) the energy is lost as heat, not ATP.',
+      everyday: {
+        analogy: 'Glucose is a large bill and respiration breaks it into spendable coins: glycolysis and the Krebs cycle hand over a few ATP directly, plus vouchers (NADH, FADH₂) that are cashed at the electron transport chain for most of the ATP. Count per glucose, not per pyruvate, or you will be off by half.',
+        breaks: 'Making change keeps the full value, but every step of respiration loses some energy as heat, and the vouchers can be cashed only while O₂ is there to take the spent electrons.',
       },
       mnemonic: '"Good People Keep Order": Glycolysis (cytosol) → Pyruvate oxidation → Krebs (matrix) → Oxidative phosphorylation (inner membrane). Per glucose, "everything after glycolysis happens TWICE."',
-      palace: 'In the Generator Room, popcorn kernels (glucose) pop in a furnace into pairs of kernels (pyruvate), the robot dams screaming fans (H⁺) behind a wall, and at the end of the line O₂ catches spent electrons and drips water onto the floor.',
+      palace: 'At the Footbath, Flicker feeds rice balls (glucose) to a crackling brazier that splits each into two halves (pyruvate), tired electrons shuffle down a line that pushes ducklings (H⁺) behind the low wall, and at the end of the line O₂ catches the electrons and drips away as water.',
       apply: [
         'Count per glucose: multiply per-pyruvate or per-turn yields by 2 for every stage after glycolysis.',
         'For "what happens if" questions, follow the chain: no O₂ → ETC stops → NADH builds up → Krebs stops → only glycolysis (with fermentation) continues.',
@@ -237,7 +237,7 @@ export default {
         ['uncoupling protein', 'lets H⁺ leak back, releasing energy as heat (brown fat)'],
       ],
       table: {
-        caption: 'Anaerobic options paytable (per glucose)',
+        caption: 'Options without O₂ (per glucose)',
         cols: ['Pathway', 'Organisms', 'Products', 'ATP'],
         rows: [
           ['Lactic acid fermentation', 'Muscle cells, some bacteria', 'Lactate, NAD⁺', '2 (from glycolysis)'],
@@ -245,16 +245,16 @@ export default {
           ['Aerobic respiration', 'Most eukaryotes, many prokaryotes', 'CO₂, H₂O', 'Far more (mostly from oxidative phosphorylation)'],
         ],
       },
-      casino: {
-        analogy: 'Fermentation is a low-limit table you keep open when the high-roller room (the ETC) is closed. The payout is small (2 ATP per glucose) but steady, and the table only stays open if someone keeps clearing the chip trays (regenerating NAD⁺). Bankroll strategy: a cell short on O₂ trades a big payout for a guaranteed small one.',
-        breaks: 'Breaks: a casino chooses which tables to open, but a cell shifts to fermentation automatically when O₂ is short, and the "tray clearing" is a real chemical reaction that dumps electrons onto pyruvate.',
+      valley: {
+        analogy: 'When the line that carries tired electrons to O₂ (the ETC) shuts down, the tea porch keeps a small hand-pressed kettle going: glycolysis, worth only 2 ATP per glucose. It needs empty cups (NAD⁺), so someone keeps tipping the full ones (NADH) into pyruvate, which becomes lactate or, in yeast, ethanol and CO₂.',
+        breaks: 'A porch keeper decides when to switch kettles, but a cell shifts to fermentation without any decision, and emptying a cup is a real chemical reaction that passes electrons from NADH to pyruvate or a product of it.',
       },
-      hawks: {
-        analogy: 'A two-minute drill without timeouts: the offense keeps snapping quick short gains (glycolysis\'s 2 ATP) because it cannot huddle for the big play (the ETC). Fermentation is the quick reset that clears the line so the next snap can happen.',
-        breaks: 'Breaks: a two-minute drill is a strategic choice, while fermentation is not a decision, and its byproducts (lactate, ethanol, CO₂) have no football equivalent.',
+      everyday: {
+        analogy: 'With the dishwasher broken and only a few mugs in the kitchen, you can keep serving only if you empty used mugs (NADH) back into clean ones (NAD⁺). Fermentation is that emptying step, and it lets glycolysis keep supplying its small 2 ATP per glucose.',
+        breaks: 'The emptying step itself makes no ATP, and what gets dumped is not waste water: electrons go onto pyruvate or its product, leaving lactate, or ethanol plus CO₂, which can build up.',
       },
       mnemonic: '"No O₂? Fermentation\'s the GO-to: Gets NAD⁺ back, Only 2 ATP."',
-      palace: 'In a back corner of the Generator Room, a yeast-filled tailgate cooler bubbles CO₂ and smells like bread, while a sprinter on a stationary bike next to it fills a jug with lactate; both are just recycling NAD⁺ tokens back into the glycolysis slot.',
+      palace: 'In a shady corner by the Footbath, a tub of yeast dough bubbles CO₂ and smells like bread, while an otter who has been sprinting along the bank fills a jug with lactate; both are just handing empty NAD⁺ cups back to the glycolysis brazier.',
       apply: [
         'Name fermentation\'s purpose as regenerating NAD⁺, not making ATP or CO₂.',
         'Match products to organisms: lactate (muscle) vs ethanol + CO₂ (yeast).',
@@ -270,10 +270,10 @@ export default {
   ],
   strategy: {
     memorize: [
-      'Walk the Generator Room in order: furnace (glycolysis, cytosol) → matrix boiler (pyruvate oxidation, Krebs) → proton dam and turnstile (ETC, ATP synthase) → solar roof cables (light reactions) → floor crew (Calvin cycle) → tailgate cooler (fermentation).',
+      'Walk the Footbath scene in order: brazier (glycolysis, cytosol) → inner tub (pyruvate oxidation, Krebs) → duckling wall and water wheel (ETC, ATP synthase) → overhead leaves (light reactions) → sugar-building stones below (Calvin cycle) → yeast tub (fermentation).',
       'Fill in a blank "stage | location | inputs | outputs" grid for both photosynthesis and respiration from memory, every two to three days.',
       'Memorize yield numbers in chunks: glycolysis 2-2-2 (ATP, NADH, pyruvate); Krebs per glucose 6-2-2-4 (NADH, FADH₂, ATP, CO₂); Calvin per G3P 3-9-6 (CO₂, ATP, NADPH).',
-      'Correct Synthase-9000\'s taunts out loud: plants DO respire; enzymes are NOT used up; inhaled O₂ becomes WATER.',
+      'Answer Flicker\'s claims out loud: plants DO respire; enzymes are NOT used up; inhaled O₂ becomes WATER.',
       'Space short rate-calculation drills (slope, percent change, Q₁₀) across the week instead of one long session.',
     ],
     apply: [

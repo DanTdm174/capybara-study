@@ -133,7 +133,7 @@ export async function runValidation({ genDirs, chapterDirs, samples = Number(pro
     for (const c of p.concepts || []) {
       ids.add(c.id)
       for (const k of ['id', 'title', 'core', 'mnemonic', 'palace']) if (!c[k]) fail(`playbook ${unit.id}/${c.id}: missing ${k}`)
-      for (const k of ['casino', 'hawks']) if (!c[k]?.analogy || !c[k]?.breaks) fail(`playbook ${unit.id}/${c.id}: ${k} needs analogy + breaks`)
+      for (const k of ['valley', 'everyday']) if (!c[k]?.analogy || !c[k]?.breaks) fail(`playbook ${unit.id}/${c.id}: ${k} needs analogy + breaks`)
       if (!c.apply?.length) fail(`playbook ${unit.id}/${c.id}: no apply steps`)
       if (c.table && !(c.table.cols?.length && c.table.rows?.every((r) => r.length === c.table.cols.length))) fail(`playbook ${unit.id}/${c.id}: table rows/cols mismatch`)
     }

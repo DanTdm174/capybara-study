@@ -24,12 +24,12 @@ export default function Binder({ save, setSave, openStudy, go }) {
     <div className="grid gap-4">
       <Box>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <Title color="#b79cf2">🃏 THE WILDCARD BINDER</Title>
-          <div className="pixel text-[10px] text-gold">{signedN}/{WILDCARDS.length} SIGNED · {seenN} SCOUTED</div>
+          <Title color="#b79cf2">🐾 THE GUEST BOOK</Title>
+          <div className="pixel text-[10px] text-gold">{signedN}/{WILDCARDS.length} FRIENDS · {seenN} SPOTTED</div>
         </div>
-        <p className="prose-study mt-2">Every concept in the course has a Wildcard roaming Lumen Field. <b>Scout</b> one by getting its questions right in Training Camp. When it wanders on, <b>sign</b> it by answering {SIGN_STREAK} of its questions in a row. Knowing the concept signs it; luck doesn’t. It <b>evolves</b> as that concept climbs your review boxes. When the concept is due for review it gets <b>restless</b>, and one good rep settles it.</p>
+        <p className="prose-study mt-2">Every concept has a little critter. <b>Spot</b> one by getting its questions right in the Study Springs. When it drops by, <b>befriend</b> it by answering {SIGN_STREAK} of its questions in a row. Knowing the concept befriends it; luck doesn’t. You grow <b>closer</b> as that concept climbs your review boxes. When the concept is due for review your friend <b>misses you</b>, and one good answer settles it.</p>
         {restless.length > 0 && (
-          <div className="term mt-2 text-lg text-gold">💤 {restless.length} restless: {restless.slice(0, 4).map((k) => WILDCARD_BY_KEY[k].name).join(', ')}{restless.length > 4 ? '…' : ''}. Run <button className="underline" onClick={() => go('camp')}>Due reviews in Camp</button> to settle them.</div>
+          <div className="term mt-2 text-lg text-gold">💤 {restless.length} miss you: {restless.slice(0, 4).map((k) => WILDCARD_BY_KEY[k].name).join(', ')}{restless.length > 4 ? '…' : ''}. Run <button className="underline" onClick={() => go('camp')}>Due reviews in the Study Springs</button> to say hello.</div>
         )}
         <div className="mt-3"><CoursePicker value={COURSES.some((c) => c.id === filter) ? filter : 'all'} onChange={setFilter} /></div>
       </Box>
@@ -56,10 +56,10 @@ export default function Binder({ save, setSave, openStudy, go }) {
                     className={`relative flex flex-col items-center gap-1 bg-ink p-2 text-center hover:brightness-125 ${pick === c.key ? 'outline-2 outline-gold' : ''}`}
                     style={{ boxShadow: `0 0 0 2px ${mine ? STAGE_COLOR[mine.stage] : 'rgba(243,234,215,.2)'}` }}>
                     {w.buddy === c.key && <span className="pixel absolute left-1 top-1 text-[7px] text-moss">BUDDY</span>}
-                    {rest && <span className="absolute right-1 top-0.5 text-sm" title="Restless: concept due for review">💤</span>}
+                    {rest && <span className="absolute right-1 top-0.5 text-sm" title="Misses you: concept due for review">💤</span>}
                     <CritterSprite wkey={c.key} stage={mine?.stage || 1} hidden={!mine} scale={3} className={mine ? 'bob' : ''} />
                     <div className="pixel text-[7px] leading-tight">{mine || seen ? c.name : '???'}</div>
-                    {mine ? <div className="pixel text-[7px]" style={{ color: STAGE_COLOR[mine.stage] }}>{WILDCARD_STAGES[mine.stage].label}</div> : <div className="pixel text-[7px] text-white/30">{seen ? 'SCOUTED' : 'UNSEEN'}</div>}
+                    {mine ? <div className="pixel text-[7px]" style={{ color: STAGE_COLOR[mine.stage] }}>{WILDCARD_STAGES[mine.stage].label}</div> : <div className="pixel text-[7px] text-white/30">{seen ? 'SPOTTED' : 'NOT YET MET'}</div>}
                   </button>
                 )
               })}
@@ -96,10 +96,10 @@ function Detail({ save, setSave, wkey, now, openStudy, onClose }) {
             <button className="btn btn-sm btn-dark" onClick={onClose} aria-label="Close">✕</button>
           </div>
           <div className="term text-lg text-white/60">{unitTag(unit)} · {concept?.title || wkey.split('/')[1]}</div>
-          {mine || seen ? <p className="prose-study mt-2">{card.blurb}</p> : <p className="prose-study mt-2 text-white/60">Not scouted yet. Get questions on <b>{concept?.title || 'this concept'}</b> right in Training Camp and it may wander onto the field.</p>}
+          {mine || seen ? <p className="prose-study mt-2">{card.blurb}</p> : <p className="prose-study mt-2 text-white/60">Not spotted yet. Get questions on <b>{concept?.title || 'this concept'}</b> right in the Study Springs and it may drop by.</p>}
           {mine && concept?.mnemonic && <p className="term mt-2 text-lg text-gold">🧠 {concept.mnemonic}</p>}
 
-          {/* evolution track */}
+          {/* friendship track */}
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {[1, 2, 3].map((st) => (
               <div key={st} className="flex items-center gap-2">
@@ -116,18 +116,18 @@ function Detail({ save, setSave, wkey, now, openStudy, onClose }) {
 
           {mine && (
             <p className="term mt-2 text-lg text-white/70">
-              Sideline assist: <span className="text-gold">+{assist}</span> damage per landed move, ×{HOME_FIELD} HOME FIELD against the {unitTag(unit)} boss, ×{RESTLESS_MULT} while restless.
+              As your soak buddy: <span className="text-gold">+{assist}</span> per point you land, ×{HOME_FIELD} against the {unitTag(unit)} rival, ×{RESTLESS_MULT} while missing you.
             </p>
           )}
-          {rest && <p className="term mt-1 text-lg text-gold">💤 Restless: this concept is due for review. One rep in Camp or a Playbook drill settles it.</p>}
+          {rest && <p className="term mt-1 text-lg text-gold">💤 Misses you: this concept is due. One answer in the Study Springs or the Field Guide settles it.</p>}
 
           <div className="mt-3 flex flex-wrap gap-2">
             {mine && (
               <button className={`btn btn-sm ${isBuddy ? 'btn-dark' : 'btn-gold'}`} disabled={isBuddy} onClick={() => { sfx.playClick(); setSave((s) => setBuddy(s, wkey)) }}>
-                {isBuddy ? '✓ SIDELINE BUDDY' : '📣 MAKE SIDELINE BUDDY'}
+                {isBuddy ? '✓ SOAK BUDDY' : '♨️ MAKE SOAK BUDDY'}
               </button>
             )}
-            <button className="btn btn-sm btn-blue" onClick={() => openStudy(unitId, wkey.split('/')[1])}>📖 STUDY THIS CONCEPT</button>
+            <button className="btn btn-sm btn-blue" onClick={() => openStudy(unitId, wkey.split('/')[1])}>📖 READ ABOUT THIS</button>
           </div>
         </div>
       </div>

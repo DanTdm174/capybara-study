@@ -8,7 +8,7 @@ import { UNIT_BY_ID } from '../data/units.js'
 
 export const CRITTER_SIZE = 20 // every sprite is 20x20, so cards line up
 const G = 8 // genome half-grid resolution
-// palette slots: 0 outline, 1 body, 2 shade, 3 highlight, 4 eye white, 5 gold (ALL-PRO trim)
+// palette slots: 0 outline, 1 body, 2 shade, 3 highlight, 4 eye white, 5 gold (BEST FRIEND trim)
 const BODY = { 1: { w: 10, h: 10 }, 2: { w: 14, h: 13 }, 3: { w: 16, h: 15 } }
 
 const cache = new Map()
@@ -98,7 +98,7 @@ function draw(key, stage) {
   const exL = left + half - 1 - eyeCol
   const exR = left + half + eyeCol
   for (const x of [exL, exR]) { grid[ey][x] = 4; grid[ey + 1][x] = stage >= 2 ? 0 : 4 }
-  // ALL-PRO: a gold crest down the middle of the head
+  // BEST FRIEND: a gold crest down the middle of the head
   if (stage === 3) {
     grid[top][left + half - 1] = 5
     grid[top][left + half] = 5

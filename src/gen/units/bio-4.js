@@ -1,5 +1,5 @@
 // bio-4 · Cell Communication and Cell Cycle — question generators.
-// Arena: The Coaches' Booth. Boss: The Rogue Kinase Slime.
+// Stop: The Yuzu Grove. Rival: Chatter the Squirrel.
 import { factPool, scenario, fmt } from '../core.js'
 
 // ---------------------------------------------------------------------------
@@ -29,14 +29,14 @@ const scen = (o) => ({ ...scenario(o), space: o.answers.reduce((s, a) => s + a.c
 // CALC 1 · chromosome number and DNA content through the mitotic cell cycle
 // ---------------------------------------------------------------------------
 const CYCLE_CTX = [
-  'A cell from a newly described Puget Sound sea slug',
+  'A cell from a newly described tide-pool sea slug',
   'A root-tip cell from a hypothetical rain-forest fern',
-  'A cultured cell from a hypothetical Cascade salamander',
-  'A leaf cell from a hypothetical Olympic Peninsula moss sporophyte',
-  'A cell from a hypothetical deep-sound octopus embryo',
-  'A cell from a hypothetical Rainier wildflower',
-  'A skin cell from a hypothetical Seattle tree frog',
-  'An intestinal cell from a hypothetical Lake Washington fish',
+  'A cultured cell from a hypothetical highland salamander',
+  'A leaf cell from a hypothetical peat-bog moss sporophyte',
+  'A cell from a hypothetical deep-sea octopus embryo',
+  'A cell from a hypothetical alpine wildflower',
+  'A skin cell from a hypothetical marsh tree frog',
+  'An intestinal cell from a hypothetical mountain-lake fish',
 ]
 const CYCLE_PHASES = [
   { id: 'G1', text: 'a single cell in G1', c: 1, ch: 1 },
@@ -85,7 +85,7 @@ const MI_CTX = [
   'an onion root-tip squash',
   'a whitefish blastula slide',
   'a garlic root tip treated with a test compound',
-  'a culture of skin cells in a Seattle lab',
+  'a culture of skin cells in a research lab',
   'a control onion root tip grown in plain water',
   'a hypothetical sea-star embryo slide',
 ]
@@ -167,11 +167,11 @@ const amplification = {
     const c = rng.int(5, 50)
     const correct = num(k * a * b * c)
     const wrongs = pickWrongs(rng, correct, [
-      num(k + a + b + c), // added the fan-outs instead of multiplying
+      num(k + a + b + c), // added the branching factors instead of multiplying
       num(a * b * c), // ignored the number of ligand molecules
       num(k * a * b), // dropped the last step of the cascade
-      num(k * a * a * a), // assumed every step had the first step's fan-out
-      num(k * a * b * c * c), // applied the final step's fan-out twice
+      num(k * a * a * a), // assumed every step had the first step's branching factor
+      num(k * a * b * c * c), // applied the final step's branching factor twice
       num(k * a * b * c * b), // double-counted the middle step
     ])
     if (!wrongs) return null

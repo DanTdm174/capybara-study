@@ -41,23 +41,6 @@ function tone(freq, start, dur, { type = 'sine', vol = 0.3, slideTo } = {}) {
   osc.stop(start + dur + 0.02)
 }
 
-// Slot-machine ticks: start fast, then the intervals stretch out over `duration` seconds.
-export function playReelTicks(duration = 2.5) {
-  const c = ensure()
-  if (!c) return
-  const t0 = c.currentTime + 0.02
-  let t = 0
-  let i = 0
-  while (t < duration) {
-    const progress = t / duration
-    tone(1400 + (i % 2) * 300, t0 + t, 0.035, { type: 'square', vol: 0.12 })
-    t += 0.04 + progress * progress * 0.22
-    i++
-  }
-  // the final "clunk" when the reel lands
-  tone(180, t0 + duration, 0.18, { type: 'triangle', vol: 0.4, slideTo: 90 })
-}
-
 // A rising arpeggio that gets longer and higher with each rarity tier (0 = common ... 3 = mythic).
 export function playRarityChime(tier) {
   const c = ensure()
@@ -71,7 +54,7 @@ export function playRarityChime(tier) {
     tone(base * ratios[i], t0 + i * step, 0.35 + tier * 0.1, { type: tier >= 2 ? 'sawtooth' : 'triangle', vol: 0.18 })
   }
   if (tier === 3) {
-    // jackpot shimmer
+    // top-tier shimmer
     for (let i = 0; i < 10; i++) tone(2000 + Math.random() * 2000, t0 + 0.5 + i * 0.06, 0.12, { vol: 0.08 })
   }
 }

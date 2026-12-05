@@ -1,8 +1,8 @@
 // bio-4 · Cell Communication and Cell Cycle — concept chapter.
-// Locus: The Coaches' Booth. Boss: The Rogue Kinase Slime.
+// Locus: The Yuzu Grove. Rival: Chatter the Squirrel.
 export default {
   unitId: 'bio-4',
-  hook: 'HEADSET ON IN THE COACHES\' BOOTH. One whisper into a headset moves a whole stadium, and a green slime is oozing past every checkpoint official on the field. Learn the relay, learn the checkpoints, and drain the Rogue Kinase Slime before it divides again.',
+  hook: 'The Yuzu Grove, in the lantern-lit evening. One whisper to one leaf ends with the whole tree shaking, and Chatter the Squirrel keeps darting past the gatekeepers before they can raise a paddle. Learn the relay, learn the checkpoints, and talk Chatter into waiting for the signal.',
   bigIdea: 'Cells receive signals through specific receptors, relay and amplify them through transduction pathways to produce responses (including feedback that keeps or pushes conditions), and use those same signaling systems to control when they copy their DNA and divide.',
   concepts: [
     {
@@ -18,20 +18,20 @@ export default {
         ['quorum sensing', 'bacteria sensing population density through signal-molecule concentration'],
         ['intracellular receptor', 'a receptor in the cytoplasm or nucleus that binds nonpolar ligands such as steroids'],
       ],
-      casino: {
+      valley: {
         analogy:
-          'Think of the casino floor\'s comms rules as a paytable of channels. A dealer tapping the next dealer\'s shoulder is direct contact; a pit boss calling the nearby tables is paracrine; a PA announcement to the whole building is endocrine. Only tables with the right earpiece (the receptor) act on the call, so the same announcement pays out differently on the craps floor and in the poker room.',
+          'A capybara nudging the one soaking against her is direct contact, a murmur that reaches only the same pool is paracrine signaling, and the gate bell heard across the whole valley stands in for an endocrine hormone. Only a listener who knows that call (has the receptor) does anything about it, and different listeners may do different things.',
         breaks:
-          'Breaks: casino staff decide whether to listen, but a cell has no choice. If it has the receptor, the ligand binds by shape and chemistry; if it lacks the receptor, the signal does nothing to it at all.',
+          'A capybara can choose to ignore a bell, but a cell makes no choice: if it has the receptor, the ligand binds by shape and chemistry, and if it lacks the receptor, the signal does nothing to it. Hormones also travel in blood, not as sound.',
       },
-      hawks: {
+      everyday: {
         analogy:
-          'In the Coaches\' Booth the coordinator never touches the ball. The play call goes out over radio (endocrine, long range), a position coach shouts to the players near him (paracrine), and a lineman taps the guy next to him (direct contact). Only players wearing the helmet speaker (the receptor) hear the radio call.',
+          'Tapping the person beside you on the bus is direct contact, speaking to the few seats nearby is paracrine signaling, and a text sent to everyone on a school list is like an endocrine hormone. Only phones signed up for that list (cells with the receptor) get it.',
         breaks:
-          'Breaks: a play call is one message meant for everyone. In cells the same ligand can trigger completely different responses in different cell types, depending on their receptors and relay proteins.',
+          'A text means the same words on every phone. In cells the same ligand can trigger completely different responses in different cell types, depending on their receptors and relay proteins.',
       },
       table: {
-        caption: 'Signal channel paytable',
+        caption: 'Signal channels at a glance',
         cols: ['Channel', 'How far', 'Example'],
         rows: [
           ['Gap junction / plasmodesma', 'Neighbor, cytoplasm to cytoplasm', 'Ions passing between heart muscle cells'],
@@ -45,7 +45,7 @@ export default {
       mnemonic:
         '"CLHQ: Contact, Local, Hormone, Quorum." Contact = junctions and surface molecules; Local = paracrine and synaptic; Hormone = endocrine through the blood; Quorum = bacteria counting heads.',
       palace:
-        'In the Coaches\' Booth, a headset cord snakes out the window and plugs straight into a player\'s helmet (direct contact). Next to it a coach yells through a paper cone at the next row (local), a blimp drops a glowing hormone pill into the bloodstream of the crowd (endocrine), and a tank of glowing bacteria only lights up once it gets crowded enough (quorum sensing). Hear the static, smell the pill\'s minty coating.',
+        'In the Yuzu Grove in the lantern-lit evening, a vine runs straight from one fruit into its touching neighbor (direct contact). Chatter squeaks to the leaves on the next twig (local), a gust carries minty-smelling blossom dust down the sap stream to the far side of the grove (endocrine), and a jar of glowing bacteria on a branch only lights up once it gets crowded enough (quorum sensing).',
       apply: [
         'Ask how far the signal travels and by what route: touching, diffusing nearby, across a synapse, or through the blood.',
         'Decide where the receptor is: polar or large ligand means a membrane receptor; small nonpolar (steroid) means an intracellular receptor.',
@@ -71,21 +71,21 @@ export default {
         ['G protein', 'a relay protein that is on when bound to GTP and off when bound to GDP'],
         ['amplification', 'each activated relay molecule activates many of the next, multiplying the signal'],
       ],
-      casino: {
+      valley: {
         analogy:
-          'Read a cascade like a progressive payout table: say one player\'s bet triggers a bonus round that lights 10 machines, each of which lights 10 more, and each of those pays 10 chips. The multipliers stack: 1 × 10 × 10 × 10 = 1,000 chips from one trigger. That stacking of multipliers is signal amplification, and you compute it by multiplying the fan-out at each step.',
+          'Say Chatter taps 1 leaf, that leaf activates 10, each of those activates 10 more, and each of those releases 10 grains of pollen: 1 × 10 × 10 × 10 = 1,000 grains from one tap. The first tap is the ligand at the receptor, and multiplying at every step is signal amplification.',
         breaks:
-          'Breaks: a bonus round is random and pays out by chance, but each step of a cascade is a deterministic enzyme reaction, and phosphatases actively shut it off. Also, real casino payouts are built so the house keeps the edge; a cell is not "betting" anything.',
+          'Real cascades do not use tidy tens, and nothing in this picture ever calms the leaves down. In a cell, phosphatases and other shut-off enzymes actively reset each step.',
       },
-      hawks: {
+      everyday: {
         analogy:
-          'The coordinator whispers one play into the headset (the ligand at the receptor). The quarterback relays it in the huddle (G protein), the huddle sends it to all eleven players (second messenger), and every player executes an assignment (phosphorylated targets). One whisper becomes eleven moving bodies, which is amplification.',
+          'In a phone tree, say one call reaches a first helper (the G protein), who gets an announcer going (adenylyl cyclase) that sends 10 notes (cAMP), each prompting a captain (protein kinase A) to message 10 people (targets): one call, 100 people reached. That multiplication is amplification.',
         breaks:
-          'Breaks: eleven players is a small fixed number, but a cascade multiplies at every step and can reach millions of molecules. And players can freelance; a kinase only does what its shape and its substrate allow.',
+          'In a phone tree the words get copied person to person, but the ligand is never copied or passed inward. Each step changes the activity of the next molecule, and one activated enzyme keeps working until it is switched off.',
       },
       table: {
         caption: 'The GPCR relay, step by step',
-        cols: ['Step', 'Player', 'What it does'],
+        cols: ['Step', 'Who', 'What it does'],
         rows: [
           ['Reception', 'Ligand + GPCR', 'Receptor changes shape'],
           ['Relay', 'G protein (GTP-bound)', 'Activates adenylyl cyclase'],
@@ -96,17 +96,17 @@ export default {
         ],
       },
       mnemonic:
-        '"Real Teams Run Plays": Reception, Transduction, Response; and for the GPCR chain, "Good Athletes Can Pass Perfectly" = G protein, Adenylyl cyclase, cAMP, Protein kinase A, Phosphorylated targets.',
+        '"Robins Tell Robins": Reception, Transduction, Response; and for the GPCR chain, "Gentle Animals Carry Plum Pastries" = G protein, Adenylyl cyclase, cAMP, Protein kinase A, Phosphorylated targets.',
       palace:
-        'In the booth, a coach (the ligand) whispers into a headset shaped like a receptor that twists in his hand. A green-glowing G protein runs a GTP coin down to an adenylyl-cyclase vending machine that spits out a blizzard of cAMP confetti. Each confetti flake lands on a kinase who slaps phosphate stickers on ten players, and the sound grows from a whisper to a roar.',
+        'At the top of a tree in the Yuzu Grove, Chatter (the ligand) whispers to a leaf shaped like a receptor that twists on its stem. A green-glowing G protein carries a GTP acorn down to an adenylyl-cyclase gourd that puffs out a blizzard of cAMP pollen. Each grain lands on a kinase beetle who slaps phosphate stickers on ten more leaves, and the rustle grows from a whisper to a roar.',
       apply: [
         'Label the three stages: reception, transduction, response.',
-        'For amplification math, multiply the fan-out at every step (and by the number of ligand molecules).',
+        'For amplification math, multiply the number activated at each step (and by the number of ligand molecules).',
         'Track ON and OFF switches: GTP vs. GDP, phosphorylated vs. dephosphorylated, cAMP made vs. broken down.',
         'For an FRQ, state the specific molecule at each step and connect it to the observed response.',
       ],
       traps: [
-        'Adding the fan-out numbers instead of multiplying them.',
+        'Adding the per-step numbers instead of multiplying them.',
         'Saying a G protein is active when bound to GDP.',
         'Calling cAMP the first messenger. The ligand is the first messenger.',
         'Thinking amplification means the ligand gets copied.',
@@ -123,17 +123,17 @@ export default {
         ['Ras', 'a G protein in growth-factor pathways; stuck-on Ras mutations are common in cancers'],
         ['antagonist (blocker)', 'a molecule that binds a receptor without activating it, blocking the real ligand'],
       ],
-      casino: {
+      valley: {
         analogy:
-          'Picture a payout chain that needs every approval: trigger → floor approval → cage → payout. If the cage is closed (loss of function), no payout happens no matter how many triggers. If the cage is jammed open (constitutive), chips flow with no trigger. If nobody ever closes the payout after it starts (no shut-off), a normal win keeps paying long after it should stop.',
+          'Picture a bamboo water channel: gate, then spout, then pool. A blocked section is loss of function (no water however long you wait), a gate wedged open is a constitutively active part (flow with no signal), and a plugged drain is a blocked shut-off (a normal start that lingers far too long).',
         breaks:
-          'Breaks: in a casino a manager could spot the jam and step in. In a cell nothing "notices" a stuck-on protein unless another regulatory system acts, which is why such mutations can lead to cancer.',
+          'An attendant would soon spot a wedged gate and fix it. In a cell nothing notices a stuck-on protein unless another regulatory system acts, which is why such mutations can lead to cancer.',
       },
-      hawks: {
+      everyday: {
         analogy:
-          'If the headset is dead, the play never reaches the field (no response). If the speaker is stuck on replaying the last call, the team keeps running that play with no new call (constitutive). If the ref never whistles the play dead, the play keeps going (shut-off blocked).',
+          'With a doorbell, a cut wire means pressing does nothing (loss of function), a button jammed down rings with no visitor (constitutively active), and a chime that cannot switch itself off keeps ringing long after one press (shut-off blocked).',
         breaks:
-          'Breaks: a team can call a timeout and fix the radio. A mutated protein stays broken in that cell and in every daughter cell it produces.',
+          'You can replace a broken doorbell. A mutated protein is built from a changed gene, so the fault stays in that cell and is passed to its daughter cells.',
       },
       table: {
         caption: 'Predicting a broken pathway',
@@ -148,7 +148,7 @@ export default {
       mnemonic:
         '"Dead, Stuck, Sticky": Dead link = no response; Stuck-on link = response without signal; Sticky (no off switch) = response lasts too long.',
       palace:
-        'On the booth wall hang three headsets: one cracked and silent (dead), one blaring the same play on a loop while sparks fly (stuck on), and one smeared with glue so the coach cannot take it off (sticky, no shut-off). The Rogue Kinase Slime is drooling on the stuck-on one.',
+        'In the Yuzu Grove hang three bell-leaves: one cracked and silent (dead), one rattling the same message on a loop while sparks fly (stuck on), and one so gummed with sap that once it starts ringing nobody can still it (sticky, no shut-off). Chatter is happily swinging from the stuck-on one.',
       apply: [
         'Locate the change: upstream receptor, middle relay, downstream effector, or the shut-off enzyme.',
         'Decide: permanently off, permanently on, or unable to reset.',
@@ -163,7 +163,7 @@ export default {
     },
     {
       id: 'feedback',
-      title: 'Feedback: Hold the Line or Floor It',
+      title: 'Feedback: Settle It or Stoke It',
       core:
         'Feedback means the output of a process affects the process itself. In negative feedback the response counteracts the stimulus, returning a variable toward a set point; this is how organisms maintain homeostasis. Examples: rising blood glucose triggers insulin release, which lowers glucose; falling glucose triggers glucagon, which raises it; sweating cools an overheated body; an end product inhibits the first enzyme of its own pathway. In positive feedback the response amplifies the stimulus, pushing the system further from its starting point until an outside event ends it. Examples: oxytocin and labor contractions, platelets activating more platelets during clotting, ethylene speeding fruit ripening, and Na⁺ channels opening during an action potential. Disrupting feedback causes disease: in type 1 diabetes the immune system destroys insulin-making beta cells, and in type 2 diabetes cells respond poorly to insulin. "Negative" and "positive" describe direction, not whether the loop is good or bad.',
       keyTerms: [
@@ -173,20 +173,20 @@ export default {
         ['homeostasis', 'maintaining a stable internal environment'],
         ['antagonistic hormones', 'hormones with opposite effects, such as insulin and glucagon'],
       ],
-      casino: {
+      valley: {
         analogy:
-          'Negative feedback is a bankroll stop rule: say you play with a fixed limit and walk away from the table when you drift too far either way, pulling you back to your planned budget. Positive feedback is a progressive jackpot meter: every bet feeds the meter, the bigger meter attracts more bets, and the loop runs until someone hits it and resets it.',
+          'A bath keeper who adds cool water when the pool runs hot and warm water when it runs cool is negative feedback, holding the set point. A frog chorus where each croak sets off more croaks until the rain bell scatters them is positive feedback: the output pushes itself further until an outside event ends it.',
         breaks:
-          'Breaks: a player chooses a stop rule, but hormones and enzymes respond automatically. A jackpot meter also does not make anyone more likely to win; the meter grows, but each spin\'s odds stay the same.',
+          'The keeper and the frogs decide what to do, but hormones and enzymes respond automatically to molecule levels. Neither direction is a judgment that the loop is good or bad.',
       },
-      hawks: {
+      everyday: {
         analogy:
-          'Negative feedback is the defense adjusting: the offense gains yards, so the defense shifts to cut gains back toward zero. Positive feedback is the crowd at Lumen Field: a big play makes the 12s louder, the noise fires up the defense, which makes another stop, which makes the crowd louder still, until the whistle ends the drive.',
+          'An oven thermostat switches the heat off when it gets too hot and on when it cools: negative feedback around a set point. A microphone squealing into its own speaker, louder and louder until someone unplugs it, is positive feedback.',
         breaks:
-          'Breaks: crowd noise and defensive choices involve people deciding things. In cells the loops run on concentrations of molecules, with no decision maker.',
+          'An oven has one sensor and one heater, while the body often uses antagonistic hormones such as insulin and glucagon to push in opposite directions. A squeal is just a nuisance, but positive feedback such as clotting is useful.',
       },
       table: {
-        caption: 'Feedback paytable',
+        caption: 'Feedback at a glance',
         cols: ['Type', 'Effect on stimulus', 'Example', 'Ends when'],
         rows: [
           ['Negative', 'Reduces it', 'Insulin lowers blood glucose', 'Never; it keeps running to hold the set point'],
@@ -199,7 +199,7 @@ export default {
       mnemonic:
         '"Negative Neutralizes, Positive Pushes." Insulin = "IN goes the glucose" (into cells, so blood glucose drops); Glucagon = "glucose is GONE, release more."',
       palace:
-        'Behind the booth glass sits a thermostat dressed as a referee, blowing the whistle to bring the temperature back down (negative). Beside him a speaker stack keeps feeding its own microphone, howling louder and louder until a coach yanks the plug (positive). A sugar cube bounces between an insulin plunger pushing it down and a glucagon pump lifting it up.',
+        'Under the yuzu trees a tortoise with a thermometer on a string pours cool water whenever the little pool runs hot, bringing the temperature back down (negative). Beside him a nest of chicks gets louder each time a neighbor chirps, shrieking until the supper bell ends it (positive). A sugar cube bounces between an insulin plunger pushing it down and a glucagon pump lifting it up.',
       apply: [
         'Identify the stimulus (the change) and the response.',
         'Ask: does the response make the stimulus smaller (negative) or bigger (positive)?',
@@ -224,17 +224,17 @@ export default {
         ['cytokinesis', 'division of the cytoplasm (cleavage furrow or cell plate)'],
         ['mitotic index', 'cells in mitosis ÷ total cells counted'],
       ],
-      casino: {
+      valley: {
         analogy:
-          'Read the cell cycle as a shift schedule on the floor: say most of a dealer\'s shift is setup, counting, and restocking (interphase), and only a short burst is the actual payout (mitosis). If you walk the floor and 10% of tables are mid-payout, then roughly 10% of each shift is payout time. That snapshot fraction is the mitotic index.',
+          'Say you glance across the Yuzu Grove and 10% of the fruit are in the middle of splitting (mitosis) while the rest are growing and copying (interphase). Then roughly 10% of the cycle is spent in mitosis, and that snapshot fraction is the mitotic index.',
         breaks:
-          'Breaks: dealers can start payouts whenever they like, but cells cannot divide until checkpoints approve. And a snapshot only estimates time in each phase if cells are dividing at a steady rate.',
+          'Fruit on a branch do not divide like cells, and a snapshot only estimates time in each phase if cells are dividing steadily and independently of when you look. Cells also cannot go on until checkpoints allow it.',
       },
-      hawks: {
+      everyday: {
         analogy:
-          'Interphase is the whole practice week: film, lifting, walk-throughs, and copying the playbook (S phase). Game day is mitosis: line up (metaphase), snap and split to opposite sides (anaphase), and two identical squads leave the field (telophase and cytokinesis).',
+          'Making two identical lunch boxes: gathering food and copying the recipe card is interphase (the copying is S phase), lining the items up down the middle is metaphase, sliding the halves to opposite sides is anaphase, and closing two boxes is telophase and cytokinesis.',
         breaks:
-          'Breaks: practice and games alternate on a fixed calendar. Cells move through the cycle at different rates, some exit into G0 for years, and the "copy" in S phase must be checked for errors before division.',
+          'A cook can pause or skip a step at will. Cells move through the cycle at different rates, some exit into G0 for years, and the DNA copy made in S phase is checked before division.',
       },
       table: {
         caption: 'Chromosome count (by centromeres) and DNA in a 2n cell',
@@ -250,7 +250,7 @@ export default {
       mnemonic:
         '"Go Sign Go, PMAT-C": G1, S, G2, then Prophase (prepare), Metaphase (middle), Anaphase (apart), Telophase (two nuclei), Cytokinesis (cut).',
       palace:
-        'On the booth\'s play clock, green slime shows each phase: it fattens (G1), photocopies itself with a loud whirring copier (S), stretches (G2), clumps into tight balls (prophase), lines up on the 50-yard line (metaphase), rips apart with a wet tearing sound (anaphase), and splits into two blobs with a snap (telophase and cytokinesis).',
+        'On one round yuzu in the grove, each phase happens in turn: it fattens (G1), photocopies its seeds with a loud whirring (S), stretches (G2), clumps its threads into tight balls (prophase), lines them up around its middle (metaphase), rips them apart with a wet tearing sound (anaphase), and splits into two fruits with a snap (telophase and cytokinesis).',
       apply: [
         'For counting problems, count chromosomes by centromeres and DNA separately; DNA doubles in S, chromosome number doubles only in anaphase.',
         'Mitotic index = (prophase + metaphase + anaphase + telophase) ÷ total cells counted.',
@@ -277,20 +277,20 @@ export default {
         ['tumor suppressor', 'a gene whose product brakes division or triggers apoptosis, such as p53'],
         ['apoptosis', 'programmed, controlled cell death'],
       ],
-      casino: {
+      valley: {
         analogy:
-          'Picture pit bosses at fixed checkpoints on a high-stakes table: before the deal (G1), before the payout is prepared (G2), and before the chips move (M). Play continues only when each one confirms the deck is whole and the chips are counted. Cancer is like a table where the "go" light is jammed on (oncogene) and the pit boss who can close the table is gone (tumor suppressor).',
+          'Three gatekeepers stand along the grove path: one before DNA copying begins (G1), one before mitosis begins (G2), and one before the sister chromatids are pulled apart (M). Cancer is like a "go" lantern stuck lit (oncogene) while the gatekeeper who could halt things is gone (tumor suppressor).',
         breaks:
-          'Breaks: a pit boss is one person making a call. A checkpoint is many proteins whose levels rise and fall, and cancer comes from mutations in those genes, not from anyone bribing a guard.',
+          'A gatekeeper is one animal making a call. A checkpoint is many proteins whose activity changes with signals, and cancer comes from mutations in the genes for such proteins.',
       },
-      hawks: {
+      everyday: {
         analogy:
-          'Officials at checkpoints: the line judge checks alignment before the snap (G1), the replay booth reviews before the score counts (G2), and the referee will not let the play go until everyone is set (M checkpoint). The Rogue Kinase Slime is a team that never waits for the whistle.',
+          'A bus driver checks fuel and route before committing to the trip (G1), checks that boarding is complete and nothing is damaged before closing up (G2), and will not pull away until everyone is secured (M). A stuck accelerator is an oncogene; failed brakes are a lost tumor suppressor.',
         breaks:
-          'Breaks: officials can be argued with and plays can be redone. A cell that slips past a checkpoint with damaged DNA passes that damage to every daughter cell.',
+          'A bus trip can be stopped and redone. A cell that slips past a checkpoint with damaged DNA passes that damage to its daughter cells.',
       },
       table: {
-        caption: 'Checkpoint paytable',
+        caption: 'Checkpoints at a glance',
         cols: ['Checkpoint', 'Checks', 'If it fails'],
         rows: [
           ['G1', 'Size, nutrients, growth factors, DNA damage', 'Cell enters G0 or repairs; may undergo apoptosis'],
@@ -301,7 +301,7 @@ export default {
       mnemonic:
         '"Gas and Brakes": proto-oncogenes are the gas pedal (stuck gas = oncogene), tumor suppressors are the brakes (cut brakes = lost p53). Cancer usually needs both a stuck pedal and failed brakes.',
       palace:
-        'Around the booth\'s play clock stand three striped officials holding stop signs at G1, G2, and M. A cyclin balloon inflates and pops each cycle, briefly lifting a CDK kinase off the floor. The green slime oozes right past an official whose whistle has been cut (lost p53), while a confetti cannon labeled APOPTOSIS neatly vacuums up broken cells.',
+        'Around the trunk in the Yuzu Grove stand three gatekeepers holding stop paddles marked G1, G2, and M. A cyclin balloon inflates and pops each cycle, briefly lifting a CDK kinase off the ground. One fruit slips right past a gatekeeper whose paddle has snapped (lost p53), while a tidy basket labeled APOPTOSIS neatly gathers up damaged fruit.',
       apply: [
         'Tie each checkpoint to what it checks; questions often describe the problem and ask which checkpoint stops it.',
         'Remember: cyclin levels oscillate, CDK levels stay constant, activity requires both.',
@@ -318,7 +318,7 @@ export default {
   ],
   strategy: {
     memorize: [
-      'Walk the Coaches\' Booth in order: headset (reception), confetti relay (transduction), three broken headsets (pathway changes), thermostat ref and howling speaker (feedback), slime on the play clock (cycle), officials with stop signs (checkpoints).',
+      'Walk the Yuzu Grove in order: whispered leaf (reception), pollen relay (transduction), three bell-leaves (pathway changes), tortoise and chicks (feedback), the splitting yuzu (cycle), gatekeepers with stop paddles (checkpoints).',
       'Day 1 / 3 / 7 / 14 spaced reviews: redraw the GPCR chain from ligand to response from memory, then check it.',
       'Chunk the cell cycle into two cards: "what doubles when" (DNA at S, chromosome count at anaphase) and "what each checkpoint checks".',
       'Run a quick flash drill pairing each feedback example to its type: labor, clotting, ripening, and action potential are positive; glucose, temperature, ADH, and end-product inhibition are negative.',

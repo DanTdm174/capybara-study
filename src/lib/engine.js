@@ -5,7 +5,7 @@
 // =============================================================================
 import { UNIT_BY_ID } from '../data/units.js'
 import { COURSES, COURSE_BY_ID, enabledCourseIds, enabledUnits } from '../data/courses.js'
-import { HEROES, GEAR, BANNERS, UNIT_THEME, unitElement } from '../data/theme.js'
+import { WORLD, HEROES, GEAR, BANNERS, UNIT_THEME, unitElement } from '../data/theme.js'
 import { WILDCARD_BY_KEY, WILDCARD_STAGES } from '../data/wildcards.js'
 
 // Its own key: a save from any other game in the same browser is never read or overwritten.
@@ -16,7 +16,7 @@ export const GEAR_BY_ID = Object.fromEntries(GEAR.map((g) => [g.id, g]))
 export const RARITY_ORDER = ['common', 'rare', 'epic', 'mythic']
 
 // ----------------------------------------------------------------------------
-// ECONOMY (the "paytable"). Shown in-app as an RTP table.
+// ECONOMY: every reward number lives here.
 // ----------------------------------------------------------------------------
 export const PULL_COST = 100
 export const TEN_PULL_COST = 900
@@ -57,8 +57,8 @@ export function newSave() {
     totals: { answered: 0, correct: 0, bossesBeaten: 0, pulls: 0 },
     wildcards: newWildcards(),
     history: {}, // 'YYYY-MM-DD' -> { a: answered, c: correct } (multiple choice, every mode)
-    mistakes: [], // newest first, capped at MISTAKE_CAP: the Film Room's tape
-    frq: { runs: 0, earned: 0, possible: 0, best: {} }, // Red Zone Rush: self-scored rubric points; best: templateId -> fraction
+    mistakes: [], // newest first, capped at MISTAKE_CAP: the Journal's second-look pile
+    frq: { runs: 0, earned: 0, possible: 0, best: {} }, // written answers: self-scored rubric points; best: templateId -> fraction
     challenges: [], // newest first: { code, score, n, secs, at }
   }
 }
@@ -71,7 +71,7 @@ export function newWildcards() {
 }
 
 export function newHero() {
-  return { level: 1, xp: 0, stars: 1, equip: { helmet: null, gloves: null, cleats: null, charm: null } }
+  return { level: 1, xp: 0, stars: 1, equip: { hat: null, scarf: null, clogs: null, charm: null } }
 }
 
 export function loadSave() {
@@ -217,17 +217,17 @@ export function bannerFor(key) {
 
 // Quests that fit any course. One more per enabled course is generated from the registry.
 const BASE_QUESTS = [
-  { id: 'answer20', text: 'Answer 20 questions in Training Camp', stat: 'answered', goal: 20, reward: 150 },
+  { id: 'answer20', text: 'Answer 20 questions in the Study Springs', stat: 'answered', goal: 20, reward: 150 },
   { id: 'correct15', text: 'Land 15 correct answers', stat: 'correct', goal: 15, reward: 150 },
-  { id: 'streak8', text: 'Hit an 8-answer streak', stat: 'bestStreak', goal: 8, reward: 200 },
-  { id: 'boss1', text: 'Beat 1 boss in the Arena', stat: 'bossWins', goal: 1, reward: 200 },
-  { id: 'boss3', text: 'Beat 3 bosses', stat: 'bossWins', goal: 3, reward: 400 },
-  { id: 'pull3', text: 'Pull 3 times at the machine', stat: 'pulls', goal: 3, reward: 120 },
-  { id: 'playbook3', text: 'Drill 3 different Playbook concepts', stat: 'drills', goal: 3, reward: 150 },
+  { id: 'streak8', text: 'Get 8 right in a row', stat: 'bestStreak', goal: 8, reward: 200 },
+  { id: 'boss1', text: 'Convince 1 rival on the Debate Deck', stat: 'bossWins', goal: 1, reward: 200 },
+  { id: 'boss3', text: 'Convince 3 rivals', stat: 'bossWins', goal: 3, reward: 400 },
+  { id: 'pond1', text: 'Open today’s free gift at the Gift Pond', stat: 'gifts', goal: 1, reward: 100 },
+  { id: 'playbook3', text: 'Practice 3 different Field Guide concepts', stat: 'drills', goal: 3, reward: 150 },
   { id: 'weak10', text: 'Answer 10 with Weakness Hunter ON', stat: 'weakAnswers', goal: 10, reward: 150 },
-  { id: 'sign1', text: 'Sign a Wildcard in Training Camp', stat: 'signs', goal: 1, reward: 150 },
-  { id: 'redzone1', text: 'Finish a Red Zone Rush drive', stat: 'redzone', goal: 1, reward: 150, needsFrq: true },
-  { id: 'challenge1', text: 'Play a challenge code', stat: 'challenges', goal: 1, reward: 120, needsBuiltin: true },
+  { id: 'sign1', text: 'Befriend a critter in the Study Springs', stat: 'signs', goal: 1, reward: 150 },
+  { id: 'redzone1', text: 'Finish one Long Soak written answer', stat: 'redzone', goal: 1, reward: 150, needsFrq: true },
+  { id: 'challenge1', text: 'Play a postcard code', stat: 'challenges', goal: 1, reward: 120, needsBuiltin: true },
 ]
 export const courseStat = (courseId) => `correct:${courseId}`
 const courseQuest = (c) => ({ id: `course:${c.id}`, text: `Get 10 ${c.shortLabel} questions right`, stat: courseStat(c.id), goal: 10, reward: 150 })
@@ -264,6 +264,34 @@ function bumpDaily(save, stat, by = 1, mode = 'add') {
   const p = save.daily.progress
   const v = mode === 'max' ? Math.max(p[stat] || 0, by) : (p[stat] || 0) + by
   return { ...save, daily: { ...save.daily, progress: { ...p, [stat]: v } } }
+}
+
+// ----------------------------------------------------------------------------
+// THE GIFT POND: fixed prices, you choose what you get. No rolls, no odds.
+// (The older random-pull code below is kept, tested, and not shown in the app.)
+// ----------------------------------------------------------------------------
+export const SHOP_PRICE = { common: 150, rare: 350, epic: 800, mythic: 1600 }
+export const DAILY_GIFT = 100
+
+/** Trade yuzu for one specific companion or item. Returns the same save if it is not possible. */
+export function buyGift(save, id, now = Date.now()) {
+  const hero = HERO_BY_ID[id]
+  const item = hero || GEAR_BY_ID[id]
+  if (!item) return save
+  const price = SHOP_PRICE[item.rarity]
+  if (save.chips < price || (hero && save.heroes[id])) return save
+  const s = hero
+    ? { ...save, heroes: { ...save.heroes, [id]: newHero() } }
+    : { ...save, gear: { ...save.gear, [id]: (save.gear[id] || 0) + 1 } }
+  const entry = { type: hero ? 'hero' : 'gear', id, rarity: item.rarity, t: now }
+  return { ...s, chips: s.chips - price, collectionLog: [entry, ...s.collectionLog].slice(0, 30) }
+}
+
+/** One free, fixed amount of yuzu per day. Skipping a day costs nothing. */
+export function claimDailyGift(save) {
+  if (save.daily.claimed.gift) return save
+  const s = { ...save, chips: save.chips + DAILY_GIFT, lifetimeChips: save.lifetimeChips + DAILY_GIFT, daily: { ...save.daily, claimed: { ...save.daily.claimed, gift: true } } }
+  return bumpDaily(s, 'gifts')
 }
 
 // ----------------------------------------------------------------------------
@@ -320,7 +348,7 @@ export function resolvePull(save, rolls, bannerId) {
 
 /**
  * Effective odds INCLUDING pity, computed exactly with a Markov chain over
- * (sinceEpic, sinceMythic) states. Shown on the RTP / paytable screen. A small
+ * (sinceEpic, sinceMythic) states. A small
  * lesson in expected value: pity raises the long-run rate above the base rate.
  * Cost: O(PITY_EPIC * PITY_MYTHIC * iterations), about 600 states, run once.
  */
@@ -354,7 +382,7 @@ export function effectiveRates() {
 }
 
 // ----------------------------------------------------------------------------
-// TRAINING CAMP + SPACED REPETITION (Leitner boxes)
+// STUDY SPRINGS + SPACED REPETITION (Leitner boxes)
 // ----------------------------------------------------------------------------
 const BOX_DAYS = [0, 0, 1, 3, 7, 16] // box -> days until due
 export function missRate(st) {
@@ -432,7 +460,7 @@ export function campAnswer(save, q, correct, now, { golden = false, picked = nul
 }
 
 // ----------------------------------------------------------------------------
-// FILM ROOM: daily history + the mistake tape
+// JOURNAL: daily history + missed questions
 // ----------------------------------------------------------------------------
 /** Add counts to today's history row; keeps the newest HISTORY_DAYS days. */
 export function bumpHistory(history = {}, now, add) {
@@ -483,7 +511,7 @@ export function mistakePatterns(mistakes) {
 }
 
 // ----------------------------------------------------------------------------
-// RED ZONE RUSH (free response) + CHALLENGE CODES
+// WRITTEN ANSWERS + CHALLENGE CODES
 // ----------------------------------------------------------------------------
 export const FRQ_POINT_CHIPS = 10
 export const FRQ_BONUS = { td: 60, fg: 25, downs: 0 }
@@ -491,9 +519,9 @@ export const FRQ_CLOCK_BONUS = 25 // finished before the clock ran out
 
 /** Where the drive ends, from the share of rubric points earned. */
 export function driveResult(frac) {
-  if (frac >= 0.8) return { kind: 'td', label: 'TOUCHDOWN', points: 7 }
-  if (frac >= 0.5) return { kind: 'fg', label: 'FIELD GOAL', points: 3 }
-  return { kind: 'downs', label: 'TURNOVER ON DOWNS', points: 0 }
+  if (frac >= 0.8) return { kind: 'td', label: WORLD.results.full.label, points: 7 }
+  if (frac >= 0.5) return { kind: 'fg', label: WORLD.results.half.label, points: 3 }
+  return { kind: 'downs', label: WORLD.results.steep.label, points: 0 }
 }
 
 /** Score a finished free-response drive. Self-scored points, so rewards stay flat. */
@@ -548,9 +576,9 @@ export const elementBonus = (heroDef, unit) => (heroDef?.element === 'any' || (u
 
 export const MAX_CHARGE = 5
 // Every hero can BRACE: free, deals no damage, halves-plus the next boss hit and blocks drain/flag.
-export const BRACE = { id: 'brace', name: 'Brace', cost: 0, kind: 'brace', desc: 'No damage, +1 extra charge. Guard the next boss attack (−75%, blocks drain and flags).' }
+export const BRACE = { id: 'brace', name: 'Brace', cost: 0, kind: 'brace', desc: 'No points, +1 extra charge. Steady yourself against the next claim (−75%, keeps your charge and focus).' }
 export const movesFor = (heroId) => [...(HERO_BY_ID[heroId]?.moves || []), BRACE]
-export const DRILL_SECONDS = 20 // answer within this for a bonus charge (two-minute-drill tempo)
+export const DRILL_SECONDS = 20 // answer within this for a bonus charge (quick-answer window)
 
 export function startFight(save, unitId, telegraphRoll, now = Date.now()) {
   const level = save.bosses[unitId]?.level || 1
@@ -623,11 +651,11 @@ export function resolveRound(save, f, { correct, fast, rolls }) {
     ev.crit = crit
     const eff = moveEffect(move, atkEff, crit ? 1.6 : 1)
     let dmg = eff.dmg > 0 ? Math.max(1, Math.round(eff.dmg - bossBase.def * 0.5)) : 0
-    const assist = buddyAssist(f.buddy, f.unitId) // the sideline Wildcard joins every landed move
+    const assist = buddyAssist(f.buddy, f.unitId) // the soak buddy joins every landed move
     dmg += assist
     ev.assist = assist
     if (boss.shield > 0) {
-      if (eff.breaksShield) { ev.shieldBroken = true; boss.shield = 0; log.push('Shield SHATTERED!') }
+      if (eff.breaksShield) { ev.shieldBroken = true; boss.shield = 0; log.push('Shield washed away!') }
       else { const absorbed = Math.min(boss.shield, dmg); boss.shield -= absorbed; dmg -= absorbed; if (absorbed) log.push(`Shield absorbed ${absorbed}.`) }
     }
     boss.hp = Math.max(0, boss.hp - dmg)
@@ -638,10 +666,10 @@ export function resolveRound(save, f, { correct, fast, rolls }) {
     if (eff.weaken) boss.weakened = eff.weaken + 1
     hero.charge = Math.min(MAX_CHARGE, hero.charge + 1 + (eff.bonusCharge || 0) + (fast ? 1 : 0))
     ev.fast = !!fast
-    log.push(`${move.name}${crit ? ' — CRIT!' : ''}${dmg ? ` hits for ${dmg}` : ''}${ev.healed ? ` heals ${ev.healed}` : ''}.`)
-    if (assist) log.push(`${WILDCARD_BY_KEY[f.buddy.key].name} assists from the sideline (+${assist}).`)
+    log.push(`${move.name}${crit ? ' — sharp point!' : ''}${dmg ? ` lands for ${dmg}` : ''}${ev.healed ? ` heals ${ev.healed}` : ''}.`)
+    if (assist) log.push(`${WILDCARD_BY_KEY[f.buddy.key].name} chimes in from beside you (+${assist}).`)
   } else {
-    log.push(`${move.name} FUMBLED: wrong answer, no damage.`)
+    log.push(`${move.name} fizzled: not quite, no points land.`)
   }
 
   // ---- boss acts (if alive) ----
@@ -659,16 +687,16 @@ export function resolveRound(save, f, { correct, fast, rolls }) {
         hero.charge -= stolen
         const heal = Math.round(boss.maxHp * 0.06 * stolen)
         boss.hp = Math.min(boss.maxHp, boss.hp + heal)
-        if (stolen) log.push(`Drained ${stolen} charge${stolen > 1 ? 's' : ''}; boss heals ${heal}.`)
+        if (stolen) log.push(`Drained ${stolen} charge${stolen > 1 ? 's' : ''}; your rival regains ${heal}.`)
         break
       }
-      case 'shield': taken = mitig(atk * 0.4); boss.shield = Math.round(boss.maxHp * 0.28); log.push(`Boss raises a ${boss.shield}-pt shield.`); break
-      case 'debuff': taken = mitig(atk * 0.6); if (!hero.guard) { hero.flagged = 3; log.push('FLAGGED: your attack is down for 2 turns.') } break
+      case 'shield': taken = mitig(atk * 0.4); boss.shield = Math.round(boss.maxHp * 0.28); log.push(`Your rival digs in behind a ${boss.shield}-point shield.`); break
+      case 'debuff': taken = mitig(atk * 0.6); if (!hero.guard) { hero.flagged = 3; log.push('Flustered: your points are weaker for 2 turns.') } break
       default: taken = mitig(atk)
     }
     hero.hp = Math.max(0, hero.hp - taken)
     ev.dmgTaken = taken
-    log.push(`${tele.name}${enraged ? ' (ENRAGED)' : ''} deals ${taken}${hero.guard ? ' (guarded)' : ''}.`)
+    log.push(`${tele.name}${enraged ? ' (digging in)' : ''} takes ${taken} calm${hero.guard ? ' (guarded)' : ''}.`)
   }
 
   // ---- tick timers ----
@@ -808,7 +836,7 @@ export function buddyAssist(buddy, unitId) {
 }
 
 // ----------------------------------------------------------------------------
-// ROSTER
+// COMPANIONS AND ITEMS
 // ----------------------------------------------------------------------------
 export function equip(save, heroId, gearId) {
   const g = GEAR_BY_ID[gearId]

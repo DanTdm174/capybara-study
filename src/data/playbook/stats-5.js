@@ -1,8 +1,8 @@
-// Playbook chapter: AP Statistics Unit 5 (2026–27 framework)
-// Regression Analysis (descriptive). Arena/locus: The Home Sideline.
+// Field Guide chapter: AP Statistics Unit 5 (2026–27 framework)
+// Regression Analysis (descriptive). Stop: The Stepping Stones. Rival: Stilts the Heron.
 export default {
   unitId: 'stats-5',
-  hook: 'DOWN ON THE HOME SIDELINE THE WRAITH IS DRAGGING ITS CHALK LINE THROUGH THE CLEAT PRINTS. It says correlation means cause and its line is good forever. Measure the gaps, read the slope, and stop at the edge of the data.',
+  hook: 'AT FIRST LIGHT ON THE STEPPING STONES, STILTS THE HERON IS LAYING HER BAMBOO POLE THROUGH THE WET PAWPRINTS. She says correlation means cause and her line is good forever; it means neither. Measure the gaps, read the slope, and stop at the edge of the data.',
   bigIdea: 'For two quantitative variables, a scatterplot shows direction, form, and strength; r measures linear strength and direction; the least-squares line ŷ = a + bx, built from b = r·s_y/s_x and a = ȳ − b·x̄, gives predictions whose residuals and r² describe how well the line fits, all without implying causation or justifying extrapolation.',
   concepts: [
     {
@@ -15,16 +15,16 @@ export default {
         ['correlation r', 'unitless measure of linear direction and strength, −1 ≤ r ≤ 1'],
         ['DFS', 'direction, form, strength: the three things to describe in a scatterplot'],
       ],
-      casino: {
-        analogy: 'Plot, say, bet size against the size of each session\'s swing. If the dots hug an upward line, r is near +1: bigger bets go with bigger swings, the same way a high-variance paytable promises bigger ups and downs. A shapeless cloud is r near 0.',
-        breaks: 'Breaks: r describes a pattern in past sessions; it is not a lever, and betting more does not "cause" a win, since every spin is independent with the same house edge.',
+      valley: {
+        analogy: 'Plot each guest’s minutes in the hot pool (x) against cups of tea afterward (y). If the points hug an upward-sloping line, r is near +1; a shapeless cloud of points means r is near 0.',
+        breaks: 'A strong r does not show that soaking causes thirst. Something else, such as a cold day, could lengthen the soaks and also send guests to the kettle.',
       },
-      hawks: {
-        analogy: 'Plot practice reps against game-day yards for many players. If the cleat prints form a tight upward band, r is strongly positive; if they scatter everywhere, r is near 0.',
-        breaks: 'Breaks: more reps going with more yards does not show reps cause yards; better players may simply practice more.',
+      everyday: {
+        analogy: 'Plot hours of practice against songs learned for many students in a music club. A tight upward band means r is strongly positive, a tight downward band would mean strongly negative, and points scattered everywhere give r near 0.',
+        breaks: 'More practice going with more songs does not by itself show practice caused it; students who learn quickly may simply enjoy practicing more.',
       },
       table: {
-        caption: 'r PAYTABLE (how to read strength)',
+        caption: 'HOW TO READ r STRENGTH',
         cols: ['r', 'Direction', 'Linear strength'],
         rows: [
           ['−1', 'Negative', 'Perfect line'],
@@ -37,7 +37,7 @@ export default {
         ],
       },
       mnemonic: '"DFS in context" (Direction, Form, Strength, plus anything unusual). For r: "Sign for direction, size for strength, never cause."',
-      palace: 'On the home sideline, muddy cleat prints are scattered across the grass; the wraith squints and shouts a number between −1 and 1 depending on how tightly the prints line up. When the prints form a perfect diagonal the number glows +1 and the crowd roars; when they scatter like spilled popcorn it whispers 0.',
+      palace: 'At first light on the Stepping Stones, wet pawprints are scattered across the flat rocks; Stilts the Heron squints and croaks a number between −1 and 1 depending on how tightly the prints line up. When they form a perfect rising diagonal the number glows +1; when they scatter like spilled seeds she whispers 0.',
       apply: [
         'Identify x (explanatory) and y (response) in context.',
         'Describe direction, form, strength, and unusual features, using the variable names.',
@@ -61,16 +61,16 @@ export default {
         ['intercept a', 'ȳ − b·x̄; predicted y when x = 0'],
         ['(x̄, ȳ)', 'a point every LSRL passes through'],
       ],
-      casino: {
-        analogy: 'Read b = r·s_y/s_x like a payout multiplier on a paytable: r says how tightly the two things move together, and s_y/s_x converts "one unit of x" into "units of y." The intercept is then set so the line runs through the average session, (x̄, ȳ), the same way RTP is anchored to the long-run average.',
-        breaks: 'Breaks: a paytable multiplier is a fixed rule set by the casino; the LSRL slope is estimated from data and would change with a different sample.',
+      valley: {
+        analogy: 'Stilts lays a bamboo pole through the pawprints: its slope b = r·s_y/s_x uses how tightly the prints line up (r) and converts the spread in x into the spread in y. The pole is pinned at the average print, (x̄, ȳ), which fixes the intercept a = ȳ − b·x̄.',
+        breaks: 'A heron can nudge a pole until it looks right. The LSRL is the one line that makes the sum of squared vertical residuals smallest, and a different sample of prints would give a different line.',
       },
-      hawks: {
-        analogy: 'The chain gang stretches the chalk line so that the squared gaps from each cleat print up or down to the line add up to as little as possible. The line must pass through the "average player" spot, (x̄, ȳ), like the chains are always anchored at the line of scrimmage.',
-        breaks: 'Breaks: the real chain gang measures one spot on the field; the LSRL balances every point at once, and it measures only vertical gaps, never sideways ones.',
+      everyday: {
+        analogy: 'A phone app draws a trend line for your hours of sleep (x) and quiz score (y): the slope is r times s_y over s_x, and the line runs through your average night and average score, (x̄, ȳ). From there the intercept follows.',
+        breaks: 'The app’s line is estimated from past data, not a rule your body obeys. Add a few more nights and both slope and intercept can shift.',
       },
       table: {
-        caption: 'LSRL PAYTABLE',
+        caption: 'LSRL FORMULAS',
         cols: ['Piece', 'Formula', 'Note'],
         rows: [
           ['Slope', 'b = r·s_y/s_x', 'y spread on top'],
@@ -80,7 +80,7 @@ export default {
         ],
       },
       mnemonic: '"Ruby Sees Yonder Stars eXactly": b = r·s_y/s_x (r times s_Y over s_X, Y on top). Then "Y-bar minus B x-bar" for a.',
-      palace: 'The wraith on the home sideline tilts a glowing chalk line through the scattered cleat prints until the squared gaps above and below are as small as possible; the chain gang measures each gap straight up and down. The line is pinned with a golden stake at the spot marked (x̄, ȳ), and the chalk smells like wet grass.',
+      palace: 'At first light, Stilts tilts a long bamboo pole through the pawprints on the Stepping Stones until the squared gaps above and below it are as small as possible, measuring each gap straight up and down with a dripping reed. The pole is pinned with a golden peg at the spot marked (x̄, ȳ), and it smells like wet bamboo.',
       apply: [
         'Write b = r·s_y/s_x with numbers substituted; check the sign matches r.',
         'Compute a = ȳ − b·x̄; watch the sign if b is negative.',
@@ -104,13 +104,13 @@ export default {
         ['positive residual', 'point above the line; the line underpredicted'],
         ['negative residual', 'point below the line; the line overpredicted'],
       ],
-      casino: {
-        analogy: 'ŷ is the paytable\'s expected result for a session of a given size; the residual is how far the actual session landed from that expectation. A positive residual is a session that did better than the line predicted, a negative one did worse.',
-        breaks: 'Breaks: sessions above the line never have to be balanced out by sessions below it later; each session is independent, and the line describes the average, not a schedule.',
+      valley: {
+        analogy: 'The line says that with 40 minutes of stone-skipping practice, a capybara should get, say, 85 skips in the next round. She gets 92, so her residual is +7 skips: the point sits above the line, and the line underpredicted her.',
+        breaks: 'A residual is not a talent score. It mixes in luck, wind, the particular stones and everything else the line never saw.',
       },
-      hawks: {
-        analogy: 'The chalk line says a player with 40 reps should gain, say, 85 yards. He actually gains 92, so his residual is +7 yards: the line underpredicted him. The chain gang measures that gap straight up and down.',
-        breaks: 'Breaks: a player\'s residual is not a talent rating; it mixes in luck, opponents, and weather the model never saw.',
+      everyday: {
+        analogy: 'A delivery app predicts your food will take 30 minutes for that distance (ŷ), and it takes 26. The residual is actual minus predicted, −4 minutes: below the line, so the app overpredicted.',
+        breaks: 'One late or early order does not have to be balanced out by the next one. Residuals summing to 0 is a property of the least-squares fit on its own data, not a schedule for future orders.',
       },
       table: {
         caption: 'RESIDUAL READOUT',
@@ -122,7 +122,7 @@ export default {
         ],
       },
       mnemonic: '"Residual = Actual minus Predicted: A − P, like the A-P exam." Positive = point Pops above.',
-      palace: 'On the home sideline, the chain gang drops a yardstick straight down (or up) from each cleat print to the wraith\'s chalk line; prints above the line get a green flag (positive residual), prints below get a red flag (negative). The yardsticks clatter on the turf.',
+      palace: 'At first light on the Stepping Stones, the heron drops a marked reed straight down (or up) from the pole to each pawprint; prints above the pole get a green leaf (positive residual), prints below get a red leaf (negative). The reeds clack on the stone.',
       apply: [
         'Compute ŷ by substituting x into the equation.',
         'Compute residual = y − ŷ, keeping the sign.',
@@ -145,13 +145,13 @@ export default {
         ['r from r²', 'r = ±√r², with the sign of the slope'],
         ['variation in y', 'how much the response values differ from ȳ'],
       ],
-      casino: {
-        analogy: 'Think of r² like the share of a game\'s session-to-session swing that a single known factor (bet size, say) accounts for. If r² = 0.64, about 64% of the variation in swing size goes with bet size; the other 36% is everything else, such as the random outcomes of the spins.',
-        breaks: 'Breaks: r² is not a win rate or an RTP, and it does not mean 64% of sessions are predicted correctly.',
+      valley: {
+        analogy: 'Suppose r² = 0.64 for soak length predicting cups of tea. Then about 64% of the variation in cups is accounted for by the linear relationship with soak length, and the other 36% goes with everything else.',
+        breaks: 'r² is not the fraction of guests whose tea count is predicted correctly, and it does not mean soaking produces 64% of anyone’s thirst.',
       },
-      hawks: {
-        analogy: 'If r² = 0.49 for reps vs yards, about 49% of the variation in players\' yards is accounted for by the linear relationship with reps; the rest comes from blocking, defenses, weather, and luck.',
-        breaks: 'Breaks: "accounted for" is a statistical statement, not a claim that reps produce 49% of a player\'s yards.',
+      everyday: {
+        analogy: 'If r² = 0.49 for hours of practice predicting songs learned, about 49% of the variation in songs among students is accounted for by the linear relationship with practice. The rest comes from things such as song difficulty, prior experience and chance.',
+        breaks: '"Accounted for" is a statistical statement, not a claim that practice produced 49% of any one student’s songs.',
       },
       table: {
         caption: 'r ↔ r² CONVERSION TABLE',
@@ -164,7 +164,7 @@ export default {
         ],
       },
       mnemonic: '"Square it to share it": r² is the SHARE of y\'s variation the line accounts for. "Root it and sign it" to go back to r.',
-      palace: 'At the home sideline the wraith holds up a pie-shaped foam finger; the slice painted with the chalk line is r², the share of the cleat prints\' up-and-down scatter the line accounts for. The rest of the pie is soggy and labeled "other."',
+      palace: 'At first light on the Stepping Stones, Stilts holds up a round rice cake; the slice brushed with bamboo green is r², the share of the pawprints’ up-and-down scatter that the pole accounts for. The rest of the cake is soggy and labeled "other."',
       apply: [
         'Square r to get r², or root r² and use the slope\'s sign to get r.',
         'Write the full template: "About __% of the variation in [y] is accounted for by the linear relationship with [x]."',
@@ -186,13 +186,13 @@ export default {
         ['intercept interpretation', 'predicted y when x = 0'],
         ['"predicted"', 'the key word that keeps the statement about the average trend'],
       ],
-      casino: {
-        analogy: 'Read the slope like a paytable line: "for each extra chip bet, the predicted swing grows by, say, $2.40." The intercept is the predicted swing at a 0-chip bet, which may mean nothing, like reading the payout for a bet nobody can place.',
-        breaks: 'Breaks: a paytable is an exact rule for every play, but a slope is an average trend, so no individual session is promised that change.',
+      valley: {
+        analogy: 'If predicted skips = 15 + 1.8(practice throws), each extra practice throw goes with about 1.8 more predicted skips. The intercept says 0 practice throws gives 15 predicted skips, which is meaningless if every capybara in the data made at least 20 throws.',
+        breaks: 'The slope does not promise any one capybara 1.8 more skips for one more throw, and it does not show the throws cause the skips.',
       },
-      hawks: {
-        analogy: 'If predicted yards = 15 + 1.8(reps), each extra weekly rep goes with about 1.8 more predicted yards. The intercept says a player with 0 reps is predicted to gain 15 yards, which is meaningless if every player in the data took at least 20 reps.',
-        breaks: 'Breaks: the slope does not say an extra rep will give any specific player 1.8 more yards, and it does not show reps cause yards.',
+      everyday: {
+        analogy: 'On a trend line of pizza price against number of toppings, the slope reads: for each extra topping, the predicted price rises by, say, $2.40. The intercept is the predicted price with 0 toppings.',
+        breaks: 'A printed menu charge is an exact rule for every order, but a regression slope is an average trend, so no individual pizza is promised that change.',
       },
       table: {
         caption: 'INTERPRETATION TEMPLATES',
@@ -204,7 +204,7 @@ export default {
         ],
       },
       mnemonic: '"PCU": Predicted, Context, Units. Every slope or intercept sentence needs all three.',
-      palace: 'On the home sideline the wraith\'s chalk line has a staircase carved into it: one step right (one unit of x) and the step\'s height is painted with the slope in y-units. Where the line hits the sideline wall at x = 0, a sign reads "intercept: maybe nobody lives here."',
+      palace: 'At first light, the heron’s bamboo pole has little steps notched into it above the Stepping Stones: one step right (one unit of x) and the step’s height is painted with the slope in y-units. Where the pole meets the bank post at x = 0, a sign reads "intercept: maybe nobody lives here."',
       apply: [
         'Name the units of x and y from the stem.',
         'Slope: "For each 1-[x unit] increase in [x], the predicted [y] increases/decreases by |b| [y units]."',
@@ -228,16 +228,16 @@ export default {
         ['lurking variable', 'a variable not in the study that may affect both x and y'],
         ['causation', 'supported only by randomized experiments'],
       ],
-      casino: {
-        analogy: 'A line built from bets of, say, 5 to 50 chips cannot tell you what a 500-chip bet does, just as a paytable for the penny slots tells you nothing about the high-limit room. And a trend between two things in past sessions, like time in the casino and money spent, may come from a third factor, such as how much money a player walked in with.',
-        breaks: 'Breaks: in a casino you could read the high-limit paytable directly; in real data there is no table beyond the range you observed, which is why extrapolation is a guess.',
+      valley: {
+        analogy: 'A line built from soaks of, say, 5 to 50 minutes cannot tell you how much tea follows a 500-minute soak (extrapolation). And the trend between soak length and tea may come from a lurking variable such as a cold day, which drives both.',
+        breaks: 'The heron could at least wade out and look. In a real data set there is nothing beyond the observed range of x to check, and only a randomized experiment can settle the question of cause.',
       },
-      hawks: {
-        analogy: 'The wraith\'s chalk line runs off the last cleat print and into the tunnel fog, where nobody has any data; its voice cracks because predictions out there are unreliable. And if players with bigger cleat sizes rush for more yards, size of player (a lurking variable) may explain both.',
-        breaks: 'Breaks: football coaches can sometimes test changes in practice; without random assignment in a real experiment, a sideline pattern still cannot prove cause.',
+      everyday: {
+        analogy: 'Among young children, bigger shoe size goes with higher reading scores, but age, a lurking variable, drives both. And a line fitted to ages 5 through 10 says nothing trustworthy about a 40-year-old’s shoes.',
+        breaks: 'Here the lurking variable is easy to guess. In many studies it is hidden or unmeasured, so failing to think of one is not evidence of causation.',
       },
       table: {
-        caption: 'CAUTION PAYTABLE',
+        caption: 'CAUTION CHECK',
         cols: ['Situation', 'Verdict'],
         rows: [
           ['x inside the data range', 'Prediction reasonable'],
@@ -246,8 +246,8 @@ export default {
           ['Randomized experiment, strong effect', 'Cause and effect can be supported'],
         ],
       },
-      mnemonic: '"Stay on the field": don\'t run the line into the tunnel (extrapolation). "Third wheel" for lurking variables. "No random assignment, no cause."',
-      palace: 'At the end of the home sideline, the wraith\'s chalk line keeps running past the last cleat print and vanishes into the cold, wet tunnel fog where nobody has any data; its voice cracks into a squeal. Behind it, an unseen figure (the lurking variable) pulls both the x-rope and the y-rope at once.',
+      mnemonic: '"Stay on the stones": don\'t run the line out over open water (extrapolation). "Third wheel" for lurking variables. "No random assignment, no cause."',
+      palace: 'At first light, the heron’s bamboo pole keeps running past the last stepping stone, out over open water where there are no pawprints at all; she walks out along it and lands with a cold splash. Beneath the ripples, an unseen shape (the lurking variable) tugs both the x-string and the y-string at once.',
       apply: [
         'Check the x-range of the data before using any prediction; flag extrapolation by name.',
         'For a causal claim, ask: was there random assignment? If not, name a plausible lurking variable.',
@@ -267,8 +267,8 @@ export default {
       'Spaced review on days 1, 3, 7: write b = r·s_y/s_x, a = ȳ − b·x̄, residual = y − ŷ, and r² meaning from memory.',
       'Chunk the unit into "build the line" (b, a), "use the line" (ŷ, residuals), and "judge the line" (r, r², cautions).',
       'Memorize the three interpretation templates (slope, intercept, r²) word for word, then swap in new contexts.',
-      'Walk the home sideline palace: scattered cleat prints (r), chalk line with golden stake (LSRL), yardsticks and flags (residuals), pie finger (r²), staircase (slope), tunnel fog (extrapolation).',
-      'Retrieval cue: "Y on top, A minus P, square to share, stay on the field."',
+      'Walk the Stepping Stones palace: scattered pawprints (r), bamboo pole with golden peg (LSRL), reeds and leaves (residuals), rice cake (r²), notched steps (slope), open water (extrapolation).',
+      'Retrieval cue: "Y on top, A minus P, square to share, stay on the stones."',
     ],
     apply: [
       'Always write the equation with a hat and variable names: predicted [y] = a + b([x]).',

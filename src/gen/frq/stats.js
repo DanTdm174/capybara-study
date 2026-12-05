@@ -1,8 +1,8 @@
-// RED ZONE RUSH: AP Statistics free-response templates.
+// THE LONG SOAK: AP Statistics free-response templates.
 // Each template builds ONE multi-part question from a seeded rng (same seed, same
 // question). Parts carry a rubric (self-scored, shown only after you submit) and
 // optional numeric checks (auto-scored within a tolerance). All numbers are
-// illustrative and generated; no real team statistics.
+// illustrative and generated; no real-world statistics.
 import { fmt, round, normCdf, choose } from '../core.js'
 import { tStar, MEAN_CONTEXTS, drawInRange } from '../units/stats-4.js'
 
@@ -83,11 +83,11 @@ const tInterval = {
 // 2. Two-proportion z test (randomized experiment)
 // ---------------------------------------------------------------------------
 const TWO_PROP = [
-  { units: 'volunteer fans', t1: 'the new express-entry app', t2: 'the standard ticket scan', success: 'got through the gate in under 10 minutes' },
+  { units: 'volunteer guests', t1: 'the new express-entry app', t2: 'the standard ticket stamp', success: 'got through the gate in under 10 minutes' },
   { units: 'rooftop tomato seedlings', t1: 'the new compost blend', t2: 'the standard potting soil', success: 'produced fruit by August' },
   { units: 'student volunteers', t1: 'a spaced-review schedule', t2: 'a one-night cram schedule', success: 'passed the practice quiz a week later' },
-  { units: 'loyalty-club members', t1: 'a short subject line', t2: 'a long subject line', success: 'opened the promo email' },
-  { units: 'volunteer commuters', t1: 'a text reminder the night before', t2: 'no reminder', success: 'arrived before kickoff' },
+  { units: 'tea-club members', t1: 'a short subject line', t2: 'a long subject line', success: 'opened the newsletter email' },
+  { units: 'volunteer commuters', t1: 'a text reminder the night before', t2: 'no reminder', success: 'arrived before the first bell' },
 ]
 const twoPropTest = {
   id: 'frq-stats-two-prop-test',
@@ -166,9 +166,9 @@ const twoPropTest = {
 // ---------------------------------------------------------------------------
 const REG = [
   { who: 'students', x: 'hours studied the week before', xu: 'hours', y: 'practice-test score', yu: 'points', xr: [1, 12], a: [48, 62], b: [2.2, 4.4], r: [0.68, 0.9], far: 40, sign: 1 },
-  { who: 'game days', x: 'kickoff temperature', xu: '°F', y: 'hot-cocoa cups sold at one stand', yu: 'cups', xr: [35, 70], a: [520, 640], b: [-6.5, -3.5], r: [-0.88, -0.66], far: 100, sign: -1 },
-  { who: 'commuters', x: 'distance from the stadium', xu: 'miles', y: 'game-day commute time', yu: 'minutes', xr: [2, 25], a: [9, 16], b: [1.6, 2.6], r: [0.72, 0.93], far: 120, sign: 1 },
-  { who: 'tailgate groups', x: 'group size', xu: 'people', y: 'food spending', yu: 'dollars', xr: [2, 14], a: [15, 35], b: [9, 15], r: [0.7, 0.92], far: 60, sign: 1 },
+  { who: 'market days', x: 'opening-time temperature', xu: '°F', y: 'hot-cocoa cups sold at one stand', yu: 'cups', xr: [35, 70], a: [520, 640], b: [-6.5, -3.5], r: [-0.88, -0.66], far: 100, sign: -1 },
+  { who: 'commuters', x: 'distance from school', xu: 'miles', y: 'morning commute time', yu: 'minutes', xr: [2, 25], a: [9, 16], b: [1.6, 2.6], r: [0.72, 0.93], far: 120, sign: 1 },
+  { who: 'picnic groups', x: 'group size', xu: 'people', y: 'food spending', yu: 'dollars', xr: [2, 14], a: [15, 35], b: [9, 15], r: [0.7, 0.92], far: 60, sign: 1 },
 ]
 const regression = {
   id: 'frq-stats-regression',
@@ -234,7 +234,7 @@ const regression = {
 const DESIGN = [
   { units: 'volunteer students', unit1: 'student', tA: 'studying with noise-cancelling headphones', tB: 'studying without headphones', resp: 'score on a 50-point quiz', block: 'prior GPA (above or below 3.0)', why: 'students with higher prior GPAs tend to score higher on quizzes regardless of headphones' },
   { units: 'tomato seedlings from one supplier', unit1: 'seedling', tA: 'fertilizer A', tB: 'fertilizer B', resp: 'height after six weeks', block: 'greenhouse side (sunny side or shaded side)', why: 'seedlings on the sunny side tend to grow taller regardless of fertilizer' },
-  { units: 'volunteer season-ticket holders', unit1: 'fan', tA: 'the new padded seat cushion', tB: 'the current cushion', resp: 'comfort rating on a 1–10 scale after one game', block: 'age group (under 40 or 40 and over)', why: 'older and younger fans may rate seat comfort differently regardless of the cushion' },
+  { units: 'volunteer theater members', unit1: 'member', tA: 'the new padded seat cushion', tB: 'the current cushion', resp: 'comfort rating on a 1–10 scale after one play', block: 'age group (under 40 or 40 and over)', why: 'older and younger members may rate comfort differently regardless of the cushion' },
   { units: 'volunteer adults', unit1: 'adult', tA: 'a 10-minute daily walk after lunch', tB: 'no walk', resp: 'change in resting heart rate after eight weeks', block: 'current activity level (active or inactive)', why: 'people who are already active may change differently from inactive people regardless of the walk' },
 ]
 const design = {
@@ -289,9 +289,9 @@ const design = {
 // 5. Binomial distribution
 // ---------------------------------------------------------------------------
 const BINOM = [
-  { trial: 'randomly selected fans entering Lumen Field', who: 'fans', success: 'carry an umbrella', pop: 'fans at the game' },
-  { trial: 'randomly selected Seattle ferry commuters', who: 'commuters', success: 'own a 12 flag', pop: 'ferry commuters' },
-  { trial: 'randomly selected season-ticket holders', who: 'ticket holders', success: 'take light rail to the game', pop: 'season-ticket holders' },
+  { trial: 'randomly selected guests entering the bathhouse', who: 'guests', success: 'carry an umbrella', pop: 'bathhouse guests' },
+  { trial: 'randomly selected weekday tram commuters', who: 'commuters', success: 'own a yuzu towel', pop: 'tram commuters' },
+  { trial: 'randomly selected theater pass holders', who: 'pass holders', success: 'take the bus to the theater', pop: 'theater pass holders' },
   { trial: 'randomly selected seeds from a large shipment', who: 'seeds', success: 'germinate within a week', pop: 'seeds in the shipment' },
 ]
 const binomPmf = (n, p, k) => choose(n, k) * p ** k * (1 - p) ** (n - k)

@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { HEROES, GEAR, WORLD } from '../data/theme.js'
+import { HEROES, GEAR, GEAR_SLOTS, WORLD } from '../data/theme.js'
 import { heroStats, power, equip, unequip, scrap, xpToNext, GEAR_BY_ID, GEAR_SCRAP, MAX_STARS } from '../lib/engine.js'
 import { Box, Title, HeroSprite, Icon, RarityTag, Bar } from '../components/ui.jsx'
 import { RARITY_COLOR } from '../components/ui-kit.js'
 import * as sfx from '../lib/audio.js'
 
-const SLOTS = ['helmet', 'gloves', 'cleats', 'charm']
+const SLOTS = GEAR_SLOTS
 const STAT_LABEL = { atk: 'ATK', def: 'DEF', hp: 'HP', crit: 'CRIT%' }
 
 export default function Roster({ save, setSave }) {
@@ -17,7 +17,7 @@ export default function Roster({ save, setSave }) {
   return (
     <div className="grid gap-4">
       <Box>
-        <Title>🦅 ROSTER: {Object.keys(save.heroes).length}/{HEROES.length} HEROES</Title>
+        <Title>🛖 THE LODGE: {Object.keys(save.heroes).length}/{HEROES.length} COMPANIONS</Title>
         <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-8">
           {HEROES.map((x) => {
             const owned = save.heroes[x.id]
@@ -45,9 +45,9 @@ export default function Roster({ save, setSave }) {
                   <div className="term mt-2 grid grid-cols-2 text-xl sm:grid-cols-5">
                     <span>ATK <b className="text-gold">{st.atk}</b></span><span>DEF <b className="text-gold">{st.def}</b></span><span>HP <b className="text-gold">{st.hp}</b></span><span>CRIT <b className="text-gold">{Math.round(st.crit * 100)}%</b></span><span>PWR <b className="text-gold">{power(save, sel)}</b></span>
                   </div>
-                  <button className="btn btn-gold mt-2" disabled={save.activeHero === sel} onClick={() => setSave((s) => ({ ...s, activeHero: sel }))}>{save.activeHero === sel ? '✔ STARTING' : 'MAKE STARTER'}</button>
+                  <button className="btn btn-gold mt-2" disabled={save.activeHero === sel} onClick={() => setSave((s) => ({ ...s, activeHero: sel }))}>{save.activeHero === sel ? '✔ WITH YOU' : 'BRING ALONG'}</button>
                 </>
-              ) : <p className="term mt-2 text-xl text-white/50">Not signed yet. Pull at the Reel (featured banners boost one hero).</p>}
+              ) : <p className="term mt-2 text-xl text-white/50">Not here yet. Invite them at the Gift Pond.</p>}
             </div>
           </div>
           <div className="mt-3 grid gap-2 sm:grid-cols-3">
@@ -60,7 +60,7 @@ export default function Roster({ save, setSave }) {
           </div>
           {h && (
             <div className="mt-4">
-              <div className="pixel text-[9px] text-white/60">EQUIPMENT</div>
+              <div className="pixel text-[9px] text-white/60">WEARING</div>
               <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {SLOTS.map((slot) => {
                   const g = h.equip[slot] && GEAR_BY_ID[h.equip[slot]]
@@ -80,7 +80,7 @@ export default function Roster({ save, setSave }) {
       )}
 
       <Box>
-        <Title color="#b9b2a3">🎒 GEAR LOCKER</Title>
+        <Title color="#b9b2a3">🧺 THE BASKET</Title>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
           {GEAR.filter((g) => save.gear[g.id]).sort((a, b) => ['mythic', 'epic', 'rare', 'common'].indexOf(a.rarity) - ['mythic', 'epic', 'rare', 'common'].indexOf(b.rarity)).map((g) => {
             const worn = Object.values(save.heroes).filter((x) => x.equip[g.slot] === g.id).length
@@ -92,12 +92,12 @@ export default function Roster({ save, setSave }) {
                   <div className="pixel text-[9px]">{g.name} <span className="text-white/50">×{have}</span></div>
                   <div className="term text-base leading-tight text-white/60">+{g.value} {STAT_LABEL[g.stat]} · {g.flavor}</div>
                 </div>
-                <button className="btn btn-sm" disabled={!h || h.equip[g.slot] === g.id || worn >= have} onClick={() => { sfx.playClick(); setSave((s) => equip(s, sel, g.id)) }}>EQUIP</button>
-                <button className="btn btn-sm btn-dark" disabled={have - worn < 1} title={`Scrap for ${GEAR_SCRAP[g.rarity]} chips`} onClick={() => setSave((s) => scrap(s, g.id))}>+{GEAR_SCRAP[g.rarity]}{WORLD.currency.icon}</button>
+                <button className="btn btn-sm" disabled={!h || h.equip[g.slot] === g.id || worn >= have} onClick={() => { sfx.playClick(); setSave((s) => equip(s, sel, g.id)) }}>WEAR</button>
+                <button className="btn btn-sm btn-dark" disabled={have - worn < 1} title={`Give back for ${GEAR_SCRAP[g.rarity]} ${WORLD.currency.name}`} onClick={() => setSave((s) => scrap(s, g.id))}>+{GEAR_SCRAP[g.rarity]}{WORLD.currency.icon}</button>
               </div>
             )
           })}
-          {!Object.values(save.gear).some(Boolean) && <p className="term text-xl text-white/50">Empty. Gear drops from the Reel and from bosses.</p>}
+          {!Object.values(save.gear).some(Boolean) && <p className="term text-xl text-white/50">Empty. Items come from the Gift Pond and from convinced rivals.</p>}
         </div>
       </Box>
     </div>

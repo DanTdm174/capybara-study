@@ -1,8 +1,8 @@
-// Playbook chapter: AP Statistics Unit 3 (2026–27 framework)
-// Inference for Categorical Data: Proportions. Arena/locus: The Hawks Nest.
+// Field Guide chapter: AP Statistics Unit 3 (2026–27 framework)
+// Inference for Categorical Data: Proportions. Locus: The Footbath. Rival: Old Hoot the Owl.
 export default {
   unitId: 'stats-3',
-  hook: 'THE BLEACHERS IN THE HAWKS NEST ARE SHAKING. The P-Hat Phantom swears its sample proportion IS the truth. Your job: net the real p, and only overturn the call on the field when the evidence is loud enough.',
+  hook: 'First light at the Footbath. Old Hoot the Owl is certain his sample proportion IS the truth. Your job: estimate the real p with an honest range, and doubt the floating sign only when the evidence is strong.',
   bigIdea: 'A sample proportion p̂ varies from sample to sample in a predictable, approximately normal way, so we can build confidence intervals to estimate a population proportion (or a difference of two) and run significance tests that measure how surprising our data would be if a claimed value were true.',
   concepts: [
     {
@@ -16,16 +16,16 @@ export default {
         ['standard error', 'the estimated standard deviation of a statistic, √(p̂(1 − p̂)/n) for p̂'],
         ['unbiased estimator', 'a statistic whose sampling distribution is centered at the parameter'],
       ],
-      casino: {
-        analogy: 'The sign on the Emerald Reel says the bonus hits on, say, 10% of spins: that is p, the machine\'s true RTP-style rate. Log 400 random spins and your hit rate is p̂. Log another 400 and you get a slightly different p̂. The paytable of all those possible session hit rates, centered at 10% with spread √(0.10·0.90/400) = 0.015, is the sampling distribution.',
-        breaks: 'Breaks: a real machine\'s rate is printed on a spec sheet, but a real population proportion has no spec sheet; you only ever see one sample, and you never see p.',
+      valley: {
+        analogy: 'Say 10% of all the valley\'s many thousands of guests like the footbath extra hot: that is p. Ask a random sample of 400 and your share is p̂; another random 400 gives a slightly different p̂. All those possible p̂ values form the sampling distribution, centered at 0.10 with SD √(0.10·0.90/400) = 0.015.',
+        breaks: 'The story hands you p. In a real study you see only one sample and never see p, so the sampling distribution is something you reason about, not something you watch happen.',
       },
-      hawks: {
-        analogy: 'Picture a scout charting what fraction of snaps a defense blitzes, from a random batch of film. Each new batch of film gives a different blitz rate (p̂), but they cluster around the defense\'s true tendency (p), and bigger batches cluster tighter.',
-        breaks: 'Breaks: football snaps are not independent, identical trials; game plans and down-and-distance change the blitz chance from snap to snap, so a real defense does not have one fixed p.',
+      everyday: {
+        analogy: 'Stir a huge jar of mixed beans and take a random scoop to find the fraction that are red. Each new scoop gives a slightly different p̂, but the values cluster around the jar\'s true fraction p, and bigger scoops cluster tighter.',
+        breaks: 'Beans that settle into layers would not give a random scoop. A larger scoop shrinks variability but cannot repair a biased way of scooping.',
       },
       table: {
-        caption: 'PAYTABLE: the shape, center, and spread of p̂',
+        caption: 'The shape, center, and spread of p̂',
         cols: ['Feature', 'Value', 'Condition to check'],
         rows: [
           ['Center (mean)', 'μ_p̂ = p', 'Always true for random samples'],
@@ -35,7 +35,7 @@ export default {
         ],
       },
       mnemonic: 'CSS for p̂: Center = p, Spread = √(pq/n), Shape = normal if counts ≥ 10. "Quad the n to halve the spread" (4× sample, ½ spread).',
-      palace: 'In the Hawks Nest, the P-Hat Phantom pours hundreds of tiny p̂ ping-pong balls down the metal bleachers; they clatter into a bell-shaped pile centered on a glowing "p" painted on the rail. Each time a new row of fans joins, the pile gets skinnier, but only by the square root, so it takes four rows to squeeze it in half.',
+      palace: 'At the Footbath at first light, Old Hoot counts spread toes and flicks out hundreds of tiny p̂ pebbles that plink into a bell-shaped mound centered on a glowing "p" carved in the rim. Bigger benches of soakers make the mound skinnier, but only by the square root, so it takes four times the soakers to squeeze it in half.',
       apply: [
         'Name the parameter (p, in context) and the statistic (p̂ = x/n).',
         'Check 10% (n ≤ 0.10N) before using √(p(1 − p)/n); check Large Counts before using a normal model.',
@@ -59,16 +59,16 @@ export default {
         ['Large Counts', 'at least 10 successes and 10 failures; protects the normal shape'],
         ['independent groups', 'the two samples are separate and do not affect each other'],
       ],
-      casino: {
-        analogy: 'Before trusting any payout claim you check the game\'s house rules, like reading the fine print at the bottom of a paytable. Random means the spins you logged were chosen by chance, not the ones the floor manager liked. 10% means you did not log so much of a small batch that each spin changes what is left. Large Counts means you saw at least 10 hits and 10 misses, enough for the normal model to be fair.',
-        breaks: 'Breaks: a slot\'s spins are generated independently by software, so 10% rarely bites there; with people sampled from a finite population, it really does.',
+      valley: {
+        analogy: 'Before Old Hoot may announce anything, the footbath bench has to pass three checks: its soakers were picked by drawing bath tokens (Random), they are at most 10% of all guests (10%), and at least 10 have toes spread and at least 10 do not (Large Counts).',
+        breaks: 'A real owl might count whoever sits closest and still sound sure. Plenty of toes cannot rescue a sample that chance did not choose, and each check needs its own facts and numbers.',
       },
-      hawks: {
-        analogy: 'A replay review only counts if the footage is legit: the right camera angles (Random), not the same angle shown twice (independence), and enough frames to see the ball clearly (Large Counts). Bad footage means you cannot overturn the call, however loud the crowd is.',
-        breaks: 'Breaks: a replay official judges footage by eye, but statistical conditions are specific checks with numbers, and you must write each one out.',
+      everyday: {
+        analogy: 'Tasting a big pot of bean soup: stir it so your ladleful is a fair draw (Random), take only a small share of the pot (10%), and scoop enough to catch at least 10 beans and 10 other pieces (Large Counts).',
+        breaks: 'Judging soup by eye is a feeling. On the exam you must write each check with numbers, such as np̂ ≥ 10, and say how the randomness actually happened.',
       },
       table: {
-        caption: 'HOUSE RULES: which counts to check',
+        caption: 'Which counts to check',
         cols: ['Procedure', 'Large Counts uses', 'Other checks'],
         rows: [
           ['1-prop z interval', 'np̂ ≥ 10 and n(1 − p̂) ≥ 10', 'Random; n ≤ 10% of N'],
@@ -78,7 +78,7 @@ export default {
         ],
       },
       mnemonic: 'R-T-L, "Really Ten Large": Random, Ten percent, Large counts. Say it before every interval and every test.',
-      palace: 'At the Hawks Nest entrance three bouncers block the stairs: one shuffles a deck to pick fans (Random), one holds a sign reading "no more than 1 in 10" (10%), and one counts out at least ten flag-wavers and ten sitters before letting the Phantom start its megaphone count (Large Counts).',
+      palace: 'At the Footbath at first light, three towel-wrapped attendants block the edge: one rattles a bowl of tokens to pick soakers (Random), one holds a dripping sign reading "no more than 1 in 10" (10%), and one counts out at least ten spread-toe and ten closed-toe feet (Large Counts) before Old Hoot may open his beak.',
       apply: [
         'Write all three conditions, each with a number or a fact from the stem.',
         'For Random, quote how the sample or assignment was done; flag voluntary or convenience samples.',
@@ -104,16 +104,16 @@ export default {
         ['confidence level', 'the long-run capture rate of the method'],
         ['p*', 'a planning guess for p when choosing n; 0.5 is the safe default'],
       ],
-      casino: {
-        analogy: 'Read the interval like a paytable range: "this machine\'s true bonus rate is somewhere from 8.9% to 12.1%." Choosing 99% instead of 95% is like demanding a bigger bankroll cushion: safer coverage, but a wider band. Playing four times as many logged spins halves the band, because the margin scales with 1/√n.',
-        breaks: 'Breaks: 95% is not the chance that THIS band holds the true rate; once computed, it either does or does not. The 95% is the hit rate of the method over many sessions.',
+      valley: {
+        analogy: 'Old Hoot lowers a wide wooden ladle to scoop up the true proportion p: say it reaches from 8.9% to 12.1%. Its middle is p̂ and half its width is the margin of error; 99% confidence needs a wider ladle than 95%, and four times as many randomly sampled soakers make it about half as wide.',
+        breaks: '95% is not the chance that THIS ladle holds p; once it is lowered, it either does or does not. The 95% is the long-run capture rate of the method over many random samples.',
       },
-      hawks: {
-        analogy: 'A punter\'s target zone: instead of calling one exact yard line, the coach says "we\'re confident the ball lands between the 10 and the 20." Ask for more confidence and the zone has to widen; collect more film on the punter and you can tighten it.',
-        breaks: 'Breaks: a punt zone is about where one future kick lands, but a confidence interval is about a fixed, unknown parameter, not about individual outcomes.',
+      everyday: {
+        analogy: 'Instead of naming one number for the share of blue buttons in a huge jar, you report "25%, give or take 5 points": the point estimate and the margin of error. Asking to be more confident forces a wider range, while a larger random scoop lets it tighten.',
+        breaks: 'A casual "give or take" is often a hunch. A confidence interval is calculated from the data with a formula, and it concerns one fixed unknown proportion, not where individual buttons fall.',
       },
       table: {
-        caption: 'CRITICAL VALUE PAYTABLE (two-sided)',
+        caption: 'Critical values (two-sided)',
         cols: ['Confidence level', 'z*', 'Matching two-sided α'],
         rows: [
           ['80%', '1.282', '0.20'],
@@ -124,7 +124,7 @@ export default {
         ],
       },
       mnemonic: '"Stat ± Crit × SE" (Statistic plus-or-minus Critical value times Standard Error). Interpretation chant: "We are C% CONFIDENT the interval CAPTURES the TRUE proportion of CONTEXT" (the four Cs and a T).',
-      palace: 'The Phantom in the Hawks Nest flings a fishing net over the crowd; the net\'s width is printed with "z* × SE." When it shrieks "99%!" the net balloons and smacks the bleacher rails; when four times as many fans pile in, the net shrinks to half size with a wet slap.',
+      palace: 'At the Footbath at first light, Old Hoot lowers his wide wooden ladle, with "z* × SE" burned into the handle, to scoop up the true fraction. When he hoots "99%!" the ladle swells and bumps both stone walls; when four times as many soakers join the sample, it shrinks to half the width with a small wet plop.',
       apply: [
         'STATE: the parameter in words (p = true proportion of all __ who __) and the confidence level.',
         'PLAN: name the procedure (one-proportion z interval) and check Random, 10%, Large Counts with p̂.',
@@ -133,7 +133,7 @@ export default {
         'If asked about a claim, check whether the claimed value is inside (plausible) or outside (not plausible).',
       ],
       traps: [
-        'Saying "95% probability p is in this interval" or "95% of fans are in the interval."',
+        'Saying "95% probability p is in this interval" or "95% of guests are in the interval."',
         'Using 1.645 for 95% (that is the one-tail value; 95% two-sided uses 1.96).',
         'Rounding a required sample size down instead of up.',
         'Thinking the margin of error covers bias from voluntary response or undercoverage.',
@@ -150,16 +150,16 @@ export default {
         ['p-value', 'P(statistic this extreme or more | H₀ true)'],
         ['significance level α', 'the cutoff for "convincing," set before collecting data'],
       ],
-      casino: {
-        analogy: 'The sign says the Emerald Reel triggers the bonus on, say, 10% of spins: that is H₀. You log 500 random spins and see 7.6%. The p-value answers: if the sign were honest, how often would a fair session look this stingy or stingier? If that happens less than α of the time, you have convincing evidence the sign overstates the rate.',
-        breaks: 'Breaks: a small p-value is not the probability the casino is lying; it is the probability of data this extreme assuming the sign is true.',
+      valley: {
+        analogy: 'A sign floating in the footbath claims, say, that 10% of guests add extra yuzu: that is H₀. A random sample of 500 guests shows only 7.6%, and the p-value asks how often a sample would come out this low or lower if the sign were true. If that probability is below α, there is convincing evidence the true proportion is under 10%.',
+        breaks: 'A small p-value is not the probability that the sign is wrong; it is the probability of data at least this extreme, assuming the sign is true.',
       },
-      hawks: {
-        analogy: 'The call on the field is the null hypothesis. The replay official only overturns it when the footage would be very surprising if the call were right (small p-value). If the footage is inconclusive, the call "stands," which is not the same as "confirmed."',
-        breaks: 'Breaks: a replay is judged by eye on one play, while a test uses a calculated probability, and "fail to reject" never means the null was proven correct.',
+      everyday: {
+        analogy: 'A recipe card says half of all batches from a mix come out chewy: treat that as H₀. You doubt it only if your random batches would be very surprising were the card right (a small p-value). If the result is only mildly odd, the claim stands, which is not the same as confirmed.',
+        breaks: 'In a kitchen you judge "surprising" by feel, while a test calculates a probability, and "fail to reject" never means the null was proven correct.',
       },
       table: {
-        caption: 'p-VALUE PAYTABLE: which tail to read',
+        caption: 'p-values: which tail to read',
         cols: ['Hₐ', 'p-value', 'Reject H₀ when'],
         rows: [
           ['p > p₀', 'P(Z ≥ z)', 'p-value < α'],
@@ -168,7 +168,7 @@ export default {
         ],
       },
       mnemonic: '"If the p is low, H₀ must go; if the p is high, H₀ stays (but is not proven)." 4-step SPDC: State, Plan, Do, Conclude.',
-      palace: 'A referee in the Hawks Nest wears a cloak stitched with a tiny zero (H₀). The Phantom shrieks the observed count through its megaphone, and the referee asks the whole section: "How surprising would that be if nothing changed?" When the answer is "almost never" the cloak rips off with a loud tear and the bleachers boom.',
+      palace: 'At the Footbath at first light, a small sign reading NOTHING HAS CHANGED (H₀) bobs past Old Hoot, who is wrapped in a towel embroidered with a tiny zero. He announces his count and asks the bench, "How surprising would that be if the sign were true?" (the p-value); when they murmur "almost never," the sign flips over with a loud splash.',
       apply: [
         'STATE: H₀: p = p₀ and Hₐ (in symbols), define p in context, and give α.',
         'PLAN: one-proportion z test; check Random, 10%, Large Counts with np₀ and n(1 − p₀).',
@@ -192,16 +192,16 @@ export default {
         ['unpooled SE', '√(p̂₁(1 − p̂₁)/n₁ + p̂₂(1 − p̂₂)/n₂), used in the interval'],
         ['independent groups', 'two separate samples or randomly assigned groups'],
       ],
-      casino: {
-        analogy: 'Compare two machines\' bonus rates like comparing two paytables side by side: log random spins on each, then ask whether the gap between their hit rates is bigger than chance would produce. Each machine\'s variability adds to the uncertainty of the gap, the way two volatile games in one session make your bankroll swing more, not less.',
-        breaks: 'Breaks: the casino could print both true rates on spec sheets; in real two-group studies nobody knows either p, which is exactly why we need the interval or test.',
+      valley: {
+        analogy: 'Say guests are randomly assigned to a cedar-scented or a plain footbath, and you record the share in each group who doze off. "Do the two true proportions differ?" is a two-proportion z test; "by how much?" is a two-proportion z interval. Both groups\' p̂ values wobble, so their variances add in the SE of the gap.',
+        breaks: 'Guests soaking side by side can set each other yawning, so their responses may not be independent, which the procedure requires.',
       },
-      hawks: {
-        analogy: 'Two defensive schemes: in random weeks the coaches run Scheme A or Scheme B in practice, and you record the share of drills where the offense is stopped. The question "do the stop rates differ?" is a two-proportion test; "by how much?" is a two-proportion interval.',
-        breaks: 'Breaks: practice drills involve the same players learning over time, so the groups may not be truly independent, which the procedure requires.',
+      everyday: {
+        analogy: 'Send a random half of a club a morning reminder and the other half an evening one, then compare the shares who reply (p̂₁ and p̂₂). A test asks whether the gap is bigger than random assignment alone would tend to produce, and an interval estimates p₁ − p₂.',
+        breaks: 'If members forward the reminder to each other, the groups are no longer separate. Comparing the same people before and after would be paired data, which this procedure does not handle.',
       },
       table: {
-        caption: 'PAYTABLE: pooled vs unpooled',
+        caption: 'Pooled vs unpooled',
         cols: ['Procedure', 'Standard error', 'Why'],
         rows: [
           ['2-prop interval', '√(p̂₁q̂₁/n₁ + p̂₂q̂₂/n₂)', 'No assumption that p₁ = p₂'],
@@ -209,7 +209,7 @@ export default {
         ],
       },
       mnemonic: '"Test? Pool the rest. Interval? Keep them separate." And "Variances ADD, even when you subtract."',
-      palace: 'Two P-Hat Phantoms hover over opposite ends of the Hawks Nest, each counting its own section\'s flag-wavers. For a test they dump their counts into one giant shared bucket (the pool), which sloshes and smells like rain; for an interval they keep separate buckets and the net is stretched between them.',
+      palace: 'At the Footbath at first light, Old Hoot and a second owl count spread toes at opposite ends of the water. For a test they pour both counts into one big sloshing bucket that smells of cedar (the pooled p̂c); for an interval they keep two separate buckets and stretch the wooden ladle across the gap.',
       apply: [
         'STATE: define p₁ and p₂ in context; for a test, H₀: p₁ − p₂ = 0 with the right Hₐ.',
         'PLAN: two-proportion z interval or test; Random for both, 10% for each, Large Counts in each group, independent groups.',
@@ -233,16 +233,16 @@ export default {
         ['power', '1 − β; probability of rejecting H₀ when a specific alternative is true'],
         ['significance level α', 'the Type I error probability you are willing to accept'],
       ],
-      casino: {
-        analogy: 'Think of an auditor deciding whether a machine is rigged. A Type I error is accusing an honest machine (fine paid, reputation burned). A Type II error is clearing a stingy machine (players keep losing extra). Power is like the auditor\'s bankroll of evidence: more logged spins buy more power to catch a bad machine, especially one that is far off its sign.',
-        breaks: 'Breaks: in the analogy you might later learn the truth from a spec sheet; in a real test you never find out whether you made an error.',
+      valley: {
+        analogy: 'Old Hoot must judge the floating sign that reads NOTHING HAS CHANGED (H₀). Screeching that something changed when it did not is a Type I error; shrugging when it really did change is a Type II error. A larger random sample of soakers raises power, and a big change is easier to catch than a tiny one.',
+        breaks: 'In a story someone could later drain the bath and learn the truth. In a real test you do not find out whether this particular decision was an error.',
       },
-      hawks: {
-        analogy: 'Replay booth again: overturning a correct call is a Type I error; letting a wrong call stand is a Type II error. Better camera angles (bigger sample) raise the booth\'s power to catch truly wrong calls, and obvious blown calls (alternatives far from H₀) are easier to catch than close ones.',
-        breaks: 'Breaks: a real replay booth can get more footage mid-review; a test\'s α and sample size are fixed before the data are collected.',
+      everyday: {
+        analogy: 'A phone\'s spam filter treats each message as legitimate (H₀) until the evidence says otherwise. Hiding a real message from a friend is a Type I error, letting junk through is a Type II error, and power is the chance it catches a message that really is junk.',
+        breaks: 'A filter judges one message at a time, and you can often check its call later. A significance test fixes α and the sample size before the data are collected, and the truth usually stays unknown.',
       },
       table: {
-        caption: 'DECISION PAYTABLE',
+        caption: 'Decisions and errors',
         cols: ['Decision', 'H₀ actually true', 'Hₐ actually true'],
         rows: [
           ['Reject H₀', 'Type I error (prob α)', 'Correct (prob = power)'],
@@ -250,7 +250,7 @@ export default {
         ],
       },
       mnemonic: '"Type I = I see a ghost that is not there (false alarm). Type II = I missed the ghost that WAS there." Power boosters "BAN": Bigger n, larger Alpha, Null far from the truth.',
-      palace: 'In the Hawks Nest the Phantom points at an empty seat and screams that it found something (Type I shriek), while behind it a real ghost tiptoes past unseen (Type II). A row of fans holding a giant magnifying glass labeled POWER grows longer and longer as more fans join, and the glass gets brighter.',
+      palace: 'At the Footbath at first light, Old Hoot points at perfectly still water and screeches that he has found something (Type I error), while behind him a real ripple glides past unnoticed (Type II error). As more soakers join the bench, a brass magnifying glass labeled POWER grows bigger and brighter in his wing.',
       apply: [
         'Translate each error into context: "Type I: concluding [Hₐ] when actually [H₀]."',
         'State a consequence for each error in context.',
@@ -268,9 +268,9 @@ export default {
   ],
   strategy: {
     memorize: [
-      'Day 1, 3, 7 spaced reviews: redo the z* paytable (80/90/95/98/99%) from memory until it takes under 20 seconds.',
+      'Day 1, 3, 7 spaced reviews: redo the z* table (80/90/95/98/99%) from memory until it takes under 20 seconds.',
       'Chunk the unit into three formulas: SE for one p̂, pooled SE, unpooled SE. Write all three from memory before each session.',
-      'Walk the Hawks Nest palace: bouncers (conditions), ping-pong pile (sampling distribution), fishing net (interval), referee cloak (test), shrieking Phantom (errors).',
+      'Walk the Footbath palace: p̂ pebble mound (sampling distribution), three attendants (conditions), wooden ladle (interval), floating sign and zero towel (test), owl buckets (two proportions), screeching Old Hoot (errors).',
       'Flashcard the interpretation sentences verbatim: confidence interval, confidence level, p-value, and test conclusion.',
       'Retrieval cue "p₀ in the test, p̂ in the interval": say it aloud every time you write an SE.',
     ],

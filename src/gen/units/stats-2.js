@@ -1,5 +1,5 @@
 // AP Statistics (2026–27) Unit 2: Probability, Random Variables, and Probability Distributions.
-// Arena: The Main Concourse. Boss: Binomialisk the Coin-Flip Hydra.
+// Stop: The Sandal Shelf. Rival: Dabble the Duck.
 // 2027 scope: NO "trials until first success" distributions and NO totals/differences of
 // two random variables. Sampling distributions live in later units.
 //
@@ -31,16 +31,16 @@ const money = (x) => (x < 0 ? `−$${fmt(-x, 2)}` : `$${fmt(x, 2)}`)
 // Event pairs for a randomly selected individual
 // ============================================================================
 const EVENTS = [
-  { who: 'fan at a home game', A: 'buys garlic fries', B: 'wears a rain poncho' },
-  { who: 'fan at a home game', A: 'is a season-ticket holder', B: 'wears a team jersey' },
-  { who: 'casino rewards member', A: 'plays slots', B: 'plays blackjack' },
-  { who: 'Seattle high-school student', A: 'takes AP Statistics', B: 'plays a fall sport' },
-  { who: 'light-rail rider on game day', A: 'boards at Capitol Hill', B: 'carries a foam finger' },
-  { who: 'casino guest', A: 'visits the buffet', B: 'joins the rewards club' },
-  { who: 'King County adult', A: 'owns a team jersey', B: 'watched the last home game on TV' },
-  { who: 'concourse customer', A: 'orders clam chowder', B: 'pays with a phone' },
-  { who: 'fan entering the North Gate', A: 'arrives more than an hour early', B: 'brings a sign' },
-  { who: 'poker-room player', A: 'plays in the evening', B: 'plays a tournament' },
+  { who: 'guest at the springs', A: 'buys a steamed bun', B: 'wears a straw hat' },
+  { who: 'guest at the springs', A: 'is a season-pass holder', B: 'carries a yuzu towel' },
+  { who: 'tea club member', A: 'drinks green tea', B: 'drinks ginger tea' },
+  { who: 'valley high-school student', A: 'takes AP Statistics', B: 'joins a fall club' },
+  { who: 'bus rider on market day', A: 'boards at the mill stop', B: 'carries a basket' },
+  { who: 'visitor to the springs', A: 'visits the snack stall', B: 'joins the tea club' },
+  { who: 'county adult', A: 'owns an umbrella', B: 'read yesterday\'s forecast' },
+  { who: 'snack-stall customer', A: 'orders barley soup', B: 'pays with a phone' },
+  { who: 'guest entering the valley gate', A: 'arrives before noon', B: 'brings a book' },
+  { who: 'board-game club member', A: 'plays in the evening', B: 'plays in a tournament' },
 ]
 
 // ============================================================================
@@ -120,14 +120,14 @@ const additionRule = {
 // Two-way tables
 // ============================================================================
 const TABLES = [
-  { who: 'fans surveyed at a home game', rows: ['Season-ticket holder', 'Single-game buyer'], cols: ['Wore rain gear', 'No rain gear'] },
-  { who: 'casino guests surveyed one weekend', rows: ['Rewards member', 'Not a member'], cols: ['Played slots', 'Played table games', 'Did not gamble'] },
-  { who: 'Seattle high-school students', rows: ['Takes AP Statistics', 'Does not take AP Statistics'], cols: ['Has a part-time job', 'No part-time job'] },
-  { who: 'light-rail riders on game day', rows: ['Going to the game', 'Not going to the game'], cols: ['Boarded downtown', 'Boarded on Capitol Hill', 'Boarded at the airport'] },
-  { who: 'concourse customers', rows: ['Bought chowder', 'Did not buy chowder'], cols: ['Paid by phone', 'Paid by card', 'Paid cash'] },
-  { who: 'poker-room players', rows: ['Played a tournament', 'Played cash games only'], cols: ['Weekday', 'Weekend'] },
-  { who: 'fans entering the stadium', rows: ['Lower bowl', 'Upper deck'], cols: ['Brought a sign', 'No sign'] },
-  { who: 'King County adults in a poll', rows: ['Owns a team jersey', 'Does not own one'], cols: ['Watched the last game', 'Did not watch'] },
+  { who: 'guests surveyed at the springs', rows: ['Season-pass holder', 'Day-ticket buyer'], cols: ['Wore rain gear', 'No rain gear'] },
+  { who: 'tea house guests surveyed one weekend', rows: ['Club member', 'Not a member'], cols: ['Drank green tea', 'Drank ginger tea', 'Drank no tea'] },
+  { who: 'valley high-school students', rows: ['Takes AP Statistics', 'Does not take AP Statistics'], cols: ['Has a part-time job', 'No part-time job'] },
+  { who: 'bus riders on market day', rows: ['Going to the market', 'Not going to the market'], cols: ['Boarded at the mill', 'Boarded at the bridge', 'Boarded at the gate'] },
+  { who: 'snack-stall customers', rows: ['Bought soup', 'Did not buy soup'], cols: ['Paid by phone', 'Paid by card', 'Paid cash'] },
+  { who: 'board-game club members', rows: ['Played in a tournament', 'Played casual games only'], cols: ['Weekday', 'Weekend'] },
+  { who: 'guests entering a garden concert', rows: ['Front lawn', 'Back terrace'], cols: ['Brought a cushion', 'No cushion'] },
+  { who: 'county adults in a poll', rows: ['Owns a bicycle', 'Does not own one'], cols: ['Read the forecast', 'Did not read it'] },
 ]
 const CELL = [8, 150] // each cell count
 const cellN = CELL[1] - CELL[0] + 1
@@ -255,14 +255,14 @@ const independence = {
 // CALC: tree diagram / reversing a conditional
 // ============================================================================
 const TREES = [
-  { D: 'a player has a ligament injury', pos: 'a quick sideline test flags an injury', unit: 'players tested' },
-  { D: 'a blackjack player is counting cards', pos: 'surveillance software flags the player', unit: 'players watched' },
-  { D: 'it rains at kickoff', pos: 'the morning forecast app predicts rain', unit: 'game days' },
-  { D: 'a slot machine is miscalibrated', pos: 'an audit check flags the machine', unit: 'machines audited' },
-  { D: 'a ticket is counterfeit', pos: 'the gate scanner rejects the ticket', unit: 'tickets scanned' },
+  { D: 'a hiker has a ligament injury', pos: 'a quick clinic test flags an injury', unit: 'hikers tested' },
+  { D: 'a kettle has a hairline crack', pos: 'a tap-and-listen check flags the kettle', unit: 'kettles checked' },
+  { D: 'it rains at noon', pos: 'the morning forecast app predicts rain', unit: 'days' },
+  { D: 'a bath thermometer is miscalibrated', pos: 'an audit check flags the thermometer', unit: 'thermometers audited' },
+  { D: 'a season pass is counterfeit', pos: 'the gate scanner rejects the pass', unit: 'passes scanned' },
   { D: 'a student studied the night before', pos: 'the student scores above 90 on the quiz', unit: 'students' },
-  { D: 'a fan is a season-ticket holder', pos: 'the fan arrives before gates open', unit: 'fans' },
-  { D: 'a chip is fake', pos: 'the cage\'s UV check flags the chip', unit: 'chips checked' },
+  { D: 'a guest is a season-pass holder', pos: 'the guest arrives before the gates open', unit: 'guests' },
+  { D: 'a seed is damaged', pos: 'a light-table check flags the seed', unit: 'seeds checked' },
 ]
 const PD = [1, 30], SENS = [70, 99], FP = [1, 20]
 const bayes = {
@@ -314,16 +314,16 @@ const bayes = {
 // Discrete random variables
 // ============================================================================
 const DRV = [
-  { x: 'the number of sacks the defense records in a quarter', base: [0, 2], step: 1 },
-  { x: 'the number of garlic-fry baskets a fan buys', base: [0, 1], step: 1 },
-  { x: 'the number of field goals a kicker makes in a game', base: [0, 2], step: 1 },
-  { x: 'the number of rainy days in a randomly chosen Seattle week (say)', base: [1, 3], step: 1 },
-  { x: 'the number of hands a player wins in a short blackjack session', base: [0, 3], step: 1 },
-  { x: 'the payout, in dollars, of a scratch ticket', base: [0, 0], step: 5 },
-  { x: 'the number of trips a light-rail rider takes in a day', base: [1, 2], step: 1 },
-  { x: 'the number of team items a fan buys at the pro shop', base: [0, 1], step: 1 },
-  { x: 'the payout, in dollars, of a carnival-style concourse game', base: [0, 0], step: 2 },
-  { x: 'the number of touchdowns scored in a quarter (illustrative model)', base: [0, 0], step: 1 },
+  { x: 'the number of frog calls heard in a short pause', base: [0, 2], step: 1 },
+  { x: 'the number of steamed-bun baskets a guest buys', base: [0, 1], step: 1 },
+  { x: 'the number of long skips a thrower makes in a round', base: [0, 2], step: 1 },
+  { x: 'the number of rainy days in a randomly chosen week (say)', base: [1, 3], step: 1 },
+  { x: 'the number of rounds a player wins in a short board game', base: [0, 3], step: 1 },
+  { x: 'the tip, in dollars, left at a randomly chosen tea table', base: [0, 0], step: 5 },
+  { x: 'the number of trips a bus rider takes in a day', base: [1, 2], step: 1 },
+  { x: 'the number of items a guest buys at the gift shop', base: [0, 1], step: 1 },
+  { x: 'the discount, in dollars, printed on a surprise coupon', base: [0, 0], step: 2 },
+  { x: 'the number of cranes seen at the pond at dawn (illustrative model)', base: [0, 0], step: 1 },
 ]
 const COMP = choose(19, 3) // ways to write 20 (twentieths) as 4 positive parts
 const drvValues = DRV.reduce((s, c) => s + (c.base[1] - c.base[0] + 1), 0)
@@ -393,10 +393,10 @@ const sdDiscrete = {
 }
 
 // ============================================================================
-// CALC: paytable expected net gain (always negative: the house edge)
+// CALC: expected net gain of a repair plan (always negative for the buyer)
 // ============================================================================
-const GAMES = ['a concourse prize wheel', 'a casino scratch card', 'a two-prize slot paytable', 'a charity raffle at the stadium', 'a video-poker side bet', 'a dice game at a casino night']
-const payCount = (() => {
+const ITEMS = ['a used bicycle', 'a wooden canoe', 'a small telescope', 'a school laptop', 'a film camera', 'a practice violin']
+const planCount = (() => {
   let n = 0
   for (let k1 = 1; k1 <= 20; k1++) for (let w1 = 20; w1 <= 200; w1 += 10) for (let k2 = 5; k2 <= 25; k2++) for (let w2 = 2; w2 <= 6; w2++) for (let cost = 2; cost <= 5; cost++) {
     const ev = (k1 / 1000) * w1 + (k2 / 100) * w2
@@ -404,32 +404,32 @@ const payCount = (() => {
   }
   return n
 })()
-const paytable = {
+const planNet = {
   id: 'stats2-paytable-ev',
   concept: 'discrete-random-variables',
   kind: 'calc',
-  space: Math.floor(payCount * GAMES.length * 0.95),
+  space: Math.floor(planCount * ITEMS.length * 0.95),
   make(rng) {
-    const g = rng.pick(GAMES)
+    const item = rng.pick(ITEMS)
     const k1 = rng.int(1, 20), w1 = 10 * rng.int(2, 20)
     const k2 = rng.int(5, 25), w2 = rng.int(2, 6)
     const cost = rng.int(2, 5)
     const p1 = k1 / 1000, pB = k2 / 100
     const gross = p1 * w1 + pB * w2
-    if (gross >= cost) return null // house must keep an edge
+    if (gross >= cost) return null // the plan seller comes out ahead on average
     const net = gross - cost
     const correct = money(net)
     const wrongs = pickWrongs(correct, [
-      money(gross), // forgot to subtract the cost to play
-      money(gross - cost * (1 - p1 - pB)), // charged the cost only when the player loses
-      money((w1 + w2 + 0) / 3 - cost), // averaged the payouts, ignoring probabilities
-      money(p1 * (w1 - cost) + pB * (w2 - cost)), // dropped the losing outcome (−cost) entirely
+      money(gross), // forgot to subtract the price of the plan
+      money(gross - cost * (1 - p1 - pB)), // charged the price only when nothing is refunded
+      money((w1 + w2 + 0) / 3 - cost), // averaged the payments, ignoring probabilities
+      money(p1 * (w1 - cost) + pB * (w2 - cost)), // dropped the no-refund outcome (−price) entirely
     ])
     if (!wrongs) return null
     return {
-      prompt: `It costs $${cost} to play ${g}. It pays $${w1} with probability ${fmt(p1, 3)}, pays $${w2} with probability ${p2(pB)}, and pays nothing otherwise. What is the expected NET gain per play?`,
+      prompt: `A repair plan for ${item} costs $${cost}. It pays $${w1} with probability ${fmt(p1, 3)}, pays $${w2} with probability ${p2(pB)}, and pays nothing otherwise. What is the buyer's expected NET gain per plan?`,
       correct, wrongs,
-      explanation: `Expected payout = ${w1}(${fmt(p1, 3)}) + ${w2}(${p2(pB)}) = ${money(gross)}. Subtract the $${cost} cost: ${correct} per play. That is the house edge: over many plays, the average player loses about ${money(-net)} per game, though any single play can win or lose.`,
+      explanation: `Expected payment = ${w1}(${fmt(p1, 3)}) + ${w2}(${p2(pB)}) = ${money(gross)}. Subtract the $${cost} price: ${correct} per plan. Over many plans, the average buyer comes out behind by about ${money(-net)} per plan, though any single plan can come out ahead or behind.`,
     }
   },
 }
@@ -438,16 +438,16 @@ const paytable = {
 // Binomial
 // ============================================================================
 const BIN = [
-  { set: (n, p) => `A kicker makes each field-goal attempt with probability ${p}, independently. In practice he attempts ${n} kicks.`, X: 'the number of made kicks' },
-  { set: (n, p) => `A slot machine pays out on each spin with probability ${p}, independently of other spins. A player spins ${n} times.`, X: 'the number of winning spins' },
-  { set: (n, p) => `In a crowd of 68,000 fans, a proportion ${p} are wearing jerseys. A random sample of ${n} fans is selected.`, X: 'the number of sampled fans wearing jerseys' },
-  { set: (n, p) => `Each scratch ticket from a print run of millions is a winner with probability ${p}. A fan buys ${n} tickets.`, X: 'the number of winning tickets' },
-  { set: (n, p) => `A free-throw shooter makes each shot with probability ${p}, and shots are independent. She shoots ${n} free throws.`, X: 'the number of made shots' },
-  { set: (n, p) => `Each light-rail train arrives on time with probability ${p}, independently. A commuter rides ${n} trains.`, X: 'the number of on-time trains' },
-  { set: (n, p) => `In King County, a proportion ${p} of adults watched the last home game. A random sample of ${n} adults is selected.`, X: 'the number of sampled adults who watched' },
-  { set: (n, p) => `A roulette-style bonus wheel lands on BONUS with probability ${p} on each independent spin. It is spun ${n} times.`, X: 'the number of BONUS results' },
-  { set: (n, p) => `A quarterback (say) completes each pass with probability ${p}; assume the passes are independent. He throws ${n} passes in a drill.`, X: 'the number of completions' },
-  { set: (n, p) => `A casino card shuffler deals a face card on each independent deal with probability ${p}. It deals ${n} times.`, X: 'the number of face cards dealt' },
+  { set: (n, p) => `A stone skipper makes each long skip with probability ${p}, independently. In practice she throws ${n} stones.`, X: 'the number of long skips' },
+  { set: (n, p) => `A board-game spinner lands on STAR with probability ${p} on each spin, independently of other spins. A player spins it ${n} times.`, X: 'the number of STAR results' },
+  { set: (n, p) => `In a county of 68,000 residents, a proportion ${p} own a bicycle. A random sample of ${n} residents is selected.`, X: 'the number of sampled residents who own a bicycle' },
+  { set: (n, p) => `Each seed from a seed lot of millions sprouts with probability ${p}. A gardener plants ${n} randomly chosen seeds.`, X: 'the number of seeds that sprout' },
+  { set: (n, p) => `A flipped sandal lands strap-up with probability ${p}, and flips are independent. A capybara flips it ${n} times.`, X: 'the number of strap-up landings' },
+  { set: (n, p) => `Each valley bus arrives on time with probability ${p}, independently. A commuter rides ${n} buses.`, X: 'the number of on-time buses' },
+  { set: (n, p) => `In the county, a proportion ${p} of adults read yesterday's forecast. A random sample of ${n} adults is selected.`, X: 'the number of sampled adults who read it' },
+  { set: (n, p) => `Each paper lantern lights on the first try with probability ${p}, independently. A keeper tries ${n} lanterns.`, X: 'the number of first-try lights' },
+  { set: (n, p) => `A thrower (say) lands each pinecone in a basket with probability ${p}; assume the throws are independent. She makes ${n} throws.`, X: 'the number of pinecones landed' },
+  { set: (n, p) => `Each morning is foggy with probability ${p} (assume the mornings are independent). A hiker records ${n} mornings.`, X: 'the number of foggy mornings' },
 ]
 const PLIST = [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95]
 const pmf = (n, p, k) => (k < 0 || k > n ? 0 : choose(n, k) * p ** k * (1 - p) ** (n - k))
@@ -591,16 +591,16 @@ const atLeastOne = {
 // CALC: simulation digit assignment
 // ============================================================================
 const SIMS = [
-  { trial: 'a field-goal attempt', yes: 'a make', no: 'a miss' },
-  { trial: 'a slot spin', yes: 'a win', no: 'a loss' },
-  { trial: 'a fan at the gate', yes: 'wearing a jersey', no: 'not wearing a jersey' },
-  { trial: 'a pass in a drill', yes: 'a completion', no: 'an incompletion' },
-  { trial: 'a scratch ticket', yes: 'a winner', no: 'a loser' },
-  { trial: 'a light-rail train', yes: 'on time', no: 'late' },
-  { trial: 'a blackjack hand', yes: 'a player win', no: 'not a player win' },
-  { trial: 'a coin-flip bonus round', yes: 'a bonus', no: 'no bonus' },
-  { trial: 'a free throw', yes: 'a make', no: 'a miss' },
-  { trial: 'a rain-check on a game day (say)', yes: 'rain', no: 'no rain' },
+  { trial: 'a stone throw', yes: 'a long skip', no: 'a short skip' },
+  { trial: 'a board-game spin', yes: 'a STAR', no: 'not a STAR' },
+  { trial: 'a guest at the gate', yes: 'wearing a hat', no: 'not wearing a hat' },
+  { trial: 'a pinecone throw', yes: 'a basket', no: 'a miss' },
+  { trial: 'a planted seed', yes: 'a sprout', no: 'no sprout' },
+  { trial: 'a valley bus', yes: 'on time', no: 'late' },
+  { trial: 'a board-game round', yes: 'a player win', no: 'not a player win' },
+  { trial: 'a sandal flip', yes: 'strap-up', no: 'strap-down' },
+  { trial: 'a paper lantern', yes: 'a first-try light', no: 'no first-try light' },
+  { trial: 'a morning in the valley (say)', yes: 'rain', no: 'no rain' },
 ]
 const rg = (a, b) => (a === b ? `${a}` : `${a}–${b}`)
 const simulation = {
@@ -651,34 +651,34 @@ const binomialCheck = scen({
   answers: [
     { label: 'Yes: binary outcomes, independent trials, fixed n, same p', why: 'All four BINS conditions hold: Binary outcomes, Independent trials, a fixed Number of trials, and the Same probability of success on each trial.', contexts: [
       'A fair die is rolled 12 times; X = the number of sixes.',
-      'A random sample of 50 fans is taken from a crowd of 68,000, where 30% wear jerseys; X = the number in the sample wearing jerseys.',
+      'A random sample of 50 residents is taken from a county of 68,000, where 30% own a bicycle; X = the number in the sample who own one.',
       'A student guesses randomly on 15 four-choice questions; X = the number correct.',
-      'A slot machine with a fixed 8% win chance per spin is played 40 times; X = the number of wins.',
-      'A coin is flipped 25 times; X = the number of heads.',
+      'A board-game spinner with a fixed 8% chance of STAR per spin is spun 40 times; X = the number of STAR results.',
+      'A fair coin is flipped 25 times; X = the number of heads.',
     ] },
     { label: 'No: the number of trials is not fixed in advance', why: 'A binomial count needs a fixed number of trials n set before the process starts. Here the number of trials is left to chance or to the clock.', contexts: [
-      'A kicker attempts as many field goals as he can in a 10-minute practice window; X = the number made.',
-      'A fan flips a coin for as long as the halftime show lasts; X = the number of heads.',
-      'A slot player spins until her $20 budget runs out, and the number of spins depends on what she wins; X = the number of winning spins.',
-      'An usher counts fans wearing jerseys among however many fans walk through Gate 4 before kickoff; X = the number wearing jerseys.',
+      'A thrower skips as many stones as she can in a 10-minute practice window; X = the number of long skips.',
+      'A capybara flips a sandal for as long as the kettle takes to boil; X = the number of strap-up landings.',
+      'A skipper starts with 20 stones, gets a bonus stone after each long skip, and throws until none remain; X = the number of long skips.',
+      'An attendant counts guests wearing hats among however many guests walk through the gate before noon; X = the number wearing hats.',
     ] },
     { label: 'No: draws without replacement from a small group, so each draw depends on earlier draws', why: 'Sampling WITHOUT replacement from a small population (the sample is more than 10% of it) makes each draw depend on the earlier draws, so the trials are not independent.', contexts: [
-      'Five cards are dealt without replacement from one standard deck; X = the number of hearts.',
-      'From a team of 12 players, 6 are chosen without replacement for a media session; X = the number of rookies chosen (4 of the 12 are rookies).',
-      'From a box of 20 chips containing 5 gold chips, 8 chips are drawn without replacement; X = the number of gold chips.',
+      'Five tiles are drawn without replacement from a bag of 52 tiles, 13 of them green; X = the number of green tiles.',
+      'From a club of 12 members, 6 are chosen without replacement for a tea ceremony; X = the number of newcomers chosen (4 of the 12 are newcomers).',
+      'From a box of 20 pebbles containing 5 white pebbles, 8 pebbles are drawn without replacement; X = the number of white pebbles.',
       'From a class of 30 students, 15 are chosen without replacement; X = the number who take AP Statistics.',
     ] },
     { label: 'No: the trials are independent, but p differs from trial to trial by design', why: 'Binomial needs the same p on every trial. Here each trial is set up with a different chance of success, even though no trial affects another.', contexts: [
-      'A kicker attempts 10 field goals from distances that increase by 5 yards on each attempt; X = the number made.',
+      'A thrower makes 10 pinecone tosses at a basket moved 5 yards farther away on each attempt; X = the number that land in.',
       'A student answers 10 quiz questions where each question has a different number of answer choices, guessing on each; X = the number correct.',
-      'A casino game\'s win chance starts at 10% and goes up 2 points on each of 8 spins as a promotion; X = the number of wins.',
+      'A board-game spinner\'s STAR wedge starts at 10% and is widened by 2 points before each of 8 spins; X = the number of STAR results.',
       'A runner attempts 6 sprints, each on a slower track than the last, needing a fixed time; X = the number of sprints that beat the time.',
     ] },
     { label: 'No: X is not a count of successes from two-outcome trials', why: 'Binomial X counts successes when each trial has exactly two outcomes. Here X measures something else, or the trials have more than two outcomes of interest.', contexts: [
       'A die is rolled 10 times; X = the largest number rolled.',
-      'Twenty fans are surveyed; X = the total number of games they attended this season.',
-      'A slot is spun 30 times; X = the total dollar amount paid out.',
-      'A kicker attempts 8 field goals; X = the average distance of his made kicks.',
+      'Twenty guests are surveyed; X = the total number of visits they made this season.',
+      'A spinner numbered 1 to 5 is spun 30 times; X = the total of all the numbers it shows.',
+      'A thrower skips 8 stones; X = the average distance of her successful skips.',
     ] },
   ],
 })
@@ -689,33 +689,33 @@ const ruleChoice = scen({
   prompt: (ctx) => `${ctx} Which rule gives the answer most directly?`,
   answers: [
     { label: 'Complement rule: 1 − P(A)', why: 'When "at least one" or "not A" is asked, it is easiest to subtract the probability of the opposite event from 1.', contexts: [
-      'You know P(a randomly chosen fan wears a jersey) and want P(the fan does NOT wear a jersey).',
-      'You know P(no wins in 10 independent spins) and want P(at least one win).',
-      'You know P(the light-rail train is on time) and want P(it is late).',
-      'You know P(a kicker makes all 4 kicks) and want P(he misses at least one).',
-      'You know P(a ticket scans as valid) and want P(it does not scan as valid).',
+      'You know P(a randomly chosen guest wears a hat) and want P(the guest does NOT wear a hat).',
+      'You know P(no STAR in 10 independent spins) and want P(at least one STAR).',
+      'You know P(the valley bus is on time) and want P(it is late).',
+      'You know P(a thrower lands all 4 pinecones) and want P(she misses at least one).',
+      'You know P(a pass scans as valid) and want P(it does not scan as valid).',
     ] },
     { label: 'General addition rule: P(A) + P(B) − P(A and B)', why: 'For "A or B" with overlapping events, add the two probabilities and subtract the overlap once.', contexts: [
-      'You know P(buys fries), P(buys a poncho), and P(buys both), and want P(buys fries or a poncho).',
-      'You know P(plays slots), P(plays blackjack), and P(plays both), and want P(plays at least one of them).',
-      'You know P(student takes AP Stats), P(plays a sport), and P(both), and want P(either).',
-      'You know P(fan arrives early), P(fan brings a sign), and P(both), and want P(early or sign).',
+      'You know P(buys a bun), P(buys a towel), and P(buys both), and want P(buys a bun or a towel).',
+      'You know P(drinks green tea), P(drinks ginger tea), and P(drinks both), and want P(drinks at least one of them).',
+      'You know P(student takes AP Stats), P(joins a club), and P(both), and want P(either).',
+      'You know P(guest arrives early), P(guest brings a book), and P(both), and want P(early or book).',
     ] },
     { label: 'Addition for mutually exclusive events: P(A) + P(B)', why: 'When events cannot happen together, P(A and B) = 0, so P(A or B) is simply the sum.', contexts: [
-      'You know P(a fan\'s ticket is in the lower bowl) and P(it is in the upper deck) and want P(lower bowl or upper deck) for a single ticket.',
+      'You know P(a guest\'s ticket is for the floor) and P(it is for the balcony) and want P(floor or balcony) for a single ticket.',
       'You know P(a die shows 1) and P(it shows 2) and want P(1 or 2) on one roll.',
-      'You know P(a roulette spin lands red) and P(it lands green) and want P(red or green) on one spin.',
-      'You know P(a play is a run) and P(it is a pass) and want P(run or pass) for one play, where a play cannot be both.',
+      'You know P(a board-game spinner lands on red) and P(it lands on green) and want P(red or green) on one spin.',
+      'You know P(a guest\'s next drink is tea) and P(it is juice) and want P(tea or juice) for one drink, where a drink cannot be both.',
     ] },
     { label: 'Multiplication rule for independent events: P(A)·P(B)', why: 'When the outcome of one event does not change the probability of the other, P(A and B) = P(A)·P(B).', contexts: [
-      'You know P(win) on each of two independent slot spins and want P(win both).',
+      'You know P(STAR) on each of two independent spins and want P(STAR on both).',
       'You know P(heads) for a fair coin and P(six) for a fair die, flipped and rolled separately, and want P(heads and six).',
-      'You know P(a kicker makes a kick) with independent attempts and want P(makes the first two).',
-      'You know P(two randomly chosen fans from a huge crowd each wear a jersey) individually and want P(both do).',
+      'You know P(a thrower makes a long skip) with independent throws and want P(she makes the first two).',
+      'You know P(two randomly chosen residents from a huge county each own a bicycle) individually and want P(both do).',
     ] },
     { label: 'Conditional probability: P(A and B) / P(B)', why: 'When you are told B has happened and asked about A, restrict to B: divide the joint probability by P(B).', contexts: [
-      'You know P(fan is a season-ticket holder and wears rain gear) and P(wears rain gear) and want P(season-ticket holder | rain gear).',
-      'You know P(guest plays slots and joins the club) and P(joins the club) and want P(plays slots given a club member).',
+      'You know P(guest is a season-pass holder and wears rain gear) and P(wears rain gear) and want P(season-pass holder | rain gear).',
+      'You know P(guest drinks tea and joins the club) and P(joins the club) and want P(drinks tea given a club member).',
       'You know P(student takes AP Stats and has a job) and P(has a job) and want P(AP Stats | has a job).',
       'You know P(it rains and the app predicted rain) and P(the app predicted rain) and want P(rain | prediction).',
     ] },
@@ -741,7 +741,7 @@ const poolBasics = pool({
     'If outcomes are equally likely, P(A) = (number of outcomes in A) / (total number of outcomes).',
   ],
   falses: [
-    'After five losses in a row on a fair slot machine, a win becomes more likely on the next spin.',
+    'After five strap-down landings in a row with a fair sandal, strap-up becomes more likely next.',
     'The law of large numbers means that results balance out in the short run.',
     'A probability of 0.3 means the event will happen exactly 3 times in every 10 trials.',
     'The law of large numbers says the COUNT of heads gets closer to exactly half the flips.',
@@ -750,10 +750,10 @@ const poolBasics = pool({
     'A simulation with 10 trials estimates a probability as well as one with 10,000 trials.',
     'If an outcome has probability 0.5, it must alternate with its opposite.',
     'Long-run relative frequency only applies to coins and dice, not to real-world events.',
-    'A streak of wins means a machine is "hot" and more likely to keep paying.',
+    'A streak of strap-ups means a fair sandal is "hot" and more likely to keep landing that way.',
   ],
   why: {
-    'After five losses in a row on a fair slot machine, a win becomes more likely on the next spin.': 'The gambler\'s fallacy. Independent spins have no memory, so the chance of winning is the same on every spin.',
+    'After five strap-down landings in a row with a fair sandal, strap-up becomes more likely next.': 'The "it is due" mistake. Independent flips have no memory, so the chance of strap-up is the same on every flip.',
     'The law of large numbers says the COUNT of heads gets closer to exactly half the flips.': 'The PROPORTION gets close to 0.5. The count can drift farther from half even as the proportion settles.',
   },
 })
@@ -831,7 +831,7 @@ const poolIndep = pool({
     'Events A and B are independent if knowing one occurred does not change the probability of the other: P(A | B) = P(A).',
     'If A and B are independent, then P(A and B) = P(A)·P(B).',
     'Independence can be checked by comparing P(A | B) with P(A), or P(A and B) with P(A)·P(B).',
-    'Spins of a fair slot machine are independent, so past results do not change the chance on the next spin.',
+    'Flips of a fair sandal are independent, so past results do not change the chance on the next flip.',
     'Events can overlap and still be independent.',
     'When sampling without replacement, draws are approximately independent if the sample is less than 10% of the population.',
     'If A and B are independent, then A and "not B" are also independent.',
@@ -844,14 +844,14 @@ const poolIndep = pool({
     'If P(A | B) is close to P(A) in a sample, the events must be exactly independent in the population.',
     'Draws without replacement are always independent.',
     'If two events both have probability 0.5, they must be independent.',
-    'A slot machine that just paid a jackpot is less likely to pay again on the next spin.',
+    'A fair sandal that just landed strap-up is less likely to land strap-up on the next flip.',
     'Independence means P(A | B) = P(B | A).',
     'If P(A and B) is greater than 0, the events must be independent.',
-    'Football plays are independent identical trials, so every snap has the same success chance.',
+    'A tiring thrower\'s skips are independent identical trials, so every throw has the same chance.',
   ],
   why: {
     'Independent means the same thing as mutually exclusive.': 'Mutually exclusive means they cannot both happen (P(A and B) = 0). Independent means one does not change the other\'s chance. Disjoint events with positive probabilities are always dependent.',
-    'A slot machine that just paid a jackpot is less likely to pay again on the next spin.': 'Independent spins have no memory; the chance on the next spin is unchanged.',
+    'A fair sandal that just landed strap-up is less likely to land strap-up on the next flip.': 'Independent flips have no memory; the chance on the next flip is unchanged.',
   },
 })
 
@@ -865,8 +865,8 @@ const poolDrv = pool({
     'The expected value does not have to be a value that X can actually take.',
     'The standard deviation of X measures how much the values of X typically vary from the mean μ.',
     'Var(X) = Σ (x − μ)²·P(x), and σ is the square root of the variance.',
-    'For a game, expected net gain = Σ (payout)·P(payout) − cost to play.',
-    'A negative expected net gain means the player loses money on average over many plays.',
+    'For a repair plan, expected net gain = Σ (payment)·P(payment) − price.',
+    'A negative expected net gain means the buyer loses money on average over many purchases.',
     'Two random variables can have the same mean but different standard deviations.',
     'A cumulative probability such as P(X ≤ 2) adds the probabilities of every value up to and including 2.',
   ],
@@ -875,15 +875,15 @@ const poolDrv = pool({
     'If E(X) = 2.4, then X must equal 2.4 on most trials.',
     'The expected value is found by averaging the possible values of X with equal weights.',
     'The standard deviation of X is found by adding up the probabilities.',
-    'A game with a positive payout on some outcomes must have a positive expected value.',
-    'If a game has an expected net gain of −$0.50, every player loses exactly $0.50 each time.',
+    'A plan with a positive payment on some outcomes must have a positive expected net gain.',
+    'If a plan has an expected net gain of −$0.50, every buyer loses exactly $0.50 each time.',
     'The probabilities in a discrete distribution may add to more than 1 if the outcomes overlap.',
     'The variance and the standard deviation are measured in the same units.',
     'A larger expected value always means a larger standard deviation.',
     'P(X < 3) and P(X ≤ 3) are always equal for a discrete random variable.',
   ],
   why: {
-    'The expected value is the outcome most likely to happen on the next trial.': 'E(X) is a long-run average, like RTP on a paytable. It says nothing certain about the next trial, and it may not even be a possible value.',
+    'The expected value is the outcome most likely to happen on the next trial.': 'E(X) is a long-run average over many repetitions. It says nothing certain about the next trial, and it may not even be a possible value.',
     'P(X < 3) and P(X ≤ 3) are always equal for a discrete random variable.': 'For discrete X, they differ by P(X = 3), which is usually positive.',
   },
 })
@@ -906,7 +906,7 @@ const poolBinom = pool({
   falses: [
     'A binomial random variable can take any value in an interval, like 2.37.',
     'For a binomial random variable, σ = np(1 − p).',
-    'A binomial model fits drawing 10 cards without replacement from one 52-card deck.',
+    'A binomial model fits drawing 10 tiles without replacement from one bag of 52 tiles.',
     'A binomial random variable can take values greater than n.',
     'The mean of a binomial random variable is n(1 − p).',
     'P(X = k) for a binomial random variable is p^k·(1 − p)^(n − k), with no other factor.',
@@ -925,7 +925,7 @@ const poolBinom = pool({
 export default {
   unitId: 'stats-2',
   generators: [
-    additionRule, tableCond, tableOr, independence, bayes, expected, sdDiscrete, paytable,
+    additionRule, tableCond, tableOr, independence, bayes, expected, sdDiscrete, planNet,
     binExact, binCum, binMeanSd, atLeastOne, simulation,
     binomialCheck, ruleChoice,
     poolBasics, poolRules, poolCond, poolIndep, poolDrv, poolBinom,

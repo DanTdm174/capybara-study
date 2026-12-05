@@ -50,16 +50,16 @@ function Setup({ save, courses, courseId, setCourseId, list, start }) {
   return (
     <div className="grid gap-4">
       <Box tone="nes-red">
-        <Title color="#e8604c">🚩 RED ZONE RUSH</Title>
-        <p className="prose-study mt-2">Free response, on the clock. Each drive is one multi-part question, the kind a written exam asks: write your answers, then score them against the rubric. Every rubric point drives the ball toward the end zone. Earn 80% for a <b>touchdown</b>, 50% for a <b>field goal</b>.</p>
+        <Title color="#e8604c">✍️ THE LONG SOAK</Title>
+        <p className="prose-study mt-2">Written answers, at an easy pace. Each soak is one multi-part question, the kind a written exam asks: write your answers, then score them against the rubric. Every point moves you across the stepping stones. 80% fills the <b>basket</b>; 50% half-fills it.</p>
         <p className="term mt-2 text-lg text-white/60">
-          {WORLD.currency.icon}{FRQ_POINT_CHIPS} per point · +{FRQ_BONUS.td} touchdown · +{FRQ_BONUS.fg} field goal · +{FRQ_CLOCK_BONUS} for beating the clock. You score your own writing, so be the strict grader: that's where the practice is.
+          {WORLD.currency.icon}{FRQ_POINT_CHIPS} per point · +{FRQ_BONUS.td} full basket · +{FRQ_BONUS.fg} half basket · +{FRQ_CLOCK_BONUS} for finishing on the timer. You score your own writing, so be the strict grader: that's where the practice is.
         </p>
         <div className="mt-3"><CoursePicker value={courseId} onChange={setCourseId} courses={courses} /></div>
-        <button className="btn btn-lg btn-red mt-3 w-full" onClick={() => start()}>🏈 START A RANDOM DRIVE</button>
+        <button className="btn btn-lg btn-red mt-3 w-full" onClick={() => start()}>✍️ START A RANDOM SOAK</button>
       </Box>
       <Box>
-        <Title className="text-[11px]">OR PICK THE PLAY</Title>
+        <Title className="text-[11px]">OR PICK ONE</Title>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {list.map((t) => {
             const u = UNIT_BY_ID[t.unitId]
@@ -68,12 +68,12 @@ function Setup({ save, courses, courseId, setCourseId, list, start }) {
               <button key={t.id} className="flex flex-col items-start gap-1 bg-ink p-3 text-left hover:brightness-125" style={{ boxShadow: `0 0 0 2px ${u.color}` }} onClick={() => start(t.id)}>
                 <UnitTag unitId={u.id} className="pixel text-[8px]" suffix={` · ${t.minutes} MIN`} />
                 <span className="term text-xl leading-tight">{t.title}</span>
-                <span className={`term text-base ${best >= 0.8 ? 'text-gold' : 'text-white/50'}`}>{best != null ? `Best: ${Math.round(best * 100)}%${best >= 0.8 ? ' · TD' : ''}` : 'Not run yet'}</span>
+                <span className={`term text-base ${best >= 0.8 ? 'text-gold' : 'text-white/50'}`}>{best != null ? `Best: ${Math.round(best * 100)}%${best >= 0.8 ? ' · 🧺' : ''}` : 'Not tried yet'}</span>
               </button>
             )
           })}
         </div>
-        <p className="term mt-3 text-base text-white/50">Numbers are generated fresh each drive, so you can run the same play many times. Data are illustrative.</p>
+        <p className="term mt-3 text-base text-white/50">Numbers are generated fresh each time, so you can practice the same question often. Data are illustrative.</p>
       </Box>
     </div>
   )
@@ -123,7 +123,7 @@ export function Drive({ drive, setDrive, save, setSave, onNew, openStudy }) {
           </div>
           <div className="text-right">
             <div className={`pixel text-lg ${left < 0 ? 'text-rust' : left < 120000 && !submitted ? 'blink text-gold' : 'text-white'}`}>⏱ {left >= 0 ? fmtClock(left) : `+${fmtClock(-left)}`}</div>
-            <div className="term text-base text-white/50">{submitted ? (left >= 0 ? 'beat the clock' : 'over time') : `${q.minutes}:00 drive clock`}</div>
+            <div className="term text-base text-white/50">{submitted ? (left >= 0 ? 'within the timer' : 'past the timer') : `${q.minutes}:00 soak timer`}</div>
           </div>
         </div>
         <Field frac={submitted ? frac : 0} result={drive.result} />
@@ -189,7 +189,7 @@ export function Drive({ drive, setDrive, save, setSave, onNew, openStudy }) {
 
       {!submitted && (
         <Box className="text-center">
-          <button className="btn btn-lg btn-red" onClick={submit}>🏁 SUBMIT THE DRIVE</button>
+          <button className="btn btn-lg btn-red" onClick={submit}>🏁 SUBMIT</button>
           <p className="term mt-2 text-lg text-white/50">The rubric and model answers appear after you submit. Stuck? Submit anyway: reading the rubric is how you learn the scoring.</p>
         </Box>
       )}
@@ -203,22 +203,19 @@ export function Drive({ drive, setDrive, save, setSave, onNew, openStudy }) {
   )
 }
 
-/** The last 20 yards: the ball moves toward the goal line as points come in. */
+/** Stepping stones across the pond: they light up as points come in. 80% reaches the far bank. */
 function Field({ frac, result }) {
-  const yards = Math.round(20 * (1 - Math.min(1, frac / 0.8))) // 80% of the points = goal line
-  const pos = Math.min(100, (frac / 0.8) * 100)
+  const STONES = 8
+  const lit = Math.floor(Math.min(1, frac / 0.8) * STONES + 1e-9)
   return (
     <div className="mt-3">
-      <div className="relative h-10 overflow-hidden" style={{ background: 'repeating-linear-gradient(90deg, #27521f 0 10%, #2c5e23 10% 20%)', boxShadow: '0 0 0 3px #f3ead7' }}>
-        <div className="absolute inset-y-0 right-0 flex w-[14%] items-center justify-center bg-[#17302c]" style={{ boxShadow: 'inset 3px 0 0 #f3ead7' }}>
-          <span className="pixel text-[7px] text-gold">END ZONE</span>
-        </div>
-        {[0, 25, 50, 75].map((x) => <span key={x} className="pixel absolute top-1 text-[7px] text-white/50" style={{ left: `${x * 0.86}%` }}>{20 - x / 5}</span>)}
-        <span className="absolute top-3 text-xl transition-[left] duration-700" style={{ left: `calc(${pos * 0.86}% - 4px)` }}>🏈</span>
+      <div className="flex h-10 items-center gap-1 px-2" style={{ background: '#1f4f55', boxShadow: '0 0 0 3px #f3ead7' }}>
+        {Array.from({ length: STONES }, (_, i) => <span key={i} className="h-4 flex-1 rounded-full transition-colors duration-700" style={{ background: i < lit ? '#f6c945' : '#8f8474' }} />)}
+        <span className="text-xl">{WORLD.results.full.icon}</span>
       </div>
-      <div className="term mt-1 flex justify-between text-base text-white/60">
-        <span>{result ? result.drive.label : yards > 0 ? `Ball on the ${yards}` : 'Goal line!'}</span>
-        <span>80% = touchdown · 50% = field goal</span>
+      <div className="term mt-1 flex justify-between gap-2 text-base text-white/60">
+        <span>{result ? result.drive.label : lit < STONES ? `${lit} of ${STONES} stones` : 'Across the pond!'}</span>
+        <span>80% = full basket · 50% = half</span>
       </div>
     </div>
   )
@@ -228,12 +225,12 @@ function Result({ drive, possible, onNew, openStudy, q }) {
   const r = drive.result
   return (
     <Box tone={r.drive.kind === 'td' ? 'nes-gold' : r.drive.kind === 'fg' ? 'nes-green' : 'nes-red'} className="pop text-center">
-      <div className={`pixel text-xl ${r.drive.kind === 'downs' ? 'text-rust' : 'text-gold'}`}>{r.drive.kind === 'td' ? '🏈 TOUCHDOWN!' : r.drive.kind === 'fg' ? '🥅 FIELD GOAL' : 'TURNOVER ON DOWNS'}</div>
-      <p className="term mt-2 text-xl">{r.earned}/{possible} rubric points · +{r.chips} {WORLD.currency.icon}{r.onTime ? ' (includes the beat-the-clock bonus)' : ''}</p>
-      <p className="term text-lg text-white/60">{r.drive.kind === 'downs' ? 'Read the model answers below, then run this play again: the numbers will change, the scoring will not.' : 'Rubric language is the exam’s language. The phrases you ticked are the ones graders look for.'}</p>
+      <div className={`pixel text-xl ${r.drive.kind === 'downs' ? 'text-rust' : 'text-gold'}`}>{r.drive.kind === 'td' ? `${WORLD.results.full.icon} ` : r.drive.kind === 'fg' ? `${WORLD.results.half.icon} ` : `${WORLD.results.steep.icon} `}{r.drive.label}</div>
+      <p className="term mt-2 text-xl">{r.earned}/{possible} rubric points · +{r.chips} {WORLD.currency.icon}{r.onTime ? ' (includes the timer bonus)' : ''}</p>
+      <p className="term text-lg text-white/60">{r.drive.kind === 'downs' ? 'Read the model answers below, then try it again: the numbers will change, the scoring will not.' : 'Rubric language is the exam’s language. The phrases you ticked are the ones graders look for.'}</p>
       <div className="mt-3 flex flex-wrap justify-center gap-2">
-        <button className="btn btn-red" onClick={onNew}>🚩 NEXT DRIVE</button>
-        <button className="btn btn-dark" onClick={() => openStudy(q.unitId, q.concept)}>📖 STUDY {q.title.split(' (')[0].toUpperCase()}</button>
+        <button className="btn btn-red" onClick={onNew}>✍️ NEXT ONE</button>
+        <button className="btn btn-dark" onClick={() => openStudy(q.unitId, q.concept)}>📖 READ ABOUT {q.title.split(' (')[0].toUpperCase()}</button>
       </div>
     </Box>
   )

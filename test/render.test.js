@@ -66,7 +66,9 @@ async function renderEverything(label, { courses = [] } = {}) {
     const Comp = (await mod(path))[exportName]
     let text
     try { text = html(h(Comp, { ...ctx, ...props })) } catch (e) { assert.fail(`${label}: ${name} threw while rendering: ${e.stack}`) }
-    assert.ok(text.length > 200, `${label}: ${name} rendered almost nothing`)
+  // React's server renderer does not throw for an error inside <Suspense>: it emits the fallback marker instead
+  assert.ok(!text.includes('<!--$!-->'), `${label}: ${name} failed inside Suspense: ${(text.match(/data-msg="[^"]*"/) || [''])[0]}`)
+  assert.ok(text.length > 200, `${label}: ${name} rendered almost nothing`)
     assert.ok(!/undefined|NaN|\[object Object\]/.test(text.replace(/<[^>]+>/g, ' ')), `${label}: ${name} shows a broken value: ${(text.replace(/<[^>]+>/g, ' ').match(/.{60}(undefined|NaN|\[object Object\]).{60}/) || [''])[0]}`)
     out[name] = text
     return text
@@ -83,6 +85,7 @@ async function renderEverything(label, { courses = [] } = {}) {
   await screen('FilmRoom', '/src/screens/FilmRoom.jsx')
   await screen('Challenge', '/src/screens/Challenge.jsx')
   await screen('Roster', '/src/screens/Roster.jsx')
+  await screen('PalaceWalk', '/src/screens/Playbook.jsx', { back: noop, open: noop }, 'PalaceWalk')
   // every unit: its chapter page, a question card, and a fight in each phase
   for (const unitId of units) {
     await screen(`Playbook ${unitId}`, '/src/screens/Playbook.jsx', { study: { unitId, concept: null, n: 1 } })

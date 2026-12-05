@@ -1,4 +1,4 @@
-// bio-2 — Cell Structure and Function. The Membrane Mimic, The Locker Room.
+// bio-2 — Cell Structure and Function. Rival: Latch the Turtle. Stop: The Sandal Shelf.
 import { factPool, scenario, fmt } from '../core.js'
 
 // build() keys a question as `genId|prompt|correct`, so a factPool can emit at
@@ -20,12 +20,12 @@ const SOLUTES = [
   { name: 'MgCl₂', i: 3 },
 ]
 const SOL_CTX = [
-  'A beaker on the Locker Room bench holds',
+  'A beaker on the Sandal Shelf holds',
   'A sports drink being tested in a lab contains',
   'An AP lab group prepares',
-  'A Puget Sound tide-pool sample is modeled as',
+  'A rocky-shore tide-pool sample is modeled as',
   'A rainy-day dialysis-tubing lab uses',
-  'The Membrane Mimic spits out a puddle of',
+  'Latch the Turtle tips over a flask holding',
 ]
 
 const solutePotential = {
@@ -350,7 +350,7 @@ const transportPool = pool({
     "Channel proteins can move solutes against their concentration gradient.": "False: channels only let solutes flow down their gradient. Moving against it needs a pump and energy.",
     "Phagocytosis is a type of exocytosis.": "False: phagocytosis (\"cell eating\") is a type of endocytosis that brings particles in.",
     "Passive transport always requires a transport protein.": "False: simple diffusion is passive and uses no protein; only facilitated diffusion uses one.",
-    'Facilitated diffusion requires ATP because a protein is involved.': 'False: the protein only provides a path. Movement is still down the gradient, so no ATP is spent. This is the Mimic\'s "nothing rides free" lie.',
+    'Facilitated diffusion requires ATP because a protein is involved.': 'False: the protein only provides a path. Movement is still down the gradient, so no ATP is spent. This is Latch\'s "nothing rides free" mix-up.',
     'Once concentrations are equal, molecules stop moving across the membrane entirely.': 'False: molecules keep moving in both directions; there is just no NET movement at equilibrium.',
     'Cotransporters hydrolyze ATP directly every time they move a solute.': 'False: cotransport is secondary active transport. It uses a gradient built earlier by an ATP-driven pump, not ATP directly.',
   },
@@ -393,7 +393,7 @@ const waterPotentialPool = pool({
     "Animal cells are healthiest in a hypotonic environment.": "False: animal cells do best in isotonic surroundings; in hypotonic solution water rushes in and they can burst.",
     "Pressure potential is negative in a turgid plant cell.": "False: in a turgid cell the wall pushes back on the contents, so pressure potential is positive.",
     "Water stops crossing the membrane once the solutions are isotonic.": "False: water keeps crossing in both directions; isotonic just means there is no NET movement.",
-    'Water always rushes toward the side with less solute.': 'False: this is the Mimic\'s taunt. Water moves toward MORE solute (lower water potential) when pressure is equal.',
+    'Water always rushes toward the side with less solute.': 'False: this is Latch\'s mix-up. Water moves toward MORE solute (lower water potential) when pressure is equal.',
     '1 M NaCl lowers water potential less than 1 M sucrose does.': 'False: NaCl dissociates into two particles (i = 2), so it lowers solute potential about twice as much as sucrose (i = 1).',
     'Plant cells in distilled water burst just as red blood cells do.': 'False: the cell wall pushes back, building pressure potential until Ψ inside matches Ψ outside, so the cell becomes turgid instead of bursting.',
   },
@@ -444,7 +444,7 @@ const compartPool = pool({
 const organelleScenario = scen({
   id: 'bio2-organelle-id',
   concept: 'organelles',
-  prompt: (ctx) => `In the Locker Room, the Mimic hides one structure behind its teeth. Clue: ${ctx} Which structure is it?`,
+  prompt: (ctx) => `On the Sandal Shelf, Latch tucks one structure inside his shell. Clue: ${ctx} Which structure is it?`,
   answers: [
     {
       label: 'Ribosome',
@@ -460,7 +460,7 @@ const organelleScenario = scen({
       label: 'Rough endoplasmic reticulum',
       contexts: [
         'A pancreatic cell exporting insulin has a huge network of these ribosome-studded membranes.',
-        'Proteins destined for secretion are threaded into its lumen as they are being made.',
+        'Proteins destined for secretion are threaded into its interior as they are being made.',
         'An antibody-secreting B cell greatly expands this organelle.',
         'It is a ribosome-studded membrane system continuous with the nuclear envelope.',
       ],
@@ -484,7 +484,7 @@ const organelleScenario = scen({
         'A mucus-secreting goblet cell has an unusually large stack of these flattened sacs.',
         'It sorts proteins and tags them for delivery to lysosomes or the plasma membrane.',
       ],
-      why: 'The Golgi modifies, sorts, and packages products from the ER: the equipment manager tagging and shipping jerseys. It does not make proteins itself.',
+      why: 'The Golgi modifies, sorts, and packages products from the ER: the wrapping counter labeling and shipping parcels. It does not make proteins itself.',
     },
     {
       label: 'Lysosome',
@@ -494,7 +494,7 @@ const organelleScenario = scen({
         'In Tay-Sachs disease one of its hydrolytic enzymes is missing, so lipids build up inside it.',
         'Its membrane pumps H⁺ inward to keep its interior near pH 5.',
       ],
-      why: 'Lysosomes are membrane-bound bags of hydrolytic enzymes that work at low pH, digesting food particles, invaders, and worn-out parts (the laundry shredder).',
+      why: 'Lysosomes are membrane-bound bags of hydrolytic enzymes that work at low pH, digesting food particles, invaders, and worn-out parts (the bin that eats worn-out sandals).',
     },
     {
       label: 'Mitochondrion',
@@ -524,7 +524,7 @@ const organelleScenario = scen({
         'Its nucleolus assembles ribosomal subunits.',
         'Mature mammalian red blood cells lack it, so they cannot make new mRNA.',
       ],
-      why: 'The nucleus stores the DNA and is the site of transcription and ribosome subunit assembly (the head coach\'s office holding the master playbook).',
+      why: 'The nucleus stores the DNA and is the site of transcription and ribosome subunit assembly (the head attendant\'s ledger room holding the master list).',
     },
     {
       label: 'Central vacuole',
@@ -542,7 +542,7 @@ const organelleScenario = scen({
 const transportScenario = scen({
   id: 'bio2-transport-type',
   concept: 'membrane-transport',
-  prompt: (ctx) => `At the velvet rope: ${ctx} Which type of transport is this?`,
+  prompt: (ctx) => `At the sliding door: ${ctx} Which type of transport is this?`,
   answers: [
     {
       label: 'Simple diffusion',
@@ -610,7 +610,7 @@ const transportScenario = scen({
 const tonicityScenario = scen({
   id: 'bio2-tonicity-outcome',
   concept: 'tonicity-water-potential',
-  prompt: (ctx) => `The Mimic runs a Hypertonic Squeeze test: ${ctx} What is the most likely result?`,
+  prompt: (ctx) => `Latch runs a bathhouse osmosis test: ${ctx} What is the most likely result?`,
   answers: [
     {
       label: 'The cell swells and bursts (lysis)',

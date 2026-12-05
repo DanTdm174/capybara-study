@@ -1,7 +1,7 @@
-// bio-2 — Cell Structure and Function. Boss: The Membrane Mimic. Locus: The Locker Room.
+// bio-2: Cell Structure and Function. Rival: Latch the Turtle. Stop: The Sandal Shelf, in the lantern-lit evening.
 export default {
   unitId: 'bio-2',
-  hook: 'SHOULDER THROUGH THE DOUBLE DOORS. The Locker Room looks normal: coach\'s office, battery chargers, laundry shredder. But one locker has teeth, and it only opens for visitors it was built to let through.',
+  hook: 'SLIP IN BY LANTERN LIGHT TO THE SANDAL SHELF. Ledger room, humming kettles, wrapping counter, sandal bin: every corner has a job. Latch the Turtle would let anything through the sliding door, but a real membrane is selectively permeable.',
   bigIdea: 'A cell is a set of membrane-bounded compartments whose structures fit their jobs, and its selectively permeable membrane, together with its surface-area-to-volume ratio, controls what moves in and out and how fast.',
   concepts: [
     {
@@ -15,13 +15,13 @@ export default {
         ['lysosome', 'membrane sac of hydrolytic enzymes that work at low pH'],
         ['cristae / thylakoids', 'folded membranes that raise surface area in mitochondria / chloroplasts'],
       ],
-      casino: {
-        analogy: 'Read the cell like the casino\'s org chart. The nucleus is the vault holding the master program, ribosomes are the floor dealers who actually make product, the rough ER is the cage where chips bound for other tables get counted out, the Golgi is the shipping desk that labels and routes them, lysosomes are the shredder, and mitochondria are the power plant. A table that pays out a lot (a secretory cell) needs a big cage and shipping desk.',
-        breaks: 'Breaks: casino departments are run by people making choices, but organelles do their jobs through protein shapes and chemical gradients, and a cell can grow or shrink an organelle as conditions change.',
+      valley: {
+        analogy: 'A bathhouse works like a cell: the ledger room holds the master list (nucleus), a studded workbench builds goods for shipping (rough ER), the wrapping counter modifies, labels and sends parcels (Golgi), kettles supply usable energy (mitochondria) and a bin digests worn-out sandals (lysosome). A bathhouse that ships many parcels, like a secretory cell, needs a large workbench and counter.',
+        breaks: 'Bathhouse staff decide what to do and can trade jobs. Organelles work through protein structure and chemistry, and the kettles only picture the job of mitochondria, which transfer energy from food into ATP.',
       },
-      hawks: {
-        analogy: 'The team facility: the head coach\'s office guards the master playbook (nucleus), the equipment staff tag and ship gear (Golgi), the battery chargers keep everything powered (mitochondria), and the laundry shredder destroys worn-out gear (lysosome). Each room\'s layout fits its job.',
-        breaks: 'Breaks: staff can cover for each other, but organelles cannot swap jobs, and a prokaryote is a facility with no internal walls at all that still gets the work done.',
+      everyday: {
+        analogy: 'A restaurant kitchen has a locked recipe binder (nucleus), cooks assembling dishes (ribosomes), a packing station that labels takeout orders (Golgi) and a garbage disposal (lysosome). Each area’s layout suits its job.',
+        breaks: 'Cooks can cover for one another, but organelles cannot swap jobs. A prokaryote is like a one-room kitchen with no inner walls that still has ribosomes and DNA and gets the work done.',
       },
       table: {
         caption: 'Organelle job board',
@@ -39,7 +39,7 @@ export default {
         ],
       },
       mnemonic: 'The export route is "Real Gamers Visit Many Exits": Ribosome (on rough ER) → Golgi → Vesicle → Membrane → Exocytosis.',
-      palace: 'In the Locker Room, a runner carries a freshly printed jersey from the ribosome-studded sewing table (rough ER) to the equipment manager, who stamps a sugar logo on it (Golgi) and stuffs it in a bubble mailer (vesicle) that pops out the door (exocytosis). The laundry shredder (lysosome) grinds old pads in a puddle of acid.',
+      palace: 'On the Sandal Shelf in the lantern-lit evening, a freshly stitched sandal leaves the pebble-studded workbench (rough ER), reaches the wrapping counter where it gets a sticky sugar tag (Golgi), is bundled into a little cloth pouch (vesicle) and pops out the sliding door (exocytosis). Nearby the bin (lysosome) gurgles as it dissolves old sandals in sour water.',
       apply: [
         'When a question describes a cell\'s job (secretes enzymes, detoxifies, burns lots of ATP), predict which organelle would be abundant.',
         'Trace a secreted protein in order: rough ER → Golgi → vesicle → plasma membrane.',
@@ -63,7 +63,7 @@ export default {
         ['microvilli', 'tiny membrane projections that increase surface area (e.g., intestinal cells)'],
       ],
       table: {
-        caption: 'SA:V paytable',
+        caption: 'SA:V formulas',
         cols: ['Shape', 'Surface area', 'Volume', 'SA:V'],
         rows: [
           ['Cube, side s', '6s²', 's³', '6/s'],
@@ -71,16 +71,16 @@ export default {
           ['Sphere, diameter d', 'πd²', '(1/6)πd³', '6/d'],
         ],
       },
-      casino: {
-        analogy: 'Think of the cashier windows as surface area and the crowd on the floor as volume. Say you double the size of the casino: the floor holds eight times as many players, but the wall has room for only four times as many windows, so each window serves twice as many people. The payout per player falls; that is a falling SA:V.',
-        breaks: 'Breaks: a casino can just add more windows on purpose, but a cell is stuck with geometry unless it changes shape (folds, flattening, microvilli) or divides.',
+      valley: {
+        analogy: 'Think of the rim of a pool as surface area and the water inside as volume. Say you double a cube-shaped tub in every direction: it holds eight times the water but has only four times the surface, so each bit of water gets half as much surface to exchange through and SA:V falls.',
+        breaks: 'A tub’s keeper can add a pipe or stir the water. A cell is stuck with geometry and diffusion unless it changes shape (folds, flattening, microvilli) or divides.',
       },
-      hawks: {
-        analogy: 'Lumen Field\'s gates are the surface area and the crowd is the volume. Say you built a stadium twice as wide in every direction: eight times the fans, only four times the gate frontage, so the line to get in and out gets much worse.',
-        breaks: 'Breaks: fans line up and wait their turn, but molecules diffuse randomly, and diffusion over long distances inside a big cell is slow, which is a second reason cells stay small.',
+      everyday: {
+        analogy: 'Small potato chunks cook through faster than one whole potato, because they expose more surface for each bit of inside. Surface is the exchange boundary, volume is what has to be supplied, and smaller pieces have a higher SA:V.',
+        breaks: 'Cooking is mostly heat moving inward. A living cell must also get nutrients in and wastes out, and its membrane controls which molecules cross.',
       },
       mnemonic: '"Square the Skin, Cube the Crowd": surface scales with length², volume with length³, so bigger means less skin per crowd.',
-      palace: 'In the Locker Room, a tiny ice cube and a giant ice block sit in a puddle: the tiny cube is all sweaty dripping surface, while the giant block\'s middle stays bone-dry and frozen, starved of contact.',
+      palace: 'On the Sandal Shelf under the evening lanterns, a tiny doll-sized sandal is already dry and crackly, all surface for its size, while an enormous bear-sized sandal squelches, its middle still cold and soggy because it has so little surface for its volume.',
       apply: [
         'Write SA and V separately, then divide; do not shortcut until you know the formulas cold.',
         'When comparing two cells, the ratio of SA:V values equals the inverse ratio of their lengths (larger/smaller).',
@@ -104,16 +104,16 @@ export default {
         ['selective permeability', 'some substances cross easily, others need help or cannot cross'],
         ['glycoprotein', 'protein with a carbohydrate chain, used in cell recognition'],
       ],
-      casino: {
-        analogy: 'Read the bilayer like a door policy posted at the velvet rope. Small, nonpolar guests (O₂, CO₂) walk straight in; water slips in slowly; ions and big polar guests are turned away unless a protein door is open for them. The membrane\'s "paytable" is set by its oily middle, not by who is on a list.',
-        breaks: 'Breaks: a bouncer checks IDs, but a membrane cannot recognize a molecule; only its size, polarity, and charge decide whether it crosses the lipid core.',
+      valley: {
+        analogy: 'The sliding door is two layers of slippers set heel to heel: the toes face the watery outside and inside like hydrophilic phosphate heads, and the heels meet in the middle like hydrophobic tails. Latch’s little gates set into the door are transport proteins that can drift sideways within it.',
+        breaks: 'A door is solid and stays where it was built. Phospholipids and many proteins move sideways constantly, the bilayer assembles itself in water, and no doorkeeper judges which molecule may cross.',
       },
-      hawks: {
-        analogy: 'Two layers of shoulder pads facing back to back: the hard outer shells (heads) face out on both sides, and the soft padding (tails) is squeezed in the middle. Players (proteins) are embedded in the line and can shuffle sideways, but they stay in it.',
-        breaks: 'Breaks: shoulder pads are fixed gear, but phospholipids constantly move sideways and the membrane self-assembles in water because of hydrophobic tails, not stitching.',
+      everyday: {
+        analogy: 'A sandwich has bread on both outer faces and an oily filling in the middle, like hydrophilic heads facing water and hydrophobic tails tucked inside. Toothpicks pushed all the way through are integral proteins, and seeds resting on the bread are peripheral proteins.',
+        breaks: 'A sandwich is rigid and its parts stay put. A membrane is fluid, with lipids and proteins moving, and its core selects by size, polarity and charge.',
       },
       mnemonic: '"Small and Nonpolar Slips Past; Charged or Chunky Needs a Channel."',
-      palace: 'The Locker Room door is two sets of shoulder pads strapped back to back, with sugary name tags (glycoproteins) on the outside and a cholesterol shim jammed between them; an O₂ balloon floats right through the padding while a charged Na⁺ ball bounces off.',
+      palace: 'The sliding door of the Sandal Shelf is two layers of slippers set heel to heel, with sugary name tags (glycoproteins) on the outside and a cork wedge of cholesterol jammed between them; in the lantern light an O₂ bubble drifts right through the felt while a charged Na⁺ salt pebble bounces off.',
       apply: [
         'For any molecule, ask: Is it small? Is it nonpolar? Is it charged? Then predict whether it crosses the bilayer directly.',
         'For fluidity questions, link unsaturated tails or cholesterol at low temperature to more fluidity, and saturated tails to less.',
@@ -138,7 +138,7 @@ export default {
         ['endocytosis / exocytosis', 'vesicle-based bulk transport into / out of the cell'],
       ],
       table: {
-        caption: 'Transport paytable: who pays the energy?',
+        caption: 'Transport types: which ones cost energy?',
         cols: ['Type', 'Direction', 'Protein?', 'Energy'],
         rows: [
           ['Simple diffusion', 'Down gradient', 'No', 'None'],
@@ -148,16 +148,16 @@ export default {
           ['Endo-/exocytosis', 'In / out in vesicles', 'Vesicle machinery', 'Yes'],
         ],
       },
-      casino: {
-        analogy: 'Read transport like a fee schedule. Going with the flow of the crowd is free: walk in (simple diffusion) or through a host-opened door (facilitated). Going against the crowd costs the house energy, either paid on the spot (ATP pump) or paid earlier by building a crowd somewhere else and letting it push a second guest through (cotransport). Bulk entry in a shuttle bus (vesicle) always has a fee.',
-        breaks: 'Breaks: a fee schedule is set by managers, but whether transport costs energy is decided purely by the direction of the gradient, and a protein door does not by itself mean a fee.',
+      valley: {
+        analogy: 'Drifting with the stream is free: straight through the reeds (simple diffusion) or through a gap held by a gate (facilitated diffusion). Paddling against the current takes energy, either spent on the spot by an ATP-driven pump or borrowed from water already pushed uphill that carries a second passenger as it flows back (cotransport).',
+        breaks: 'A stream flows downhill because of height and carries everything one way. In cells each solute follows its own concentration (and, for ions, electrical) gradient, with molecules moving randomly both ways.',
       },
-      hawks: {
-        analogy: 'Fans leaving after a win flood down the ramps for free (down the gradient). A security guard opening a gate (channel) still costs nothing; the fans just pour through. Pushing a cart of gear UP the ramps against the crowd is active transport, and a team bus (vesicle) carries big loads in or out.',
-        breaks: 'Breaks: fans choose to leave, but molecules move by random motion, and net movement down a gradient is just a statistical result of more molecules being on one side.',
+      everyday: {
+        analogy: 'Students spilling out of a packed bus move to the roomy sidewalk with no push needed, like diffusion, and an open second door (a channel) just speeds it up. Forcing your way back into the packed bus is active transport, and a van carrying a big load is bulk transport in a vesicle.',
+        breaks: 'People choose where to go. Molecules move randomly, and net movement down a gradient is the statistical result of more of them starting on one side.',
       },
       mnemonic: '"Down is Free, Up costs a Fee." Plus: "ENDO = ENter, EXO = EXit."',
-      palace: 'At the Locker Room door, a turnstile pump eats an ATP coin to throw three salty Na⁺ fans out and pull two K⁺ fans in, while a sucrose fan rides piggyback on an H⁺ fan rushing back inside.',
+      palace: 'In the Sandal Shelf’s sliding door, a little revolving gate eats a warm coin of ATP to push three salty Na⁺ ducklings out and bring two K⁺ ducklings in, while under the lanterns a sucrose duckling rides piggyback on an H⁺ duckling rushing back inside.',
       apply: [
         'First decide the direction relative to the gradient; down = passive, against = active.',
         'Then decide the path: bilayer (simple), protein (facilitated or pump), vesicle (bulk).',
@@ -184,7 +184,7 @@ export default {
         ['turgor', 'pressure of the cell contents against the wall'],
       ],
       table: {
-        caption: 'Water potential paytable',
+        caption: 'Water potential outcomes',
         cols: ['Situation', 'Animal cell', 'Plant cell'],
         rows: [
           ['Hypotonic outside (higher Ψ)', 'Water in; may lyse', 'Water in; turgid (healthy)'],
@@ -193,16 +193,16 @@ export default {
           ['Formula', 'Ψ = Ψs + Ψp', 'Ψs = −iCRT, T in K'],
         ],
       },
-      casino: {
-        analogy: 'Water potential is a payout meter: water always flows from the machine showing the higher number to the one showing the lower. Solute is a debit that drags the meter negative (more debit for salts, since i counts the particles); pressure is a credit that pushes it back up. Say a cell shows −0.3 MPa and the beaker shows −0.8: water flows to the beaker.',
-        breaks: 'Breaks: a payout meter is just a display, but Ψ is real free energy of water; and water molecules do not "choose" the better machine, the net flow is the sum of random movements.',
+      valley: {
+        analogy: 'Picture water potential (Ψ) as the height of a spring pool: net water flow goes from higher Ψ to lower Ψ. Adding solute lowers the level (Ψs is negative) and pressure raises it (Ψp), so say a cell at −0.3 MPa sits in a solution at −0.8 MPa: water moves out of the cell.',
+        breaks: 'Pool height is only a picture. Ψ measures the free energy of water per volume, and water molecules move randomly in both directions; only the net movement goes from high to low.',
       },
-      hawks: {
-        analogy: 'Fans flow from the loose, roomy sections (high Ψ) toward the packed sections (low Ψ) to even things out. A plant cell wall is a section with a hard fence: as fans pack in, the fence pushes back (pressure potential) until the flow stops, so the section gets tight but never bursts.',
-        breaks: 'Breaks: fans move to themselves, but in osmosis it is the WATER that moves toward the solute-crowded side; the solutes stay put if they cannot cross.',
+      everyday: {
+        analogy: 'Salt sliced cucumber and beads of water appear: the salty surface has more solute and a lower water potential, so water leaves the cells by osmosis. Drop limp lettuce in fresh water and it crisps as water enters and the cell walls push back (turgor).',
+        breaks: 'Heavy salting also damages the cucumber’s tissue. Osmosis proper is net water movement across a selectively permeable membrane, and the solutes that cannot cross stay where they are.',
       },
       mnemonic: '"Water Walks Downhill: High Ψ to Low Ψ." For the formula, "I Can Really Tell" = −i·C·R·T, and T is always in Kelvin ("K for Keep it absolute").',
-      palace: 'The Mimic squeezes a salty sponge until a red blood cell beside it shrivels like a raisin, while across the room a lettuce leaf in a cooler of fresh water stands rock-hard against its cell-wall crate and refuses to burst.',
+      palace: 'On the Sandal Shelf in the lantern-lit evening, Latch squeezes a salty sponge until a red blood cell beside it shrivels like a dried plum, while a lettuce leaf in a tub of fresh water stands squeaky-firm against its cell-wall basket and refuses to burst.',
       apply: [
         'Write Ψ = Ψs + Ψp for both sides, compute, then apply "high to low".',
         'For Ψs = −iCRT, convert °C to K (+273), use i = 1 for sucrose or glucose and i = 2 for NaCl, and keep the negative sign.',
@@ -226,16 +226,16 @@ export default {
         ['circular DNA', 'bacteria-like genome inside mitochondria and chloroplasts'],
         ['binary fission', 'prokaryote-style division also used by mitochondria and chloroplasts'],
       ],
-      casino: {
-        analogy: 'A casino puts the cage, the kitchen, and the poker room in separate rooms so each runs under its own rules. Endosymbiosis is like a casino that bought out a smaller casino and kept running it as a department: it still has its own old ledger (circular DNA) and its own dealers (bacterial-type ribosomes), and its building still has two walls (double membrane).',
-        breaks: 'Breaks: an acquisition is a planned deal, but endosymbiosis was an unplanned evolutionary event, and the acquired partner gradually handed most of its genes over to the host nucleus.',
+      valley: {
+        analogy: 'The bathhouse keeps the soaking room, the kitchen and the ledger room apart so each can run under its own conditions (compartmentalization). Endosymbiosis is like a tiny tea stall that ended up inside the bathhouse and kept running: it still has its own looped recipe cord (circular DNA), its own small kettles (bacteria-like ribosomes) and two curtains around it (double membrane).',
+        breaks: 'A stall owner would agree to move in. Endosymbiosis was an unplanned evolutionary event over many generations, and many of the partner’s genes later moved to the host nucleus.',
       },
-      hawks: {
-        analogy: 'A stadium separates the locker room, the press box, and the concession kitchen so heat, noise, and food prep do not interfere. The mitochondria are like a former rival team that was absorbed into the franchise and still wears its old practice gear: its own playbook pages (circular DNA) and its own coaching staff (ribosomes).',
-        breaks: 'Breaks: a team merger happens in one off-season, but endosymbiosis took vast evolutionary time, and the absorbed partner can no longer survive on its own.',
+      everyday: {
+        analogy: 'A home puts the freezer, the oven and the washing machine in separate spaces so cold, heat and soap do not interfere. Mitochondria and chloroplasts are like a once-independent lodger who became part of the household but kept some personal notes (their own DNA).',
+        breaks: 'A lodger can move out again. Today’s mitochondria and chloroplasts cannot live independently, because many genes they need are now in the nucleus.',
       },
       mnemonic: '"DRDB": Double membrane, Ring (circular) DNA, Divides by binary fission, Bacterial-type ribosomes. Four kinds of evidence for endosymbiosis.',
-      palace: 'In the Locker Room, the battery chargers (mitochondria) wear two layers of plastic casing, carry their own little looped cable of DNA, and every so often one splits in half on its own, as if it used to be a separate creature.',
+      palace: 'Under the evening lanterns of the Sandal Shelf, the humming kettles (mitochondria) wear two layers of copper, each carries its own little looped cord of DNA, and every so often one pinches and splits in two with a ping, as if it used to be a separate creature.',
       apply: [
         'For endosymbiosis evidence, list a specific feature and compare it to bacteria (circular DNA, ribosome type, double membrane, binary fission).',
         'When asked why compartments help, name a specific incompatibility (acidic hydrolytic enzymes vs the cytosol) or concentration benefit.',
@@ -251,10 +251,10 @@ export default {
   ],
   strategy: {
     memorize: [
-      'Walk the Locker Room in a fixed loop: door (membrane) → coach\'s office (nucleus) → sewing table (rough ER) → equipment desk (Golgi) → shredder (lysosome) → chargers (mitochondria) → the mimic locker (transport).',
+      'Walk the Sandal Shelf in a fixed loop: sliding door (membrane) → ledger room (nucleus) → studded workbench (rough ER) → wrapping counter (Golgi) → sandal bin (lysosome) → kettles (mitochondria) → Latch’s gates (transport).',
       'Make an organelle grid (job, membrane count, found in prokaryote?, found in plant/animal) and fill it from memory every few days.',
-      'Drill the transport fee schedule: "Down is free, up costs a fee" until you can sort any example in two seconds.',
-      'Correct each Mimic taunt out loud: bigger cells exchange SLOWER per volume; water moves toward MORE solute; facilitated diffusion is FREE.',
+      'Drill the transport rule: "Down is free, up costs a fee" until you can sort any example in two seconds.',
+      'Say each correction to Latch’s claims out loud: bigger cells exchange SLOWER per volume; water moves toward MORE solute; facilitated diffusion is FREE.',
       'Spaced practice on −iCRT and Ψ = Ψs + Ψp: three short sets this week, then once a week.',
     ],
     apply: [

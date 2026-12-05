@@ -186,7 +186,7 @@ test('wildcards: answering marks seen; only unsigned + correct can trigger scout
 test('wildcards: signing pays once, sets the first buddy, and matches the box stage', () => {
   let s = newSave()
   s = recordAnswer(s, wq, true, 0) // box 2
-  s = recordAnswer(s, wq, true, 0) // box 3 -> STARTER
+  s = recordAnswer(s, wq, true, 0) // box 3 -> REGULAR
   const signed = signWildcard(s, WK, 5)
   assert.equal(signed.chips, s.chips + SIGN_BONUS)
   assert.equal(signed.wildcards.signed[WK].stage, 2)

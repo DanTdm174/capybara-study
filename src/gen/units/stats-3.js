@@ -1,5 +1,5 @@
 // AP Statistics (2026–27 framework) Unit 3: Inference for Categorical Data: Proportions.
-// Arena: The Hawks Nest. Boss: The P-Hat Phantom.
+// Stop: The Footbath. Rival: Old Hoot the Owl.
 // Every numeric distractor comes from a named mistake (see comments).
 import { factPool, scenario, fmt, round, normCdf, zStar } from '../core.js'
 
@@ -12,41 +12,41 @@ const pool = (o) => ({ ...factPool({ ...o, why: { ...(WHY[o.id] || {}), ...(o.wh
 const scen = (o) => ({ ...scenario(o), space: o.answers.reduce((s, a) => s + a.contexts.length, 0) })
 
 // ---------------------------------------------------------------------------
-// Contexts (illustrative; no real team statistics)
+// Contexts (illustrative; every setting and number is invented)
 // ---------------------------------------------------------------------------
 const CTX = [
-  { pop: 'Lumen Field season-ticket holders', who: 'season-ticket holders', trait: 'own a 12 flag', rel: 'who', people: true },
-  { pop: 'Seattle ferry commuters', who: 'ferry commuters', trait: 'carry an umbrella on game day', rel: 'who', people: true },
-  { pop: 'spins on the Emerald Reel slot', who: 'spins', trait: 'trigger the bonus round', rel: 'that' },
-  { pop: 'blackjack hands dealt at the Rain City table', who: 'hands', trait: 'end in a dealer bust', rel: 'that' },
-  { pop: 'Seahawks fans in Washington', who: 'Seahawks fans', trait: 'say they watch every game live', rel: 'who', people: true },
-  { pop: 'Pike Place Market visitors', who: 'visitors', trait: 'buy a coffee', rel: 'who', people: true },
-  { pop: 'game-day light-rail riders', who: 'riders', trait: 'wear team colors', rel: 'who', people: true },
-  { pop: 'casino loyalty-club members', who: 'members', trait: 'play keno at least once a month', rel: 'who', people: true },
-  { pop: 'Seattle-area high school seniors', who: 'seniors', trait: 'plan to attend a home game this season', rel: 'who', people: true },
-  { pop: 'scratch tickets sold at the casino kiosk', who: 'tickets', trait: 'are winners', rel: 'that' },
-  { pop: 'tailgaters in the stadium lots', who: 'tailgaters', trait: 'grill salmon', rel: 'who', people: true },
-  { pop: 'video-poker hands at the Sound Lounge', who: 'hands', trait: 'are dealt a pair or better', rel: 'that' },
-  { pop: 'Seattle residents', who: 'residents', trait: 'own a Blue Friday shirt', rel: 'who', people: true },
-  { pop: 'roulette players in the Ballard Room', who: 'players', trait: 'bet on red first', rel: 'who', people: true },
-  { pop: 'fans attending home games', who: 'fans', trait: 'arrive more than an hour early', rel: 'who', people: true },
-  { pop: 'Capitol Hill coffee shops', who: 'shops', trait: 'stream the game on a TV', rel: 'that' },
+  { pop: 'season-pass holders at the springs', who: 'season-pass holders', trait: 'own a yuzu towel', rel: 'who', people: true },
+  { pop: 'valley bus commuters', who: 'bus commuters', trait: 'carry an umbrella on market day', rel: 'who', people: true },
+  { pop: 'spins of a board-game spinner', who: 'spins', trait: 'land on STAR', rel: 'that' },
+  { pop: 'stone throws at the Reed Pool', who: 'throws', trait: 'end in a long skip', rel: 'that' },
+  { pop: 'bathing club members in the county', who: 'club members', trait: 'say they soak every week', rel: 'who', people: true },
+  { pop: 'tea porch visitors', who: 'visitors', trait: 'buy a cup of ginger tea', rel: 'who', people: true },
+  { pop: 'market-day bus riders', who: 'riders', trait: 'wear a straw hat', rel: 'who', people: true },
+  { pop: 'library reading-club members', who: 'members', trait: 'visit the library at least once a month', rel: 'who', people: true },
+  { pop: 'county high school seniors', who: 'seniors', trait: 'plan to attend the spring concert this year', rel: 'who', people: true },
+  { pop: 'seeds sold at the seed shed', who: 'seeds', trait: 'sprout within a week', rel: 'that' },
+  { pop: 'picnickers on the county beaches', who: 'picnickers', trait: 'pack steamed buns', rel: 'who', people: true },
+  { pop: 'flips of a wooden bath sandal', who: 'flips', trait: 'land strap-up', rel: 'that' },
+  { pop: 'county residents', who: 'residents', trait: 'own a yellow scarf', rel: 'who', people: true },
+  { pop: 'players in the county board-game league', who: 'players', trait: 'choose the green token first', rel: 'who', people: true },
+  { pop: 'guests at the lantern evenings', who: 'guests', trait: 'arrive more than an hour early', rel: 'who', people: true },
+  { pop: 'tea shops across the region', who: 'shops', trait: 'offer free refills on weekends', rel: 'that' },
 ]
 const PEOPLE = CTX.filter((c) => c.people)
 
 const CTX2 = [
-  { g1: 'season-ticket holders', g2: 'single-game buyers', trait: 'buy a playoff ticket package' },
-  { g1: 'spins on the Emerald Reel', g2: 'spins on the Puget Gold slot', trait: 'trigger a bonus round' },
-  { g1: 'Eastside residents', g2: 'Seattle residents', trait: 'ride light rail to games' },
-  { g1: 'loyalty members sent an email promo', g2: 'loyalty members sent a text promo', trait: 'redeem the free-play offer' },
-  { g1: 'fans under 30', g2: 'fans 30 and older', trait: 'bought a jersey this season' },
-  { g1: 'hands at the six-deck table', g2: 'hands at the two-deck table', trait: 'end in a dealer bust' },
-  { g1: 'ferry riders', g2: 'bus riders', trait: 'arrive before kickoff' },
-  { g1: 'Ballard households', g2: 'Fremont households', trait: 'fly a 12 flag' },
-  { g1: 'players offered a free coffee', g2: 'players not offered one', trait: 'stay longer than an hour' },
-  { g1: 'fans who sat in the Hawks Nest', g2: 'fans who sat on the 50-yard line', trait: 'rate the crowd noise as deafening' },
-  { g1: 'Tacoma tailgaters', g2: 'Seattle tailgaters', trait: 'bring a grill' },
-  { g1: 'keno tickets bought online', g2: 'keno tickets bought in person', trait: 'win any prize' },
+  { g1: 'season-pass holders', g2: 'day-ticket buyers', trait: 'buy a festival ticket bundle' },
+  { g1: 'spins of the red spinner', g2: 'spins of the blue spinner', trait: 'land on STAR' },
+  { g1: 'hillside residents', g2: 'lakeside residents', trait: 'ride the bus to the springs' },
+  { g1: 'club members sent an email invitation', g2: 'club members sent a text invitation', trait: 'redeem the free-tea offer' },
+  { g1: 'guests under 30', g2: 'guests 30 and older', trait: 'bought a towel this season' },
+  { g1: 'throws of flat stones', g2: 'throws of round stones', trait: 'end in a long skip' },
+  { g1: 'bus riders', g2: 'bicycle riders', trait: 'arrive before opening time' },
+  { g1: 'North Village households', g2: 'South Village households', trait: 'hang a paper lantern' },
+  { g1: 'guests offered a free tea', g2: 'guests not offered one', trait: 'stay longer than an hour' },
+  { g1: 'guests who sat by the waterfall', g2: 'guests who sat on the porch', trait: 'rate the noise as very loud' },
+  { g1: 'lakeside picnickers', g2: 'hillside picnickers', trait: 'bring a blanket' },
+  { g1: 'seeds from new packets', g2: 'seeds saved from last year', trait: 'sprout within a week' },
 ]
 
 const LEVELS = [0.8, 0.9, 0.95, 0.98, 0.99]
@@ -181,7 +181,7 @@ const calc = [
       const zDrop = (ph - p0) / Math.sqrt(p0 / n) // dropped the (1 − p0) factor from the SE
       const w1 = fmt(zPhat, 2) === fmt(z, 2) ? zDrop : zPhat
       return {
-        prompt: `A sign at the Hawks Nest claims ${Math.round(p0 * 100)}% of ${c.pop} ${c.trait}. In a random sample of ${n} ${c.who}, ${x} ${c.trait}. For H₀: p = ${fmt(p0, 2)}, what is the test statistic?`,
+        prompt: `A sign at the Footbath claims ${Math.round(p0 * 100)}% of ${c.pop} ${c.trait}. In a random sample of ${n} ${c.who}, ${x} ${c.trait}. For H₀: p = ${fmt(p0, 2)}, what is the test statistic?`,
         correct: `z = ${fmt(z, 2)}`,
         wrongs: [`z = ${fmt(w1, 2)}`, `z = ${fmt(zNoRoot, 2)}`, `z = ${fmt(zFlip, 2)}`],
         explanation: `p̂ = ${fmt(ph, 4)}. A test assumes H₀ is true, so the SE uses p₀: √(${fmt(p0, 2)}·${fmt(1 - p0, 2)}/${n}) ≈ ${fmt(se0, 4)}, and z = (p̂ − p₀)/SE ≈ ${fmt(z, 2)}. Putting p̂ in the SE is the interval formula, not the test formula.`,
@@ -370,7 +370,7 @@ const calc = [
         n = rng.int(100, 1500)
         x = Math.round((n * rng.int(20, 80)) / 100)
         N = n * (mode === 'tenpct' ? rng.int(2, 9) : rng.int(11, 60))
-        if (mode === 'random') method = rng.pick(['a voluntary online poll answered by', 'the first people to pass a reporter at the gate, a group of', 'a convenience sample of', 'call-ins to a sports radio show from'])
+        if (mode === 'random') method = rng.pick(['a voluntary online poll answered by', 'the first people to pass a reporter at the gate, a group of', 'a convenience sample of', 'call-ins to a local radio show from'])
       }
       const labels = {
         ok: 'All three conditions (Random, 10%, Large Counts) are met.',
@@ -426,18 +426,18 @@ const calc = [
 // ERRORS IN CONTEXT (parameterized concept items)
 // ---------------------------------------------------------------------------
 const ERR_CTX = [
-  { h0: 'the Emerald Reel triggers its bonus on 10% of spins, as the sign says', ha: 'the Emerald Reel triggers its bonus less often than the sign says' },
-  { h0: 'the share of season-ticket holders renewing is the same as last year', ha: 'the renewal share has dropped from last year' },
-  { h0: 'a new rally-towel giveaway does not change the share of fans arriving early', ha: 'the giveaway increases the share of fans arriving early' },
-  { h0: 'half of Seattle residents support a new light-rail line to the stadium', ha: 'more than half support the new line' },
-  { h0: 'the scratch-ticket kiosk has the advertised winner rate', ha: 'the kiosk has a lower winner rate than advertised' },
-  { h0: 'the proportion of defective rain ponchos in a shipment is 5%', ha: 'the defective proportion is greater than 5%' },
-  { h0: 'a text promo and an email promo have the same redemption rate', ha: 'the redemption rates differ' },
-  { h0: 'the share of blackjack hands ending in a dealer bust matches the standard rate', ha: 'the dealer busts more often than the standard rate' },
-  { h0: 'the share of ferry riders carrying umbrellas is 60%', ha: 'the share is different from 60%' },
-  { h0: 'a new stadium-entry procedure does not change the share of fans waiting over 20 minutes', ha: 'the new procedure reduces that share' },
-  { h0: 'the coin used for the opening toss lands heads half the time', ha: 'the coin does not land heads half the time' },
-  { h0: 'the share of keno players who win any prize is as advertised', ha: 'the share is lower than advertised' },
+  { h0: 'a board-game spinner lands on STAR on 10% of spins, as the box says', ha: 'the spinner lands on STAR less often than the box says' },
+  { h0: 'the share of season-pass holders renewing is the same as last year', ha: 'the renewal share has dropped from last year' },
+  { h0: 'a new free-towel offer does not change the share of guests arriving early', ha: 'the offer increases the share of guests arriving early' },
+  { h0: 'half of county residents support a new bus line to the springs', ha: 'more than half support the new line' },
+  { h0: 'the seed shed\'s packets have the advertised sprouting rate', ha: 'the packets have a lower sprouting rate than advertised' },
+  { h0: 'the proportion of cracked teacups in a shipment is 5%', ha: 'the cracked proportion is greater than 5%' },
+  { h0: 'a text invitation and an email invitation have the same reply rate', ha: 'the reply rates differ' },
+  { h0: 'the share of stone throws ending in a long skip matches the usual rate', ha: 'long skips happen more often than the usual rate' },
+  { h0: 'the share of bus riders carrying umbrellas is 60%', ha: 'the share is different from 60%' },
+  { h0: 'a new gate procedure does not change the share of guests waiting over 20 minutes', ha: 'the new procedure reduces that share' },
+  { h0: 'the token flipped to pick who soaks first lands sun side up half the time', ha: 'the token does not land sun side up half the time' },
+  { h0: 'the share of lantern kits that light on the first try is as advertised', ha: 'the share is lower than advertised' },
 ]
 const errorsInContext = {
   id: 'stats3-errors-context',
@@ -700,50 +700,50 @@ const scenarios = [
         label: 'One-proportion z interval',
         why: 'One sample, one categorical variable, and the goal is to ESTIMATE a proportion: a one-proportion z interval.',
         contexts: [
-          'A random sample of 500 Seattle residents is asked whether they own a 12 flag. Estimate the share of all residents who do.',
-          'A casino auditor logs 800 randomly selected spins on the Emerald Reel and wants a range of plausible values for the bonus rate.',
-          'A pollster wants to estimate the proportion of season-ticket holders who plan to renew, from a random sample of 300.',
-          'A ferry operator randomly surveys 400 game-day riders to estimate the proportion who bring umbrellas.',
+          'A random sample of 500 county residents is asked whether they own a bicycle. Estimate the share of all residents who do.',
+          'A game maker logs 800 randomly selected spins of a board-game spinner and wants a range of plausible values for the STAR rate.',
+          'A pollster wants to estimate the proportion of season-pass holders who plan to renew, from a random sample of 300.',
+          'A bus company randomly surveys 400 market-day riders to estimate the proportion who bring umbrellas.',
         ],
       },
       {
         label: 'One-proportion z test',
         why: 'One sample compared to a claimed value p₀: a one-proportion z test.',
         contexts: [
-          'A sign says 25% of keno tickets win a prize. A random sample of 600 tickets is used to check whether the true rate is lower.',
-          'The team claims 70% of fans arrive by transit. A random sample of 350 fans is used to test the claim.',
-          'An auditor checks whether a coin used for the opening toss lands heads more than half the time, using 400 flips.',
-          'A kiosk claims 1 in 5 scratch tickets wins. A random sample of 500 tickets tests whether the winner rate differs from 0.20.',
+          'A sign says 25% of lantern kits include a spare wick. A random sample of 600 kits is used to check whether the true rate is lower.',
+          'The springs claim 70% of guests arrive on foot. A random sample of 350 guests is used to test the claim.',
+          'A student checks whether a wooden token used to pick who goes first lands sun side up more than half the time, using 400 flips.',
+          'A seed shop claims 1 in 5 mystery seeds grows a red flower. A random sample of 500 seeds tests whether the rate differs from 0.20.',
         ],
       },
       {
         label: 'Two-proportion z interval',
         why: 'Two independent groups and the goal is to ESTIMATE the difference p₁ − p₂: a two-proportion z interval.',
         contexts: [
-          'Random samples of Tacoma and Seattle tailgaters are used to estimate how much the proportions who bring a grill differ.',
-          'Loyalty members are randomly assigned an email or a text promo. Estimate the difference in redemption rates.',
-          'Random samples of fans under 30 and fans 30 and older are used to estimate the difference in the share who bought a jersey.',
-          'Two slot models are each audited with random spins to estimate the difference in their bonus rates.',
+          'Random samples of lakeside and hillside picnickers are used to estimate how much the proportions who bring a blanket differ.',
+          'Club members are randomly assigned an email or a text invitation. Estimate the difference in reply rates.',
+          'Random samples of guests under 30 and guests 30 and older are used to estimate the difference in the share who bought a towel.',
+          'Two spinner designs are each tested with random spins to estimate the difference in their STAR rates.',
         ],
       },
       {
         label: 'Two-proportion z test',
         why: 'Two independent groups and a question about WHETHER the proportions differ: a two-proportion z test with a pooled SE.',
         contexts: [
-          'Is there convincing evidence that a higher share of Ballard households than Fremont households fly a 12 flag? Random samples from each neighborhood.',
-          'Players are randomly assigned to get a free coffee or not. Does the coffee increase the proportion who stay over an hour?',
-          'Random samples of six-deck and two-deck blackjack hands are compared to test whether the dealer-bust rates differ.',
-          'Random samples of ferry and bus riders are used to test whether the proportions arriving before kickoff differ.',
+          'Is there convincing evidence that a higher share of North Village than South Village households hang a lantern? Random samples from each village.',
+          'Guests are randomly assigned to get a free tea or not. Does the tea increase the proportion who stay over an hour?',
+          'Random samples of flat-stone and round-stone throws are compared to test whether the long-skip rates differ.',
+          'Random samples of bus and bicycle riders are used to test whether the proportions arriving before opening time differ.',
         ],
       },
       {
         label: 'One-sample t interval for a mean',
         why: 'The variable is QUANTITATIVE (an amount), so this is about a mean, not a proportion: a one-sample t interval.',
         contexts: [
-          'A random sample of 40 tailgaters records how many dollars each spent on food. Estimate the average spent.',
-          'A random sample of 30 fans records how many minutes each waited at the gate. Estimate the mean wait.',
-          'A random sample of 50 slot sessions records each session\'s length in minutes. Estimate the mean length.',
-          'A random sample of 25 rainy game days records the total rainfall in millimeters. Estimate the mean rainfall.',
+          'A random sample of 40 picnickers records how many dollars each spent on food. Estimate the average spent.',
+          'A random sample of 30 guests records how many minutes each waited at the gate. Estimate the mean wait.',
+          'A random sample of 50 library visits records each visit\'s length in minutes. Estimate the mean length.',
+          'A random sample of 25 rainy days records the total rainfall in millimeters. Estimate the mean rainfall.',
         ],
       },
     ],
@@ -757,50 +757,50 @@ const scenarios = [
         label: 'Random: the data are not from a random sample or random assignment',
         why: 'Voluntary, convenience, or self-selected samples fail the Random condition, and no formula can fix that bias.',
         contexts: [
-          'A radio host asks listeners to text in whether they think the Seahawks will win; 2,000 people reply.',
-          'A reporter interviews the first 150 fans who walk out of Gate 4.',
-          'An online poll on a fan forum collects 900 votes about a new jersey design.',
-          'A casino counts the bonus rate on the 200 spins the floor manager happened to watch.',
+          'A radio host asks listeners to text in whether they think the town should add a bus stop; 2,000 people reply.',
+          'A reporter interviews the first 150 guests who walk out of the valley gate.',
+          'An online poll on a hobby forum collects 900 votes about a new logo design.',
+          'A game maker counts the STAR rate on the 200 spins the shop owner happened to watch.',
         ],
       },
       {
         label: '10%: the sample is more than 10% of the population',
         why: 'When sampling without replacement, n must be at most 10% of N; otherwise the usual SE overstates the variability and observations are not close to independent.',
         contexts: [
-          'A random sample of 120 is taken from the 400 employees working the stadium concessions.',
-          'A random sample of 60 is taken from the 300 dealers working at a casino.',
-          'A random sample of 45 is taken from a 200-member booster club.',
-          'A random sample of 80 is taken from the 350 seats in a suite level.',
+          'A random sample of 120 is taken from the 400 employees working at the springs.',
+          'A random sample of 60 is taken from the 300 servers working at a chain of tea houses.',
+          'A random sample of 45 is taken from a 200-member bathing club.',
+          'A random sample of 80 is taken from the 350 seats on a theater balcony.',
         ],
       },
       {
         label: 'Large Counts: too few successes or failures',
         why: 'With fewer than 10 expected successes or failures, the sampling distribution of p̂ is not approximately normal.',
         contexts: [
-          'A random sample of 60 fans finds that 4 own season tickets to every Seattle team.',
-          'A random sample of 50 scratch tickets includes 3 winners.',
-          'A random sample of 40 tailgaters finds 37 brought a rain jacket.',
-          'A random sample of 70 spins on a jackpot slot produced 2 jackpots.',
+          'A random sample of 60 guests finds that 4 own a pair of snow sandals.',
+          'A random sample of 50 very old seeds includes 3 that sprout.',
+          'A random sample of 40 picnickers finds 37 brought a rain jacket.',
+          'A random sample of 70 stone throws produced 2 throws with more than ten skips.',
         ],
       },
       {
         label: 'Independent groups: the two samples are not independent',
         why: 'Two-proportion procedures need two independent samples or groups. Paired or before-and-after data on the same people break that.',
         contexts: [
-          'The same 200 fans are asked before and after a win whether they plan to buy merchandise; the two proportions are compared.',
-          'Husbands and their wives (100 couples) are compared on whether each owns a 12 flag.',
-          'The same 150 slot players are asked at noon and at midnight whether they are ahead; the two proportions are compared.',
-          'Twins (80 pairs) are split and compared on whether each attends home games.',
+          'The same 200 guests are asked before and after a concert whether they plan to buy a towel; the two proportions are compared.',
+          'Husbands and their wives (100 couples) are compared on whether each owns a bicycle.',
+          'The same 150 guests are asked at noon and at midnight whether they feel sleepy; the two proportions are compared.',
+          'Twins (80 pairs) are split and compared on whether each attends the spring concert.',
         ],
       },
       {
         label: 'None: all conditions are met',
         why: 'Random sample, n under 10% of the population, and at least 10 successes and failures: the z procedure is appropriate.',
         contexts: [
-          'A random sample of 400 Seattle residents finds 132 own a Blue Friday shirt.',
-          'A random sample of 600 Washington adults finds 255 watch every game live.',
-          'A random sample of 1,000 spins from the Emerald Reel finds 118 bonus rounds.',
-          'A random sample of 250 light-rail riders finds 140 wearing team colors.',
+          'A random sample of 400 county residents finds 132 own a yellow scarf.',
+          'A random sample of 600 county adults finds 255 soak every week.',
+          'A random sample of 1,000 spins of a board-game spinner finds 118 STAR results.',
+          'A random sample of 250 bus riders finds 140 wearing straw hats.',
         ],
       },
     ],

@@ -1,4 +1,4 @@
-// bio-1 — Chemistry of Life. The Hydrogen-Bond Golem, The Players' Tunnel.
+// bio-1 — Chemistry of Life. Rival: Plop the Frog. Stop: The Gate Curtain.
 import { factPool, scenario, fmt } from '../core.js'
 
 // build() keys a question as `genId|prompt|correct`, so a factPool can emit at
@@ -8,11 +8,11 @@ const pool = (cfg) => ({ ...factPool(cfg), space: cfg.truths.length + cfg.falses
 const scen = (cfg) => ({ ...scenario(cfg), space: cfg.answers.reduce((s, a) => s + a.contexts.length, 0) })
 
 const LABS = [
-  'A biochemistry lab at a Seattle university',
-  'A student team prepping for the Blue Friday science fair',
-  'A food-science group at a Puget Sound startup',
-  'A lab working the night before a home game',
-  'A research group on the waterfront',
+  'A biochemistry lab at a hillside college',
+  'A student team prepping for the spring science fair',
+  'A food-science group at a small tea startup',
+  'A lab working the night before a deadline',
+  'A research group beside the lake',
   'A pair of students in a rainy-day AP lab',
 ]
 
@@ -72,14 +72,14 @@ const polymerMass = {
 }
 
 const DNA_CTX = [
-  'a PCR primer region designed by a Seattle biotech',
+  'a PCR primer region designed by a small biotech',
   'a forensic sample from a crime lab',
-  'a gene fragment from Puget Sound salmon',
+  'a gene fragment from a mountain-stream trout',
   'a synthetic DNA barcode printed for a lab',
   'a plasmid insert cloned by a student team',
-  'a stretch of orca mitochondrial DNA',
-  'a Douglas-fir gene fragment',
-  'a bacterial gene isolated from Lake Washington mud',
+  'a stretch of otter mitochondrial DNA',
+  'a cedar-tree gene fragment',
+  'a bacterial gene isolated from hot-spring mud',
 ]
 
 const hBonds = {
@@ -109,7 +109,7 @@ const hBonds = {
   },
 }
 
-const ORGS = ['a Pacific salmon', 'a Douglas fir', 'baker\'s yeast', 'E. coli', 'a sea star', 'a gray wolf', 'a sword fern', 'a Dungeness crab', 'a red-tailed hawk', 'an orca', 'a banana slug', 'a chanterelle mushroom']
+const ORGS = ['a river trout', 'a cedar tree', 'baker\'s yeast', 'E. coli', 'a sea star', 'a gray wolf', 'a sword fern', 'a shore crab', 'a barn owl', 'an otter', 'a garden snail', 'a chanterelle mushroom']
 const BASES = ['A', 'T', 'G', 'C']
 const PARTNER = { A: 'T', T: 'A', G: 'C', C: 'G' }
 const BASE_NAME = { A: 'adenine (A)', T: 'thymine (T)', G: 'guanine (G)', C: 'cytosine (C)' }
@@ -153,7 +153,7 @@ const chargaff = {
 const PROT_CTX = [
   'A blood-transport protein',
   'A muscle protein studied by a sports-medicine lab',
-  'An enzyme complex from a salmon liver',
+  'An enzyme complex from a trout liver',
   'A channel protein from a nerve cell',
 ]
 
@@ -222,7 +222,7 @@ const waterPool = pool({
     "Hydrogen bonds in liquid water are permanent: they form once and never break.": "False: in liquid water hydrogen bonds constantly break and re-form; only in ice are they held in a stable lattice.",
     "Water's high heat of vaporization means very little energy is needed to evaporate it.": "False: a HIGH heat of vaporization means a LOT of energy is needed, which is why evaporation (sweating) cools so well.",
     "Ice is denser than liquid water, so lakes freeze from the bottom up.": "False: ice is less dense, so it floats and lakes freeze from the top down, insulating the water below.",
-    'Hydrogen bonds hold the two hydrogen atoms to the oxygen within a single water molecule.': 'False: the O–H bonds inside one water molecule are polar covalent bonds. Hydrogen bonds are the weaker attractions BETWEEN neighboring molecules, which is the Golem\'s favorite lie.',
+    'Hydrogen bonds hold the two hydrogen atoms to the oxygen within a single water molecule.': 'False: the O–H bonds inside one water molecule are polar covalent bonds. Hydrogen bonds are the weaker attractions BETWEEN neighboring molecules, which is Plop\'s favorite mix-up.',
     'Nonpolar molecules like oil dissolve easily because water is the universal solvent.': 'False: "universal solvent" is an exaggeration. Water dissolves ions and polar molecules; nonpolar molecules are hydrophobic and separate out.',
     'Evaporation warms the liquid left behind because the slowest molecules escape first.': 'False: the highest-energy molecules escape, so the average kinetic energy of what remains drops. That is evaporative cooling.',
   },
@@ -351,7 +351,7 @@ const proteinPool = pool({
     "Peptide bonds form by hydrolysis, which adds a water molecule.": "False: peptide bonds form by dehydration synthesis, which releases water. Hydrolysis breaks them.",
     "Changing a single amino acid can never alter a protein's function.": "False: one substitution can change folding and function, as in sickle cell hemoglobin.",
     "Proteins are built from only four kinds of amino acids.": "False: proteins are built from 20 kinds of amino acids. Four is the number of DNA bases.",
-    'Denaturing a protein with heat breaks its peptide bonds and scrambles its amino acid sequence.': 'False: heat disrupts the weak interactions that hold the 3-D shape. The covalent peptide bonds and the primary sequence survive, which is the Golem\'s "scrambled order" lie.',
+    'Denaturing a protein with heat breaks its peptide bonds and scrambles its amino acid sequence.': 'False: heat disrupts the weak interactions that hold the 3-D shape. The covalent peptide bonds and the primary sequence survive, which is Plop\'s "scrambled order" mix-up.',
     'Disulfide bridges form between methionine residues.': 'False: disulfide bridges form between two cysteine R groups. Methionine contains sulfur but does not form these bridges.',
     'Secondary structure is determined mainly by interactions between R groups.': 'False: that describes tertiary structure. Secondary structure comes from hydrogen bonds along the backbone.',
   },
@@ -404,7 +404,7 @@ const nucleicPool = pool({
 const waterScenario = scen({
   id: 'bio1-water-property',
   concept: 'water-hydrogen-bonding',
-  prompt: (ctx) => `In the Players' Tunnel, the Golem points at this: ${ctx} Which property of water does this MOST directly show?`,
+  prompt: (ctx) => `At the Gate Curtain, Plop the Frog points at this: ${ctx} Which property of water does this MOST directly show?`,
   answers: [
     {
       label: 'Cohesion (water molecules hydrogen-bonded to each other)',
@@ -429,7 +429,7 @@ const waterScenario = scen({
     {
       label: 'High specific heat',
       contexts: [
-        'Seattle\'s winters are milder than those of inland cities at a similar latitude, because Puget Sound releases stored heat slowly.',
+        'Seaside towns have milder winters than inland towns at a similar latitude, because the ocean releases stored heat slowly.',
         'Over one sunny day, a lake\'s temperature barely changes while the air above it swings widely.',
         'An organism made mostly of water resists rapid swings in body temperature.',
         'Raising 1 g of water by 1 °C takes more energy than raising 1 g of most other common liquids by 1 °C.',
@@ -439,10 +439,10 @@ const waterScenario = scen({
     {
       label: 'High heat of vaporization (evaporative cooling)',
       contexts: [
-        'Sweat evaporating from a linebacker\'s skin cools him down in August practice.',
+        'Sweat evaporating from a hiker\'s skin cools her down on a steep August climb.',
         'Transpiration from leaves keeps a sunlit plant from overheating.',
         'A panting dog cools itself as water evaporates from its tongue.',
-        'A wet jersey feels cold in the wind as the water evaporates from it.',
+        'A wet towel feels cold in the wind as the water evaporates from it.',
       ],
       why: 'Changing liquid water to gas takes a lot of energy, and the fastest molecules leave first, so evaporation carries heat away. Specific heat is the trap; that is about warming water without a phase change.',
     },
@@ -452,7 +452,7 @@ const waterScenario = scen({
         'A mountain lake freezes from the top down, and fish survive in the liquid water below.',
         'A layer of floating ice insulates the water beneath it during a cold snap.',
         'When water freezes, hydrogen bonds lock the molecules into an open lattice.',
-        'Ice cubes float in a cooler at a tailgate.',
+        'Ice cubes float in a pitcher of yuzu water.',
       ],
       why: 'In ice each molecule is locked into four stable hydrogen bonds that space the molecules apart, so solid water is less dense than liquid and floats. It is not trapped air.',
     },
@@ -461,7 +461,7 @@ const waterScenario = scen({
       contexts: [
         'Table salt dissociates as water molecules surround Na⁺ and Cl⁻ ions.',
         'Blood plasma carries dissolved glucose, ions, and amino acids around the body.',
-        'Sugar stirred into hot coffee disappears as water molecules hydrogen-bond to it.',
+        'Sugar stirred into hot tea disappears as water molecules hydrogen-bond to it.',
         'Hydration shells form around the charged R groups of a protein.',
       ],
       why: 'Water\'s polarity lets it surround ions and polar molecules (hydration shells) and dissolve them. It does not dissolve nonpolar substances such as oil.',
@@ -472,7 +472,7 @@ const waterScenario = scen({
 const macroScenario = scen({
   id: 'bio1-macromolecule-id',
   concept: 'carbs-lipids',
-  prompt: (ctx) => `The Golem tosses you an unlabeled brick: ${ctx} Which kind of molecule is it?`,
+  prompt: (ctx) => `Plop sets out an unlabeled snack tray: ${ctx} Which kind of molecule is it?`,
   answers: [
     {
       label: 'Polysaccharide',

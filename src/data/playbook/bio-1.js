@@ -1,7 +1,7 @@
-// bio-1 — Chemistry of Life. Boss: The Hydrogen-Bond Golem. Locus: The Players' Tunnel.
+// bio-1: Chemistry of Life. Rival: Plop the Frog. Stop: The Gate Curtain, in the lantern-lit evening.
 export default {
   unitId: 'bio-1',
-  hook: 'THE TUNNEL FOG IS ALIVE. Every droplet is holding hands with its neighbors, and at the far end a golem made of four snack-bar bricks is daring you to name what it is built from. Learn the bonds and you walk through it.',
+  hook: 'THE LANTERN-LIT MIST AT THE GATE CURTAIN IS HOLDING PAWS. Every droplet clings to its neighbor, and behind four snack trays Plop the Frog insists water is simple. It is not: learn the bonds and you can show him why.',
   bigIdea: 'Life runs on a few elements built into four kinds of macromolecules, and the shape and bonding of each molecule (starting with water\'s hydrogen bonds) decides what it can do.',
   concepts: [
     {
@@ -16,17 +16,17 @@ export default {
         ['heat of vaporization', 'energy needed to turn liquid to gas; high for water, so evaporation cools'],
         ['hydrophilic / hydrophobic', 'attracted to water (polar, charged) / repelled by it (nonpolar)'],
       ],
-      casino: {
-        analogy: 'Read water like a paytable where every line pays a small amount: one hydrogen bond is a penny payout, but each molecule is on up to four lines at once, and a glass of water has an astronomical number of molecules. Say a slot paid only a cent per line but ran trillions of lines; the total would be huge. That is why weak hydrogen bonds add up to high specific heat and strong cohesion.',
-        breaks: 'Breaks: paytable lines are fixed by design, but hydrogen bonds constantly break and re-form on their own in liquid water, and only in ice do they lock into a stable lattice.',
+      valley: {
+        analogy: 'Capybaras floating in a row each lean gently on the next: one lean (a hydrogen bond) is weak, but a whole raft of them leaning together is hard to break apart. Each capybara is a water molecule, and the countless weak leans add up to cohesion and high specific heat.',
+        breaks: 'Capybaras choose to lean and then stay put. Hydrogen bonds arise from partial charges and constantly break and re-form in liquid water; only in ice do they hold a stable lattice.',
       },
-      hawks: {
-        analogy: 'The offensive line: each lineman\'s grip on the next is weak alone, but lock the whole line together and it holds. Water molecules are the linemen, the hydrogen bonds are the grips between them, and cohesion is the line holding as a unit.',
-        breaks: 'Breaks: the grip between linemen is a hydrogen bond, but the bonds holding each lineman\'s own body together (O–H inside one molecule) are much stronger covalent bonds, and linemen choose to hold on while molecules just respond to partial charges.',
+      everyday: {
+        analogy: 'A strip of hook-and-loop tape holds firmly although each tiny hook is feeble. Each hook is like one hydrogen bond between water molecules, and enormous numbers of them together explain surface tension and the energy needed to heat or boil water.',
+        breaks: 'Hooks are solid mechanical catches that stay until you peel them. A hydrogen bond is an attraction between partial charges on different molecules, much weaker than the polar covalent bonds inside each water molecule.',
       },
       table: {
-        caption: 'Water property paytable: what it pays and why',
-        cols: ['Property', 'Caused by', 'Pays out as'],
+        caption: 'Water properties: causes and effects',
+        cols: ['Property', 'Caused by', 'Shows up as'],
         rows: [
           ['Cohesion', 'H bonds water↔water', 'Surface tension, xylem water columns'],
           ['Adhesion', 'H bonds water↔polar surface', 'Capillary action, water clinging to xylem walls'],
@@ -36,11 +36,11 @@ export default {
           ['Solvent', 'Polarity forms hydration shells', 'Dissolves ions and polar molecules, not oils'],
         ],
       },
-      mnemonic: 'CASH-ED: Cohesion, Adhesion, Specific heat, Heat of vaporization, Expands (ice floats), Dissolves (solvent). Water pays out in CASH-ED.',
-      palace: 'In the Players\' Tunnel, the fog droplets hold hands and climb the concrete walls (cohesion plus adhesion), sweat sizzles off a linebacker\'s arm leaving it icy cold (evaporative cooling), and a floating slab of ice bobs on a puddle while salt grains vanish into it.',
+      mnemonic: 'CASH-ED: Cohesion, Adhesion, Specific heat, Heat of vaporization, Expands (ice floats), Dissolves (solvent). Six water behaviors, one cause: hydrogen bonding.',
+      palace: 'At the Gate Curtain in the lantern-lit evening, mist droplets hold paws and climb the cloth threads (cohesion plus adhesion), water dries off a guest’s steaming arm and leaves it chilly (evaporative cooling), and a chip of ice bobs in a cup while salt grains vanish around it.',
       apply: [
         'When an MCQ names a water behavior, trace it to hydrogen bonds between molecules, then name the specific property (cohesion vs adhesion is the most common split).',
-        'Check whether the question is about bonds INSIDE a molecule (covalent) or BETWEEN molecules (hydrogen bonds); the Golem lives in that confusion.',
+        'Check whether the question is about bonds INSIDE a molecule (covalent) or BETWEEN molecules (hydrogen bonds); that is exactly where Plop gets muddled.',
         'For FRQ claims, use claim-evidence-reasoning: claim the property, cite the observation as evidence, and reason through polarity → hydrogen bonds → the property.',
         'For a data question such as a coastal vs inland temperature graph, point to the smaller temperature swing and connect it to high specific heat.',
       ],
@@ -62,17 +62,17 @@ export default {
         ['nitrogen', 'element in amino groups and nitrogenous bases (proteins and nucleic acids)'],
         ['phosphorus', 'element in phosphate groups (nucleic acids, ATP, phospholipids)'],
       ],
-      casino: {
-        analogy: 'Read the element list like a chip-color chart at the cage: each macromolecule class pays out in a specific set of colors. Say carbon, hydrogen, and oxygen are the white chips every table uses; nitrogen chips only show up at the protein and nucleic acid tables, sulfur only at the protein table, and phosphorus at the nucleic acid and phospholipid tables. Spot a chip color and you know which table it came from.',
-        breaks: 'Breaks: chips are swapped freely between tables, but atoms only move between molecules through chemical reactions, and a single element (like nitrogen) can sit in more than one class at once.',
+      valley: {
+        analogy: 'The snack trays at the gate are labeled by element: carbon, hydrogen and oxygen are on all four, nitrogen only matters for the egg (proteins) and licorice (nucleic acids), sulfur marks the egg, and phosphorus marks the licorice, with the phospholipids on the butter tray as the other home of phosphorus. Spot the label and you can narrow down the macromolecule.',
+        breaks: 'A snack can be carried whole from tray to tray, but atoms only move between molecules through chemical reactions. Plain fats such as triglycerides have no phosphorus; only phospholipids do.',
       },
-      hawks: {
-        analogy: 'Position groups have equipment you would only see on them: kickers have a tee, linemen have extra padding. Sulfur is the protein position group\'s signature gear, phosphate is the nucleic acid group\'s, and spotting the gear tells you the position.',
-        breaks: 'Breaks: a player can carry any equipment he likes, but a molecule\'s elements are fixed by its chemical structure, and carbon, hydrogen, and oxygen are on every position group\'s roster.',
+      everyday: {
+        analogy: 'Reading ingredient clues in a kitchen: a smell of cinnamon narrows down which jar you opened, just as finding sulfur points to protein rather than DNA. Phosphorus without sulfur is a clue for nucleic acids or phospholipids, so you check for nitrogen and the rest of the structure too.',
+        breaks: 'A cook can add any spice to any dish. A molecule’s elements are fixed by its chemical structure, and carbon, hydrogen and oxygen appear in every one of these classes.',
       },
       table: {
-        caption: 'Element tells by macromolecule',
-        cols: ['Macromolecule', 'Elements', 'Signature tell'],
+        caption: 'Element clues by macromolecule',
+        cols: ['Macromolecule', 'Elements', 'Signature clue'],
         rows: [
           ['Carbohydrates', 'C, H, O', 'Roughly (CH₂O)ₙ; no N, P, or S in simple sugars'],
           ['Lipids', 'C, H, O (phospholipids add P)', 'Mostly C–H; hydrophobic'],
@@ -81,7 +81,7 @@ export default {
         ],
       },
       mnemonic: 'CHNOPS ("schnops"): Carbon, Hydrogen, Nitrogen, Oxygen, Phosphorus, Sulfur. Then: "S for Shell-of-protein, P for Polynucleotide."',
-      palace: 'At the tunnel mouth, the golem\'s jerky brick (protein) reeks of sulfur like a struck match, while its licorice brick (nucleic acid) is studded with glowing phosphate beads that a Geiger counter clicks at.',
+      palace: 'On a tray beside the Gate Curtain, glowing under the evening lanterns, Plop’s boiled egg (protein) smells of sulfur like a struck match, while his twisted licorice rope (nucleic acid) is studded with phosphate beads that glint and click together.',
       apply: [
         'Name which macromolecules contain the element in the question (use the table), then eliminate classes that lack it.',
         'For labeling experiments, ask "which atom is in the target and NOT in the other molecules?" (S for protein vs DNA, P for DNA vs protein).',
@@ -104,13 +104,13 @@ export default {
         ['hydrolysis', 'uses H₂O to break a covalent bond between monomers'],
         ['glycosidic / peptide / phosphodiester bond', 'the covalent link in polysaccharides / proteins / nucleic acids'],
       ],
-      casino: {
-        analogy: 'Snapping chips into a stack costs one drop of water per snap, and cashing the stack down costs one drop per split. Read it like a payout formula: a stack of n chips has n − 1 snaps, so building releases n − 1 waters and breaking down uses n − 1 waters, never n.',
-        breaks: 'Breaks: a chip stack is held by gravity and every chip is interchangeable, but monomers are held by covalent bonds and in proteins and nucleic acids the order of the monomers is the information.',
+      valley: {
+        analogy: 'Plop snaps rice crackers into a row, and each join wrings out one drop of water (dehydration synthesis); dunking a join and using one drop splits it again (hydrolysis). A row of n crackers has n − 1 joins, so it releases n − 1 waters to build and uses n − 1 waters to break down.',
+        breaks: 'Crackers are interchangeable and just stick. Monomers are held by covalent bonds, and in proteins and nucleic acids the order of the monomers is the information.',
       },
-      hawks: {
-        analogy: 'Linking players into a conga line for a touchdown celebration: every handshake between two neighbors is one bond, and a line of n players has n − 1 handshakes. Dehydration synthesis drops one water bottle per handshake; hydrolysis needs a water bottle to break each one apart.',
-        breaks: 'Breaks: players grab hands with no chemistry involved, while a real bond forms only when an –OH and an –H leave as water, and in cells enzymes make it happen.',
+      everyday: {
+        analogy: 'Friends forming a line by holding hands make one handhold per neighboring pair, so n friends make n − 1 bonds. Picture one water molecule released for each new handhold (dehydration synthesis) and one used to undo it (hydrolysis).',
+        breaks: 'Hands let go for free. A real bond forms as an –OH and an –H leave as water, breaking it consumes water, and in cells enzymes catalyze both.',
       },
       table: {
         caption: 'Polymer math (linear chain of n monomers)',
@@ -124,7 +124,7 @@ export default {
         ],
       },
       mnemonic: '"DE-hydrate to make a DATE; HYDRO-lyze to break UP with water." Dehydration builds, hydrolysis breaks.',
-      palace: 'The golem wrings a puddle of water out of two snack bricks as it squeezes them together (dehydration synthesis), and when you pour your water bottle onto its seam, the bricks pop apart (hydrolysis).',
+      palace: 'At the Gate Curtain in the lantern-lit evening, Plop squeezes two rice crackers together and a warm drop of water plinks out (dehydration synthesis); when he dunks the joined pair back in a bowl, it splits with a soggy crack (hydrolysis).',
       apply: [
         'Count bonds first: n monomers in one chain gives n − 1 bonds; with k separate chains it is n − k.',
         'Waters released when building = bonds formed; waters used when breaking = bonds broken.',
@@ -133,7 +133,7 @@ export default {
       ],
       traps: [
         'Counting monomers instead of bonds (answering n instead of n − 1).',
-        'Mixing up the names: hydrolysis BREAKS polymers, and the Golem lies that it builds them.',
+        'Mixing up the names: hydrolysis BREAKS polymers by adding water; dehydration synthesis builds them.',
         'Forgetting to subtract the water mass when computing a polymer\'s molar mass.',
       ],
     },
@@ -148,13 +148,13 @@ export default {
         ['amphipathic', 'having both hydrophilic and hydrophobic regions (phospholipids)'],
         ['steroid', 'lipid with four fused carbon rings (cholesterol)'],
       ],
-      casino: {
-        analogy: 'Treat energy storage like bankroll strategy. Glycogen and starch are the cash in your pocket: quick to access, moderate value per gram. Fat is the vault: say it holds roughly twice the value per gram but takes longer to withdraw. Cellulose is not bankroll at all; it is the building\'s concrete, made of the same glucose but locked by β-linkages most animals cannot break.',
-        breaks: 'Breaks: a vault holds money you chose to save, while a cell\'s storage form is set by its enzymes and needs, and the "concrete" (cellulose) differs from the "cash" (starch) only by bond geometry, not by what it is made of.',
+      valley: {
+        analogy: 'Glycogen and starch are like buns tucked in your towel, quick to reach for energy; fat is the winter storeroom, holding roughly twice the energy per gram but slower to draw on. A reed fence is cellulose: built from glucose too, but with β linkages that most animals cannot break.',
+        breaks: 'A capybara decides what to put away and can see which is which. Cells store and use these molecules through enzymes, and starch and cellulose differ in the form of glucose and the linkage, not in being different kinds of sugar.',
       },
-      hawks: {
-        analogy: 'Same players, different formation: α-glucose lined up one way is starch, a playbook the cell can easily run backward to get energy; β-glucose lined up the other way is cellulose, a goal-line wall of straight chains packed shoulder to shoulder.',
-        breaks: 'Breaks: a coach can switch formations at will, but switching starch into cellulose would mean breaking and remaking every glycosidic bond with different enzymes.',
+      everyday: {
+        analogy: 'The same flat cardboard pieces can be folded into a snack box that opens easily or stacked into a stiff support. Likewise α-glucose linkages make starch that your enzymes can take apart, while β-glucose linkages make straight cellulose chains that pack into tough fibers.',
+        breaks: 'Cardboard can be refolded by hand. Turning starch into cellulose would mean breaking every glycosidic bond and rebuilding with different glucose forms and enzymes.',
       },
       table: {
         caption: 'Carbs and lipids: structure → function',
@@ -169,7 +169,7 @@ export default {
         ],
       },
       mnemonic: '"Saturated = Straight = Solid" (three S\'s). "Unsaturated = bent = liquid; a kinked chain can\'t stack."',
-      palace: 'The golem\'s pretzel brick (carbohydrate) is twisted into a straight cellulose rope on one side and a branched glycogen bush on the other, and its butter slab (lipid) melts into oil wherever the double-bond kinks show.',
+      palace: 'Beside the Gate Curtain under the lanterns, Plop’s carbohydrate tray is woven into a straight, squeaky cellulose rope on one side and a branched glycogen bush on the other, and his pat of butter (lipid) melts into oil wherever the double-bond kinks show.',
       apply: [
         'Identify the molecule from its tells: rings of C, H, O → carbohydrate; glycerol plus tails → fat or phospholipid; four fused rings → steroid.',
         'Link structure to property: double bonds → kinks → looser packing → liquid at room temperature.',
@@ -193,13 +193,13 @@ export default {
         ['disulfide bridge', 'covalent S–S bond between two cysteine R groups'],
         ['denaturation', 'loss of 3-D shape (and function) without breaking peptide bonds'],
       ],
-      casino: {
-        analogy: 'Read the four levels like a progressive paytable where each tier only exists if the one below it hits: the reel sequence (primary) sets which local patterns appear (secondary), which set the full board (tertiary), and a bonus round with linked machines (quaternary) only exists when several polypeptides team up. Change one symbol on the first reel and every tier above can pay out differently.',
-        breaks: 'Breaks: slot outcomes are random each spin, but a protein\'s fold follows deterministically from its sequence and environment; it is not a fresh random draw every time.',
+      valley: {
+        analogy: 'A garland of dried yuzu peel and beads strung at the gate has an order of pieces (primary), little coils and folded runs (secondary), a bundled overall shape (tertiary) and, when two bundles are tied together, a multi-chain whole (quaternary). Change one bead and the way the bundle settles may change.',
+        breaks: 'Someone arranges a garland by hand. A protein folds because of backbone hydrogen bonds and R-group interactions set by its sequence and surroundings.',
       },
-      hawks: {
-        analogy: 'Primary structure is the roster order, secondary is how neighbors line up (helix or sheet), tertiary is the whole unit\'s formation shaped by who attracts whom, and quaternary is offense, defense, and special teams together as one team. Swap one player and the formation can collapse.',
-        breaks: 'Breaks: players move on purpose, but a protein folds spontaneously based on chemistry, and heat can scramble the formation without changing the roster order at all.',
+      everyday: {
+        analogy: 'A long string of party lights has a fixed order of bulbs (primary), can twist into coils (secondary) and bunch into a ball (tertiary), and two balls clipped together act as one unit (quaternary). Shaking the ball loose loses the shape but keeps the bulb order, like denaturation.',
+        breaks: 'Lights tangle differently every time. A given protein folds spontaneously into a characteristic shape, and its function depends on that shape.',
       },
       table: {
         caption: 'Protein structure levels',
@@ -212,7 +212,7 @@ export default {
         ],
       },
       mnemonic: '"Pretty Snakes Twist Quickly": Primary = sequence, Secondary = backbone H bonds, Tertiary = R-group interactions, Quaternary = multiple chains.',
-      palace: 'The golem\'s jerky strip coils into a spring (α-helix), folds into a pleated fan (β-sheet), then balls up with its greasy bits hidden inside; when the tunnel pyro flares, the ball unravels but the jerky strip itself never snaps.',
+      palace: 'At the Gate Curtain in the lantern-lit evening, a ribbon pulled from Plop’s egg tray coils into a spring (α-helix), folds into a paper-like zigzag (β-sheet), then balls up with its greasy bits hidden inside; when a blast of scalding steam hits it, the ball unravels but the ribbon itself never snaps.',
       apply: [
         'Ask which bonds the question disturbs: heat or pH disrupts weak interactions (secondary, tertiary, quaternary), not peptide bonds.',
         'For a substitution question, compare R groups: swapping a nonpolar for a charged amino acid in the core is likely to change the fold.',
@@ -237,16 +237,16 @@ export default {
         ['purine / pyrimidine', 'two-ring A, G / one-ring C, T, U'],
         ['Chargaff\'s rules', 'in double-stranded DNA, A = T and G = C'],
       ],
-      casino: {
-        analogy: 'Chargaff\'s rules are a balanced ledger: every A chip on one side of the table is matched by a T chip on the other, and every G by a C. Read it like a paytable that must balance to 100%: say A is 20%; then T is 20%, and the remaining 60% splits evenly into G 30% and C 30%.',
-        breaks: 'Breaks: a ledger balances because an accountant forces it to, but DNA balances only because bases physically pair across two strands, so a single strand of RNA has no reason to balance.',
+      valley: {
+        analogy: 'Guests line up in two facing rows along the path, and every A has exactly one T partner while every G has one C partner, with the two rows pointing opposite ways like antiparallel strands. So if A is, say, 20% of the double line, T is 20% and G and C are 30% each.',
+        breaks: 'Guests could swap partners if they liked. Base pairing is set by shape and hydrogen bonds, and a single row, like single-stranded RNA, has no reason to balance.',
       },
-      hawks: {
-        analogy: 'Man-to-man coverage: every receiver on one strand has exactly one assigned defender on the other, A always guarded by T and G always guarded by C. The two sides face opposite directions on the field, like antiparallel strands.',
-        breaks: 'Breaks: a defense can switch assignments mid-play, but base pairing is fixed by shape and hydrogen bonds, and G–C coverage is stronger (three bonds) than A–T (two).',
+      everyday: {
+        analogy: 'A zipper has two tracks that run alongside each other, and each tooth fits its partner, the way A fits T and G fits C in double-stranded DNA. Knowing one side lets you work out the other.',
+        breaks: 'Zipper teeth are all alike and the tracks point the same way. DNA strands are antiparallel, its bases carry information, and G–C pairs (three hydrogen bonds) hold more tightly than A–T pairs (two).',
       },
       table: {
-        caption: 'DNA vs RNA paytable',
+        caption: 'DNA vs RNA',
         cols: ['Feature', 'DNA', 'RNA'],
         rows: [
           ['Sugar', 'Deoxyribose', 'Ribose'],
@@ -257,7 +257,7 @@ export default {
         ],
       },
       mnemonic: '"AT the Gas Center": A pairs with T, G pairs with C. "Pure As Gold" for purines (A, G); "CUT the Py" for pyrimidines (C, U, T). G–C gets 3 bonds, as in "Great Couple, 3-way handshake."',
-      palace: 'The golem\'s licorice brick is a twisted ladder whose rungs are snapped together by two clips (A–T) or three clips (G–C), and its two rails point opposite ways like fans walking against traffic in the tunnel.',
+      palace: 'Hanging in the Gate Curtain, Plop’s licorice rope twists into a ladder under the lanterns, its rungs snapped together by two clips (A–T) or three clips (G–C), and its two rails point opposite ways like guests passing each other in the doorway.',
       apply: [
         'For Chargaff problems, write A = T and G = C, then use A + G = 50% for double-stranded DNA.',
         'Check that the molecule is double-stranded before applying Chargaff; a single strand does not have to follow it.',
@@ -274,10 +274,10 @@ export default {
   ],
   strategy: {
     memorize: [
-      'Walk the Players\' Tunnel scene in order: fog (water) → golem\'s four bricks (macromolecules) → wringing water out (dehydration) → pyro (denaturation) → licorice ladder (DNA).',
+      'Walk the Gate Curtain scene in order: mist (water) → Plop’s four snack trays (macromolecules) → wringing water out (dehydration) → scalding steam (denaturation) → licorice ladder (DNA).',
       'Chunk by macromolecule: for each of the four classes, recite monomer, bond, elements, and one example until you can fill a blank 4×4 grid from memory.',
       'Spaced retrieval: redo the element-tell table and the protein-level table from memory on day 1, 3, 7, and 14.',
-      'Flash the Golem\'s taunts and correct each one out loud: "hydrogen bonds are BETWEEN molecules", "hydrolysis BREAKS", "heat changes shape, not sequence".',
+      'Review Plop’s claims and say each correction out loud: "hydrogen bonds are BETWEEN molecules", "hydrolysis BREAKS", "heat changes shape, not sequence".',
       'Drill polymer math (n − 1, n − k) and Chargaff (50 − x) in short daily sets until they are automatic.',
     ],
     apply: [

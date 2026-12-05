@@ -1,4 +1,4 @@
-// bio-6: Gene Expression and Regulation. Boss: The Operon Serpent. Locus: The Video Board Control Room.
+// bio-6: Gene Expression and Regulation. Rival: Inkwell the Snail. Stop: The Reed Pool.
 import { factPool, scenario, fmt } from '../core.js'
 
 // factPool / scenario keys are id|prompt|correct, so distractor sets do not make distinct
@@ -48,13 +48,13 @@ const keyLine = (codons) => 'Codon key: ' + [...new Set(codons)].sort().map((c) 
 const comma = (n) => n.toLocaleString('en-US')
 
 const GENES = [
-  'a gene for a salmon growth hormone',
+  'a gene for a trout growth hormone',
   'the insulin gene in a lab culture',
   'a bacterial antibiotic-resistance gene',
   'a gene for a kelp pigment protein',
-  'a gene expressed in Douglas-fir needles',
-  'a gene for an orca hemoglobin chain',
-  'a reporter gene used by a South Lake Union biotech lab',
+  'a gene expressed in cedar needles',
+  'a gene for an otter hemoglobin chain',
+  'a reporter gene used by a small lakeside biotech lab',
   'a gene for a sea star digestive enzyme',
 ]
 
@@ -212,12 +212,12 @@ const mutation = {
 // --------------------------------------------------------------------------
 const SAMPLES = [
   'a PCR product from a crime-scene swab',
-  'a cloned salmon gene',
+  'a cloned trout gene',
   'DNA from a suspected invasive crab',
   'a viral DNA sample from a clinic',
-  'a gene from a fern collected in the Hoh rainforest',
-  'DNA from a fan\'s cheek-swab ancestry kit',
-  'a plasmid prep from a UW teaching lab',
+  'a gene from a fern collected in a cloud forest',
+  'DNA from a hiker\'s cheek-swab ancestry kit',
+  'a plasmid prep from a college teaching lab',
   'a fragment from a transgenic corn line',
 ]
 let GEL_PAIRS = 0
@@ -283,7 +283,7 @@ const gel = {
 // --------------------------------------------------------------------------
 // CALC 5: base-pairing percentages (Chargaff)
 // --------------------------------------------------------------------------
-const ORGS = ['a sockeye salmon', 'a Douglas-fir', 'a banana slug', 'an E. coli strain', 'a gray whale', 'a bull kelp', 'a bald eagle', 'a Pacific tree frog', 'a newly sequenced soil bacterium', 'a sea otter']
+const ORGS = ['a river trout', 'a cedar tree', 'a garden snail', 'an E. coli strain', 'a gray whale', 'a bull kelp', 'a barn owl', 'a green tree frog', 'a newly sequenced soil bacterium', 'a sea otter']
 const PARTNER = { A: 'T', T: 'A', G: 'C', C: 'G' }
 const chargaff = {
   id: 'bio6-chargaff',
@@ -315,8 +315,8 @@ const chargaff = {
 // CALC/SCENARIO 6: operon state (lac and trp), computed from the conditions
 // --------------------------------------------------------------------------
 const OP_CTX = [
-  'E. coli cells growing in a flask in a UW microbiology lab',
-  'E. coli in a South Lake Union bioreactor',
+  'E. coli cells growing in a flask in a college microbiology lab',
+  'E. coli in a small lakeside bioreactor',
   'an E. coli culture on a teaching-lab bench',
   'E. coli cells in a chemostat',
   'a test-tube culture of E. coli',
@@ -675,7 +675,7 @@ const scenTech = scen({
       'Investigators have a few cells from a crime scene and need millions of copies of one DNA region to analyze.',
       'A clinic wants to amplify a short viral sequence from a swab so it can be detected.',
       'Researchers copy one gene again and again by cycling between hot and cooler temperatures with primers.',
-      'A conservation team amplifies a mitochondrial DNA segment from a single salmon scale.',
+      'A conservation team amplifies a mitochondrial DNA segment from a single trout scale.',
     ] },
     { label: 'Gel electrophoresis', why: 'Electrophoresis separates DNA fragments by size in an electric field, producing bands that can be compared.', contexts: [
       'A lab separates DNA fragments by size to compare band patterns from two suspects.',
@@ -751,5 +751,5 @@ export default {
   ],
 }
 
-// Shared with the Red Zone free-response templates (src/gen/frq/bio.js).
+// Shared with the Long Soak free-response templates (src/gen/frq/bio.js).
 export { TABLE as CODON_TABLE, SENSE as SENSE_CODONS, STOPS as STOP_CODONS }

@@ -1,8 +1,8 @@
 // bio-5 · Heredity — concept chapter.
-// Locus: The Draft Room. Boss: The Crossing-Over Kraken.
+// Locus: The Stepping Stones. Rival: Speckle the Ladybug.
 export default {
   unitId: 'bio-5',
-  hook: 'THE DRAFT ROOM HAS NO WINDOWS. The Crossing-Over Kraken is shuffling two decks of draft cards and dealing four half-decks that never match. READ THE PAYTABLE: every child is a fresh deal, the odds never remember the last hand, and you are about to out-count a kraken.',
+  hook: 'The Stepping Stones, in the lantern-lit evening. Speckle the Ladybug is dealing two decks of pressed leaves into four small piles that never match, and blaming every surprise on luck. Each offspring is a fresh deal that remembers nothing about the last one, and you are about to out-count a ladybug.',
   bigIdea: 'Meiosis and fertilization pass one set of chromosomes from each parent while shuffling alleles through crossing over, independent assortment, and random fertilization; the resulting patterns of inheritance (Mendelian, linked, sex-linked, extranuclear, environmentally shaped, or chromosomally abnormal) can be predicted with probability and tested with chi-square.',
   concepts: [
     {
@@ -17,20 +17,20 @@ export default {
         ['haploid (n) / diploid (2n)', 'one set of chromosomes / two sets'],
         ['reduction division', 'meiosis I, where homolog separation halves the chromosome number'],
       ],
-      casino: {
+      valley: {
         analogy:
-          'Treat meiosis as a two-round deal. Round one (meiosis I) splits each matched pair of decks so every table gets one deck of each type, which is where the count is halved. Round two (meiosis II) splits each double-printed card into two single cards. Four hands result, each half the size of the starting stack, and the RTP sheet for this game says the hands are almost never identical.',
+          'Speckle splits each matched pair of leaf bundles between two stones, one bundle each (meiosis I: homologs separate and the number halves). Then on each stone she pulls apart every doubled leaf (meiosis II: sister chromatids separate), ending with four piles, each with half a deck.',
         breaks:
-          'Breaks: a dealer shuffles one deck of unrelated cards, but chromosomes come in matched pairs and the split is pair by pair. Genes close together on one chromosome also tend to travel together instead of shuffling freely.',
+          'A ladybug could sort her leaves however she liked, but which homolog goes to which side is chance. Real chromatids may also have swapped segments earlier, so sisters are not always still identical.',
       },
-      hawks: {
+      everyday: {
         analogy:
-          'Every offspring is a two-team draft: each parent sends exactly one pick for every chromosome slot. In meiosis I the front office splits each matched pair of prospects (homologs) between two war rooms; in meiosis II each war room splits its duplicated cards, giving four draft boards with half the roster each.',
+          'Say your recipe box holds pairs of cards, one from each side of the family, and every card has been photocopied and clipped to its copy. First you split each pair between two boxes (homologs, meiosis I), then unclip every card from its copy (sister chromatids, meiosis II): four boxes, each with one card per recipe.',
         breaks:
-          'Breaks: a front office picks on purpose. Which homolog goes to which pole is pure chance, with no scouting or strategy.',
+          'Recipe cards are sorted by someone who can read them. Chromosomes separate with no choosing, and genes on one chromosome travel on the same "card" unless crossing over swaps segments.',
       },
       table: {
-        caption: 'Mitosis vs. meiosis payout sheet',
+        caption: 'Mitosis vs. meiosis side by side',
         cols: ['Feature', 'Mitosis', 'Meiosis'],
         rows: [
           ['Divisions', '1', '2'],
@@ -43,7 +43,7 @@ export default {
       mnemonic:
         '"Homologs Halve, Sisters Split": meiosis I separates Homologs and Halves the number; meiosis II Splits Sisters. Also "PMAT twice, but only one S."',
       palace:
-        'In the Draft Room, the Kraken slaps two matching card decks (homologs) face to face, zips them together with a loud ZZZIP (synapsis), then rips the pairs apart onto two tables (meiosis I). It then tears each double-printed card down the middle (meiosis II) and leaves four small, ink-smelling stacks on the whiteboard ledge.',
+        'On the Stepping Stones in the lantern-lit evening, Speckle lays two matching leaf decks (homologs) face to face, stitches them together with a loud ZZZIP of grass thread (synapsis), then pulls the pairs apart onto two stones (meiosis I). She then tears each doubled leaf down the middle (meiosis II), leaving four small, green-smelling piles.',
       apply: [
         'Ask what separates: homologs (meiosis I) or sister chromatids (meiosis II, and mitosis).',
         'Count chromosomes by centromeres and DNA separately at each stage.',
@@ -68,20 +68,20 @@ export default {
         ['random fertilization', 'any sperm can fuse with any egg'],
         ['recombinant chromosome', 'a chromosome carrying a new combination of alleles after crossing over'],
       ],
-      casino: {
+      valley: {
         analogy:
-          'Read it like a combination table: say a card game has n slots, and each slot can show one of 2 cards. The number of possible hands is 2 × 2 × … = 2ⁿ, not 2 + 2 + … . Two players each drawing such a hand gives 2ⁿ × 2ⁿ possible matchups, and crossing over is like cutting cards and taping halves together, which adds still more hands.',
+          'Suppose a kit gets one sandal out of each of n pairs from a parent, with each pair left to chance (independent assortment). The possible sets number 2 × 2 × … = 2ⁿ, not 2n; two parents give 2ⁿ × 2ⁿ matchings (random fertilization), and trading straps between partner sandals (crossing over) adds still more.',
         breaks:
-          'Breaks: dealt cards are random symbols, but independent assortment only applies to genes on different chromosomes (or far apart). Genes close together on one chromosome are dealt as a block.',
+          'Separate pairs of sandals are free of one another, but independent assortment applies only to genes on different chromosomes (or far apart). Genes close together on one chromosome tend to be handed down as a block.',
       },
-      hawks: {
+      everyday: {
         analogy:
-          'Picture each of the 23 chromosome pairs as a coin-flip at the draft: which parent\'s copy goes into the gamete. 23 independent flips give 2²³ possible draft classes, and two parents drafting independently multiply those possibilities again.',
+          'Picking an outfit from n drawers that each hold 2 items, say shirts in one and socks in another, gives 2ⁿ outfits: each drawer is a chromosome pair and the item you grab is the copy that enters the gamete. A second person choosing separately multiplies the combinations again.',
         breaks:
-          'Breaks: a draft runs once a year with a known board. Meiosis runs constantly, and crossing over splices pieces of two prospects into one new player, which no draft can do.',
+          'You pick clothes on purpose, but each homologous pair orients at random. Crossing over also splices parts of two homologs into one new chromosome, like nothing in your drawers.',
       },
       table: {
-        caption: 'Variation multiplier sheet',
+        caption: 'Sources of variation',
         cols: ['Source', 'When', 'Multiplier'],
         rows: [
           ['Independent assortment', 'Metaphase I', '2ⁿ gamete combinations (n = haploid number)'],
@@ -93,7 +93,7 @@ export default {
       mnemonic:
         '"CIR: Cross, Independent, Random": Crossing over (prophase I), Independent assortment (metaphase I), Random fertilization. "Two to the n, not two times n."',
       palace:
-        'The Kraken\'s arms tear matching cards in half and tape the halves together the wrong way round (crossing over), with the sticky smell of tape. Eight more arms flip coins at the same time over a pile of 2ⁿ glowing hands (independent assortment), and a slot machine in the corner randomly pairs one sperm card with one egg card (random fertilization).',
+        'Speckle tears matching leaves in half and pastes the halves together the other way round (crossing over), with the sticky smell of tree sap. Every stone flips its leaf pair at the same time over a heap of 2ⁿ glowing piles (independent assortment), and a gust of wind pairs any sperm leaf with any egg leaf (random fertilization).',
       apply: [
         'For combination counts, use 2ⁿ with the haploid number, ignoring crossing over unless told otherwise.',
         'For zygotes from two parents, multiply: 2ⁿ × 2ⁿ.',
@@ -109,7 +109,7 @@ export default {
     },
     {
       id: 'mendelian-probability',
-      title: 'Mendel and the Odds',
+      title: 'Mendel and Probability',
       core:
         'The law of segregation says the two alleles of a gene separate into different gametes, so each gamete carries one; physically, this reflects homologous chromosomes separating during meiosis. The law of independent assortment says genes on different chromosomes sort into gametes independently. With complete dominance, Aa × Aa gives 1 AA : 2 Aa : 1 aa genotypes and a 3 : 1 phenotype ratio; a test cross (unknown × aa) reveals the genotype of a dominant-phenotype individual; AaBb × AaBb with unlinked genes gives 9 : 3 : 3 : 1. For multi-gene problems, solve each gene separately and multiply (product rule for independent events that must all happen). Use the sum rule to add probabilities of mutually exclusive outcomes, such as the two orders in which exactly one of two children is affected. For "at least one," use 1 − P(none). Conditional information changes the sample space: among unaffected children of two carriers, 2/3 are carriers. Each child is an independent event, so earlier children never change the odds for the next.',
       keyTerms: [
@@ -120,20 +120,20 @@ export default {
         ['sum rule', 'P(A or B) = P(A) + P(B) for mutually exclusive events'],
         ['genotype / phenotype', 'allele combination / observable trait'],
       ],
-      casino: {
+      valley: {
         analogy:
-          'This is an RTP table you can actually compute. Aa × Aa is like a slot with four equally likely stops: 1 AA, 2 Aa, 1 aa, so P(aa) = 1/4 on every pull. Two independent pulls both landing aa is 1/4 × 1/4 = 1/16 (product rule), and landing aa on either of two exclusive outcomes is a sum. Three aa children in a row does not make the fourth "due" for AA: the next pull is still exactly 1/4.',
+          'For Aa × Aa, say each parent flips one sandal: strap-up passes A and strap-down passes a, so P(aa) = 1/2 × 1/2 = 1/4 for every kit. Two particular kits both being aa is 1/4 × 1/4 = 1/16 (product rule), and three aa kits in a row do not make the fourth "due" for anything else.',
         breaks:
-          'Breaks: a slot\'s RTP is set by the house to keep an edge. Mendelian ratios come from meiosis and random fertilization, with no house edge and nothing paid out. The odds are just the biology.',
+          'This sandal picture assumes both parents are heterozygous. The chances depend on the parents\' genotypes: Aa × aa gives 1/2 for aa, and aa × aa gives 1.',
       },
-      hawks: {
+      everyday: {
         analogy:
-          'Each parent sends one pick per gene to the two-team draft. For each gene it is like a coin-toss call with known odds; when a question asks about several genes at once, you multiply the odds for each call, just as you would multiply independent coin tosses at kickoff.',
+          'It is like two kitchen coin flips with known chances: one flip for which allele comes from each parent. For several unlinked genes, solve each separately and multiply, just as you multiply the chances of independent flips.',
         breaks:
-          'Breaks: real coin tosses are 50/50, but gene odds depend on the parents\' genotypes (Aa × aa gives 1/2, Aa × Aa gives 1/4 for aa). Also, unlike a draft, nothing about the next child is affected by the last one.',
+          'Coins are always 50/50 and unrelated to anyone. Allele chances come from the parents\' genotypes, and linked genes do not behave like separate flips.',
       },
       table: {
-        caption: 'Single-gene paytable (complete dominance)',
+        caption: 'Single-gene crosses (complete dominance)',
         cols: ['Cross', 'P(AA)', 'P(Aa)', 'P(aa)', 'P(dominant phenotype)'],
         rows: [
           ['AA × AA', '1', '0', '0', '1'],
@@ -147,16 +147,16 @@ export default {
       mnemonic:
         '"AND = times, OR = plus, AT LEAST = one minus NONE." For Aa × Aa remember "1-2-1 / 3-1": genotypes 1:2:1, phenotypes 3:1.',
       palace:
-        'On the Draft Room whiteboard, a 4-box Punnett grid of two-letter combos drips with Kraken ink. One tentacle holds a giant × sign stamped "AND", another a + sign stamped "OR". A pair of fuzzy dice reading 1/4 keep rolling and landing on the same odds every throw, no matter what the last roll was.',
+        'In a square grid scratched in the mud by the Stepping Stones, four boxes of two-letter combos glisten. Speckle holds a big × twig marked "AND" and a + twig marked "OR". A pair of sandals, each landing strap-up or strap-down with equal chance, flop over again and again with the same odds every time, no matter what the last landing was.',
       apply: [
         'Write each parent\'s genotype and split the problem gene by gene.',
-        'Find each gene\'s probability from a 2×2 Punnett square or the paytable.',
+        'Find each gene\'s probability from a 2×2 Punnett square or the cross table.',
         'Multiply across genes (AND), add mutually exclusive outcomes (OR), and use 1 − P(none) for "at least one."',
         'Check for given information that shrinks the sample space (for example, "the child is unaffected").',
         'Reduce fractions and sanity-check: probabilities must stay between 0 and 1.',
       ],
       traps: [
-        'Thinking earlier children change the odds for the next child (gambler\'s fallacy).',
+        'Thinking earlier children change the odds for the next child (nothing is ever "due").',
         'Forgetting Aa can form two ways (1/2, not 1/4) in Aa × Aa.',
         'Adding probabilities when both events must happen.',
         'Answering 1/2 instead of 2/3 for "an unaffected child of two carriers is a carrier."',
@@ -175,20 +175,20 @@ export default {
         ['polygenic trait', 'a trait controlled by many genes, showing continuous variation'],
         ['X-linked', 'a gene on the X chromosome; males are hemizygous'],
       ],
-      casino: {
+      valley: {
         analogy:
-          'Mendel\'s 3 : 1 is the standard paytable; non-Mendelian patterns are alternate paytables for the same reels. In an X-linked game, the son\'s single X comes only from the mother\'s reel, so "given a son, P(affected)" reads straight off her reel, while "the next child is an affected son" also multiplies by the 1/2 chance of a son. Read which question is being asked before you pay out.',
+          'A son\'s single X comes only from his mother, like a kit handed one of her two sandals, while the father hands that son the Y. So "given a son, P(affected)" reads straight off her two X alleles, while "the next child is an affected son" also multiplies by the 1/2 chance of a son.',
         breaks:
-          'Breaks: a casino can swap paytables whenever it wants, but these patterns are fixed by where the genes are and how their products interact. And the sex of each child is another independent 1/2 event, never "balanced out" by earlier children.',
+          'A mother cannot choose which sandal to hand over, and the sex of each child is another independent 1/2 event, never "balanced out" by earlier children. This picture covers only X-linked genes.',
       },
-      hawks: {
+      everyday: {
         analogy:
-          'Incomplete dominance is a hybrid uniform blending home and away colors; codominance is a jersey with both colors in separate stripes. Pleiotropy is one injured star affecting the passing game, the run game, and special teams. Epistasis is a coach\'s decision to bench a player, which makes that player\'s talent irrelevant.',
+          'In a kitchen, red and white batter that bakes up pink resembles incomplete dominance, while a cake with distinct red patches and white patches resembles codominance. One broken fridge spoiling many dishes is pleiotropy; a power cut that makes the oven dial irrelevant is epistasis.',
         breaks:
-          'Breaks: uniforms are designed on purpose. Incomplete dominance is not true blending of alleles, because the original alleles come back out unchanged in the next generation.',
+          'Batter stays mixed forever, but incomplete dominance does not blend alleles: the original alleles come back out unchanged in later generations.',
       },
       table: {
-        caption: 'Off-script paytable',
+        caption: 'Off-script patterns',
         cols: ['Pattern', 'Signature', 'Example'],
         rows: [
           ['Incomplete dominance', 'Intermediate heterozygote; F2 1:2:1', 'Pink snapdragons'],
@@ -203,7 +203,7 @@ export default {
       mnemonic:
         '"Pink Is Incomplete, Spots are Co": blending look = incomplete, both visible = codominant. "Epi sits ON TOP": epistasis is one gene over another; "Pleio = PLENTY of effects."',
       palace:
-        'In the Draft Room, a pink snapdragon and a red-and-white roan calf sit at the table (incomplete vs. codominance). The Kraken holds an X card in one tentacle and hands it only to a son from the mother\'s deck, while a glowing mitochondrion rides on the mother\'s shoulder into every child\'s stack. Over everything, a giant "ee" card lies on top of the B deck, hiding it (epistasis).',
+        'On the Stepping Stones, a pink snapdragon and a red-and-white roan calf sit side by side (incomplete vs. codominance). Speckle holds an X leaf and gives a son only the one from his mother\'s pile, while a glowing mitochondrion rides on the mother\'s back into every child\'s pile. Over everything, a big leaf marked "ee" lies on top of the B leaves, hiding them (epistasis).',
       apply: [
         'Classify the pattern from the ratio or description first.',
         'For X-linked crosses, write X and Y alleles explicitly (XᴴXʰ × XᴴY) and split sons and daughters.',
@@ -229,17 +229,17 @@ export default {
         ['recombination frequency', 'recombinants ÷ total offspring × 100'],
         ['map unit (centimorgan)', '1% recombination frequency'],
       ],
-      casino: {
+      valley: {
         analogy:
-          'Treat a crossover like an independent random event along a chromosome: say each stretch of track has a small chance of a "cut." Two genes far apart have more track between them, so a cut between them is more likely. Recombination frequency is the observed hit rate, and over many offspring it estimates the distance, the same way a long-run hit rate estimates a game\'s true odds.',
+          'Picture two beads on a long vine that can snap at random spots and trade ends with a partner vine (crossing over). Beads far apart have more vine between them, so they get separated more often; the recombination frequency counted over many offspring estimates the distance.',
         breaks:
-          'Breaks: the estimate tops out near 50%, because when genes are far apart, multiple crossovers make them look unlinked. Crossover rates also vary along real chromosomes, so map units are not exact physical distances.',
+          'The estimate tops out near 50%, because with genes far apart, multiple crossovers make them look unlinked. Crossover rates also vary along real chromosomes, so map units are not exact physical distances.',
       },
-      hawks: {
+      everyday: {
         analogy:
-          'Linked genes are two teammates who always ride the same bus to the stadium. They arrive together unless the roster gets split at a stop (crossover), and teammates sitting at opposite ends of a long bus are the most likely to end up separated.',
+          'Two friends sharing a long group-chat screenshot are like linked genes: say it gets cropped at one random spot. Messages far apart are more likely to end up on different sides of the cut than neighboring ones.',
         breaks:
-          'Breaks: a bus split is someone\'s decision. Crossing over is a random molecular event during prophase I, and there is no "seat chart" that fixes who gets split.',
+          'Cropping is someone\'s decision and discards the rest. Crossing over is a random event in prophase I that exchanges matching segments between homologs, so nothing is simply thrown away.',
       },
       table: {
         caption: 'Map distance worksheet',
@@ -255,7 +255,7 @@ export default {
       mnemonic:
         '"Few are new": the few (small) classes are the new combinations, the recombinants. "Biggest gap = the ends."',
       palace:
-        'In the Draft Room, the Kraken stretches a measuring tape across the whiteboard. Every time two cards it taped together the "wrong way round" fall out of the deck (recombinants), it stamps one inch per 1%. The two cards farthest apart on the tape are pinned at the ends with a loud thunk, and the third gene card hangs in the middle.',
+        'Along the Stepping Stones, Speckle stretches a knotted measuring vine from stone to stone. Every time two leaves she pasted together "the other way round" turn up (recombinants), she presses one pawprint per 1%. The two leaves farthest apart on the vine are pinned at the ends with a loud clack, and the third gene leaf hangs in the middle.',
       apply: [
         'Identify parental classes from the dihybrid\'s arrangement; recombinants are the other two.',
         'Divide recombinants by the TOTAL, multiply by 100, and call it map units.',
@@ -281,17 +281,17 @@ export default {
         ['critical value', 'the χ² cutoff at p = 0.05 for the given df'],
         ['fail to reject', 'chance can explain the deviation; not proof the hypothesis is true'],
       ],
-      casino: {
+      valley: {
         analogy:
-          'Chi-square is the audit a regulator runs on a game\'s RTP sheet. Say a machine claims 3 : 1 outcomes; over many pulls you count what really happened, compute χ², and compare to the critical value. A small χ² means the counts are consistent with the posted odds; a big χ² means the machine probably does not run the paytable it claims.',
+          'Say Speckle claims her seedlings should come out 3 pointed leaves : 1 round, and you count 70 pointed and 30 round. Chi-square asks whether the gap from the expected 75 : 25 is ordinary chance, by comparing χ² with the critical value.',
         breaks:
-          'Breaks: a regulator suspects tampering, but in genetics a big χ² points to biology (linked genes, lethal alleles, epistasis), not cheating. And passing the audit never proves the posted odds are exactly right.',
+          'Failing to reject never proves Speckle\'s ratio is right; other ratios could fit those counts too. A big χ² says the ratio fits poorly, not which explanation (linkage, lethality, epistasis) is the reason.',
       },
-      hawks: {
+      everyday: {
         analogy:
-          'Say a scouting report predicts a team calls 3 runs for every 1 pass. You chart a game and get 70 runs and 30 passes. Chi-square asks whether that gap from the predicted 75 : 25 is ordinary game-to-game noise or a sign the report is wrong.',
+          'Say a trail mix label promises raisins and nuts at 3 : 1, and your 100 pieces come out 70 and 30. Chi-square measures how far observed counts sit from the expected 75 and 25, and whether chance can reasonably explain it.',
         breaks:
-          'Breaks: football plays are called on purpose and are not independent identical trials. Offspring are independent outcomes of meiosis and fertilization, which is what makes the test valid in genetics.',
+          'Pieces scooped from a poorly stirred bag are not independent. The test relies on independent outcomes, which offspring from separate fertilizations usually are, and it needs counts, not percentages.',
       },
       table: {
         caption: 'Critical values (p = 0.05)',
@@ -306,7 +306,7 @@ export default {
       mnemonic:
         '"O minus E, squared, over E; classes minus one for df." "Big chi, say bye (reject); small chi, stay (fail to reject)."',
       palace:
-        'On the Draft Room wall hangs a giant lit-up critical-value scoreboard reading 3.84, 5.99, 7.81, 9.49. The Kraken subtracts expected cards from observed cards, squares each pile into a cube with a crunch, divides by the expected pile, and slams the total against the scoreboard: if it is bigger, a buzzer screams REJECT.',
+        'On the tallest stepping stone, four numbers glow in lantern light: 3.84, 5.99, 7.81, 9.49. Speckle subtracts expected leaves from observed leaves, squares each difference into a crunchy little square, divides by the expected pile, adds them up, and holds the total against the stone: if it is bigger, a frog bellows REJECT.',
       apply: [
         'State the null hypothesis: the offspring fit the expected ratio.',
         'Compute expected counts from the total and the ratio.',
@@ -334,17 +334,17 @@ export default {
         ['trisomy / monosomy', 'three copies / one copy of a chromosome'],
         ['karyotype', 'an ordered picture of an individual\'s chromosomes'],
       ],
-      casino: {
+      valley: {
         analogy:
-          'A pedigree is a hand history: you read past deals to infer the rules of the game (dominant or recessive, autosomal or X-linked), not to predict the next card from the last. Nondisjunction is a misdeal where both cards of a pair land in one hand: that hand plays with an extra card, the other is short one, and a meiosis I misdeal fouls all four hands.',
+          'A leaf family tree is a record you read to infer how a trait is inherited (dominant or recessive, autosomal or X-linked). Nondisjunction is a misdeal in which both leaves of a pair land in one pile: that gamete has an extra chromosome and its partner is short one, and if it happens in meiosis I all four piles come out wrong.',
         breaks:
-          'Breaks: reading a hand history to find the rules is fine, but the family\'s past children never change the odds for the next child. A misdeal can be redealt; an aneuploid zygote cannot be fixed.',
+          'A misdeal can be redealt, but an aneuploid zygote cannot be fixed that way. A pedigree also shows what happened, and earlier children never change the chances for the next one.',
       },
-      hawks: {
+      everyday: {
         analogy:
-          'Reading a pedigree is like watching film to figure out a team\'s scheme: "every time the father has it, all his daughters do" is a tell, the same way a formation tips a play. Nondisjunction is a roster error where one squad takes the field with 12 and another with 10.',
+          'Reading a pedigree is like scrolling back through a long group chat to work out an unwritten rule from who did what. Nondisjunction is two socks of a pair clinging together into one laundry basket, leaving the other basket with none.',
         breaks:
-          'Breaks: a coach chooses a scheme. Inheritance patterns follow from where the gene sits (autosome, X, Y, mitochondria) and how alleles interact, with no strategy.',
+          'People in a chat choose their behavior, but inheritance follows from where a gene sits and how its alleles interact. And a gamete with an extra or missing chromosome is not a mix-up you notice and undo.',
       },
       table: {
         caption: 'Pedigree tells',
@@ -361,7 +361,7 @@ export default {
       mnemonic:
         '"Two healthy make a sick kid? Recessive hid. Two sick make a healthy kid? Dominant did." For nondisjunction: "Error in ONE, ALL are done; error in TWO, HALF are through."',
       palace:
-        'On the Draft Room table, a family tree of draft cards is laid out with shaded and open squares and circles. The Kraken\'s tentacle refuses to let go of one pair of cards, so one hand gets 3 chromosome-21 cards (trisomy) with a sour smell of spilled ink, and another hand gets none.',
+        'In the mud beside the stones, a family tree of pressed leaves is laid out with shaded and open squares and circles. Speckle refuses to let go of one pair of leaves, so one pile gets 2 chromosome-21 leaves and, after fertilization, a child with 3 (trisomy), with a sour smell of crushed stems, while the partner pile gets none.',
       apply: [
         'Look first for unaffected parents with an affected child (recessive) or affected parents with an unaffected child (dominant).',
         'Test X-linkage: check fathers and daughters, and mothers and sons.',
@@ -386,22 +386,22 @@ export default {
         ['norm of reaction', 'the range of phenotypes one genotype can produce across environments'],
         ['PKU', 'a genetic disorder whose symptoms can be prevented by diet'],
       ],
-      casino: {
+      valley: {
         analogy:
-          'Say one slot model is installed in two casinos with different payout settings. The machine hardware (genotype) is identical, but the settings (environment) change what pays out (phenotype). Reading the paytable means knowing both the machine and the setting.',
+          'Suppose two cuttings from one hydrangea go to different sides of the valley, one into acidic soil and one into basic soil. The shared DNA is the genotype, the soil is the environment, and blue or pink blooms are the phenotypes.',
         breaks:
-          'Breaks: a casino tunes payout settings on purpose to keep its edge. Environmental effects on organisms are not chosen and give no "edge"; they come from how proteins and gene expression respond to conditions.',
+          'A plant does not choose its color and its genes have not changed. Not every trait is this responsive: how far the environment can move a phenotype depends on the genotype\'s norm of reaction.',
       },
-      hawks: {
+      everyday: {
         analogy:
-          'The same playbook (genotype) looks different in a dry September game than in a December downpour at Lumen Field: say the rain makes the team run more and throw less. Same plan, different results, depending on conditions.',
+          'One bread recipe (genotype) can give a tall loaf in a warm kitchen and a dense one in a cold kitchen, say, from the very same card. The conditions change the result (phenotype), while the written recipe stays as it was.',
         breaks:
-          'Breaks: a coach changes plays on purpose. A hydrangea does not decide to turn blue; soil chemistry changes which pigment form shows, with no choice involved.',
+          'A baker can adjust the recipe or the room on purpose. Organisms do not decide: the differences come from how proteins and gene expression respond to conditions.',
       },
       mnemonic:
-        '"Genes load the dice, environment rolls them": the genotype sets the possible range, and the conditions pick where in that range the phenotype lands.',
+        '"Genes set the range, environment picks the spot": the genotype sets the possible range, and the conditions pick where in that range the phenotype lands.',
       palace:
-        'In a corner of the Draft Room, a hydrangea in a pot of acidic soil glows blue while its identical twin in basic soil glows pink. A Himalayan rabbit sits on an ice pack with dark ears, and a turtle egg on a heat lamp hatches with a tiny jersey whose number depends on the thermostat.',
+        'Beside the Stepping Stones, a hydrangea in a pot of acidic soil glows blue while its genetically identical twin in basic soil glows pink. A Himalayan rabbit sits on a cold stone with dark ears, and a turtle egg warmed by a lantern hatches female or male depending on how warm it was kept.',
       apply: [
         'If the genotype is the same but phenotypes differ, name the environmental factor (temperature, pH, diet, day length).',
         'Explain the mechanism when possible, for example a temperature-sensitive enzyme.',
@@ -416,9 +416,9 @@ export default {
   ],
   strategy: {
     memorize: [
-      'Walk the Draft Room in order: zipping decks (meiosis), torn-and-taped cards (variation), Punnett whiteboard with × and + (probability), pink snapdragon and roan calf (non-Mendelian), measuring tape (linkage), critical-value scoreboard (chi-square), family tree of cards (pedigrees), blue/pink hydrangeas (environment).',
+      'Walk the Stepping Stones in order: stitched leaf decks (meiosis), torn-and-pasted leaves (variation), mud Punnett grid with × and + (probability), pink snapdragon and roan calf (non-Mendelian), knotted vine (linkage), glowing critical values (chi-square), leaf family tree (pedigrees), blue and pink hydrangeas (environment).',
       'Memorize the four critical values as a chant: "3.84, 5.99, 7.81, 9.49" and drill it on days 1, 3, 7, and 14.',
-      'Make one card for the single-gene paytable (AA, Aa, aa from each cross) and quiz it until each cross is instant.',
+      'Make one card for the single-gene cross table (AA, Aa, aa from each cross) and quiz it until each cross is instant.',
       'Keep two contrast cards: homologs vs. sister chromatids, and epistasis vs. pleiotropy.',
       'Learn the six pedigree tells as a flowchart: recessive/dominant first, then X-linkage, then maternal.',
     ],

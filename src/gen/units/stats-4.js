@@ -1,5 +1,5 @@
 // AP Statistics (2026–27 framework) Unit 4: Inference for Quantitative Data: Means.
-// Arena: The 12 Flag Deck. Boss: Tailgate the t-Titan.
+// Stop: The Yuzu Grove. Rival: Truffle the Boar.
 // Every numeric distractor comes from a named mistake (see comments).
 import { factPool, scenario, fmt, round, zStar } from '../core.js'
 
@@ -58,19 +58,19 @@ const NS_SMALL = Array.from({ length: 26 }, (_, i) => i + 5) // n 5..30 so df an
 // m = [lo, hi] for the sample mean, s = [lo, hi] for the SD, dp = decimals shown
 // ---------------------------------------------------------------------------
 const CTX = [
-  { what: 'wait time at the gate', pop: 'fans entering Lumen Field on game day', who: 'fans', unit: 'minutes', m: [8, 30], s: [2, 9], dp: 1 },
-  { what: 'tailgate food spending', pop: 'tailgaters in the stadium lots', who: 'tailgaters', unit: 'dollars', m: [25, 90], s: [6, 30], dp: 1 },
-  { what: 'slot session length', pop: 'sessions on the Emerald Reel', who: 'sessions', unit: 'minutes', m: [20, 120], s: [8, 40], dp: 1 },
-  { what: 'game-day rainfall', pop: 'home game days', who: 'game days', unit: 'mm', m: [2, 25], s: [1, 8], dp: 1 },
-  { what: 'peak crowd noise', pop: 'home-game quarters', who: 'quarters', unit: 'decibels', m: [95, 125], s: [2, 8], dp: 1 },
-  { what: 'light-rail ride time to the stadium', pop: 'game-day light-rail trips', who: 'trips', unit: 'minutes', m: [12, 40], s: [2, 10], dp: 1 },
-  { what: 'keno session spending', pop: 'keno sessions at the casino', who: 'sessions', unit: 'dollars', m: [15, 60], s: [4, 20], dp: 1 },
-  { what: 'net result per blackjack session', pop: 'blackjack sessions at the Rain City table', who: 'sessions', unit: 'dollars', m: [-60, 20], s: [20, 80], dp: 1 },
-  { what: 'ferry crossing time', pop: 'game-day ferry crossings', who: 'crossings', unit: 'minutes', m: [30, 40], s: [1, 4], dp: 1 },
-  { what: '40-yard dash time', pop: 'training-camp invitees', who: 'invitees', unit: 'seconds', m: [4.4, 5.2], s: [0.08, 0.3], dp: 2 },
-  { what: 'time in line for garlic fries', pop: 'concession customers', who: 'customers', unit: 'minutes', m: [5, 25], s: [2, 8], dp: 1 },
-  { what: 'practice field-goal distance', pop: 'made practice field goals', who: 'kicks', unit: 'yards', m: [30, 50], s: [4, 10], dp: 1 },
-  { what: 'parking cost near the stadium', pop: 'stadium-area parking lots', who: 'lots', unit: 'dollars', m: [20, 70], s: [5, 20], dp: 1 },
+  { what: 'wait time at the gate', pop: 'guests entering the bathhouses on weekends', who: 'guests', unit: 'minutes', m: [8, 30], s: [2, 9], dp: 1 },
+  { what: 'picnic food spending', pop: 'picnic groups along the lakeshore', who: 'picnic groups', unit: 'dollars', m: [25, 90], s: [6, 30], dp: 1 },
+  { what: 'study session length', pop: 'sessions at the Study Springs', who: 'sessions', unit: 'minutes', m: [20, 120], s: [8, 40], dp: 1 },
+  { what: 'daily rainfall', pop: 'spring days in the valley', who: 'days', unit: 'mm', m: [2, 25], s: [1, 8], dp: 1 },
+  { what: 'peak drumming loudness', pop: 'songs played by festival drum circles', who: 'songs', unit: 'decibels', m: [95, 125], s: [2, 8], dp: 1 },
+  { what: 'bus ride time to school', pop: 'weekday bus trips to school', who: 'trips', unit: 'minutes', m: [12, 40], s: [2, 10], dp: 1 },
+  { what: 'craft-stall spending', pop: 'visits to the valley craft stalls', who: 'visits', unit: 'dollars', m: [15, 60], s: [4, 20], dp: 1 },
+  { what: 'daily net cash-box change', pop: 'market days at the valley juice stalls', who: 'market days', unit: 'dollars', m: [-60, 20], s: [20, 80], dp: 1 },
+  { what: 'rowboat crossing time', pop: 'rowboat crossings of the lake', who: 'crossings', unit: 'minutes', m: [30, 40], s: [1, 4], dp: 1 },
+  { what: 'rope-bridge crossing time', pop: 'visitors to the rope bridge', who: 'visitors', unit: 'seconds', m: [4.4, 5.2], s: [0.08, 0.3], dp: 2 },
+  { what: 'time in line for steamed buns', pop: 'snack-stall customers', who: 'customers', unit: 'minutes', m: [5, 25], s: [2, 8], dp: 1 },
+  { what: 'stone-throw distance', pop: 'practice throws at the pebble beach', who: 'throws', unit: 'yards', m: [30, 50], s: [4, 10], dp: 1 },
+  { what: 'nightly campsite fee', pop: 'campsites in the mountain region', who: 'campsites', unit: 'dollars', m: [20, 70], s: [5, 20], dp: 1 },
 ]
 const steps = (r, dp) => Math.round((r[1] - r[0]) * 10 ** dp) + 1
 const draw = (rng, r, dp) => round(r[0] + rng.int(0, steps(r, dp) - 1) / 10 ** dp, dp)
@@ -78,23 +78,23 @@ const GRID = CTX.reduce((sum, c) => sum + steps(c.m, c.dp) * steps(c.s, c.dp), 0
 const unitDp = (c) => c.dp + 1 // show computed answers one place finer than the data
 
 const PAIRED = [
-  { what: 'gate wait time', subj: 'fans', a: 'with the old scanners', b: 'with the new scanners', unit: 'minutes', m: [10, 30], s: [2, 8], dp: 1, dstep: 0.1, dd: 1 },
-  { what: '40-yard dash time', subj: 'camp invitees', a: 'before camp', b: 'after camp', unit: 'seconds', m: [4.5, 5.1], s: [0.08, 0.25], dp: 2, dstep: 0.002, dd: 3 },
-  { what: 'session spending', subj: 'loyalty members', a: 'on a regular night', b: 'on a promo night', unit: 'dollars', m: [20, 80], s: [5, 25], dp: 1, dstep: 0.2, dd: 1 },
-  { what: 'commute time to the stadium', subj: 'commuters', a: 'before the new light-rail line', b: 'after the new line', unit: 'minutes', m: [20, 60], s: [4, 15], dp: 1, dstep: 0.2, dd: 1 },
-  { what: 'hands dealt per hour', subj: 'dealers', a: 'before training', b: 'after training', unit: 'hands', m: [50, 90], s: [4, 12], dp: 1, dstep: 0.2, dd: 1 },
-  { what: 'kick accuracy score', subj: 'kickers', a: 'in dry weather', b: 'in Seattle rain', unit: 'points', m: [60, 95], s: [4, 12], dp: 1, dstep: 0.2, dd: 1 },
-  { what: 'heart rate during the fourth quarter', subj: 'fans', a: 'at an away-game watch party', b: 'at a home game', unit: 'beats per minute', m: [70, 110], s: [5, 15], dp: 1, dstep: 0.2, dd: 1 },
+  { what: 'gate wait time', subj: 'guests', a: 'with the old ticket stamps', b: 'with the new ticket stamps', unit: 'minutes', m: [10, 30], s: [2, 8], dp: 1, dstep: 0.1, dd: 1 },
+  { what: 'rope-bridge crossing time', subj: 'campers', a: 'before a balance lesson', b: 'after a balance lesson', unit: 'seconds', m: [4.5, 5.1], s: [0.08, 0.25], dp: 2, dstep: 0.002, dd: 3 },
+  { what: 'market spending', subj: 'club members', a: 'on a regular night', b: 'on a lantern night', unit: 'dollars', m: [20, 80], s: [5, 25], dp: 1, dstep: 0.2, dd: 1 },
+  { what: 'commute time to school', subj: 'students', a: 'before the new footbridge', b: 'after the new footbridge', unit: 'minutes', m: [20, 60], s: [4, 15], dp: 1, dstep: 0.2, dd: 1 },
+  { what: 'buns folded per hour', subj: 'bakers', a: 'before training', b: 'after training', unit: 'buns', m: [50, 90], s: [4, 12], dp: 1, dstep: 0.2, dd: 1 },
+  { what: 'target-toss score', subj: 'players', a: 'in dry weather', b: 'in steady rain', unit: 'points', m: [60, 95], s: [4, 12], dp: 1, dstep: 0.2, dd: 1 },
+  { what: 'heart rate while listening to music', subj: 'guests', a: 'during a quiet song', b: 'during a loud song', unit: 'beats per minute', m: [70, 110], s: [5, 15], dp: 1, dstep: 0.2, dd: 1 },
 ]
 const GROUPS = [
-  { what: 'gate wait time', g1: 'fans at the north gate', g2: 'fans at the south gate', unit: 'minutes', m: [8, 30], s: [2, 9], dp: 1 },
-  { what: 'session length', g1: 'Emerald Reel sessions', g2: 'Puget Gold sessions', unit: 'minutes', m: [20, 120], s: [8, 40], dp: 1 },
-  { what: 'tailgate spending', g1: 'Seattle tailgaters', g2: 'Tacoma tailgaters', unit: 'dollars', m: [25, 90], s: [6, 30], dp: 1 },
-  { what: 'peak crowd noise', g1: 'night-game quarters', g2: 'day-game quarters', unit: 'decibels', m: [95, 125], s: [2, 8], dp: 1 },
-  { what: 'keno spending', g1: 'members sent an email promo', g2: 'members sent a text promo', unit: 'dollars', m: [15, 60], s: [4, 20], dp: 1 },
-  { what: 'ride time', g1: 'light-rail trips', g2: 'bus trips', unit: 'minutes', m: [12, 40], s: [2, 10], dp: 1 },
-  { what: 'line time for garlic fries', g1: 'customers at stand A', g2: 'customers at stand B', unit: 'minutes', m: [5, 25], s: [2, 8], dp: 1 },
-  { what: 'practice field-goal distance', g1: 'kicks with the new cleats', g2: 'kicks with the old cleats', unit: 'yards', m: [30, 50], s: [4, 10], dp: 1 },
+  { what: 'gate wait time', g1: 'guests at the north gate', g2: 'guests at the south gate', unit: 'minutes', m: [8, 30], s: [2, 9], dp: 1 },
+  { what: 'study session length', g1: 'morning sessions', g2: 'evening sessions', unit: 'minutes', m: [20, 120], s: [8, 40], dp: 1 },
+  { what: 'picnic spending', g1: 'lakeside picnic groups', g2: 'hilltop picnic groups', unit: 'dollars', m: [25, 90], s: [6, 30], dp: 1 },
+  { what: 'peak drumming loudness', g1: 'evening songs', g2: 'afternoon songs', unit: 'decibels', m: [95, 125], s: [2, 8], dp: 1 },
+  { what: 'craft-stall spending', g1: 'members sent an email notice', g2: 'members sent a text notice', unit: 'dollars', m: [15, 60], s: [4, 20], dp: 1 },
+  { what: 'ride time', g1: 'tram trips', g2: 'bus trips', unit: 'minutes', m: [12, 40], s: [2, 10], dp: 1 },
+  { what: 'line time for steamed buns', g1: 'customers at stand A', g2: 'customers at stand B', unit: 'minutes', m: [5, 25], s: [2, 8], dp: 1 },
+  { what: 'stone-throw distance', g1: 'throws with flat stones', g2: 'throws with round stones', unit: 'yards', m: [30, 50], s: [4, 10], dp: 1 },
 ]
 const GGRID = GROUPS.reduce((sum, c) => sum + steps(c.m, c.dp) * steps(c.s, c.dp), 0)
 
@@ -426,7 +426,7 @@ const WHY = {
     'df = 2n − 2, where n is the number of pairs.': 'A paired analysis is a one-sample t on n differences, so df = n − 1.',
     'The Normal check must be done separately on each original column.': 'The analysis uses the differences, so check the differences for strong skewness or outliers.',
     'Pairing always increases the standard error.': 'Pairing usually DECREASES the SE because it removes subject-to-subject variation.',
-    'Measurements on two separate random samples of fans are paired data.': 'Separate samples are independent groups. Pairing needs the same subjects or deliberately matched subjects.',
+    'Measurements on two separate random samples of guests are paired data.': 'Separate samples are independent groups. Pairing needs the same subjects or deliberately matched subjects.',
     'The mean difference must be computed as the larger minus the smaller value for each pair.': 'Use one fixed order (for example, after − before) for every pair. Otherwise the signs carry no meaning.',
     'Paired data need the two columns to have equal standard deviations.': 'No such condition exists. Only the differences matter.',
     'Paired t procedures are for categorical data.': 'Paired t procedures are for quantitative measurements.',
@@ -568,7 +568,7 @@ const facts = [
       'The standard error is √(s₁²/n + s₂²/n).',
       'The Normal check must be done separately on each original column.',
       'Pairing always increases the standard error.',
-      'Measurements on two separate random samples of fans are paired data.',
+      'Measurements on two separate random samples of guests are paired data.',
       'The mean difference must be computed as the larger minus the smaller value for each pair.',
       'Paired data need the two columns to have equal standard deviations.',
       'Paired t procedures are for categorical data.',
@@ -654,50 +654,50 @@ const scenarios = [
         label: 'One-sample t interval for μ',
         why: 'One quantitative variable, one sample, and the goal is to ESTIMATE a mean: one-sample t interval.',
         contexts: [
-          'A random sample of 25 tailgaters reports dollars spent on food. Estimate the mean for all tailgaters.',
-          'A random sample of 40 game days records rainfall in millimeters. Give a range of plausible values for the mean.',
-          'A casino logs the length of 35 randomly chosen slot sessions and wants to estimate the average length.',
-          'A random sample of 18 ferry crossings is timed to estimate the average crossing time.',
+          'A random sample of 25 picnickers reports dollars spent on food. Estimate the mean for all picnickers.',
+          'A random sample of 40 spring days records rainfall in millimeters. Give a range of plausible values for the mean.',
+          'A library logs the length of 35 randomly chosen study-room visits and wants to estimate the average length.',
+          'A random sample of 18 rowboat crossings is timed to estimate the average crossing time.',
         ],
       },
       {
         label: 'One-sample t test for μ',
         why: 'One sample compared to a claimed mean μ₀: one-sample t test.',
         contexts: [
-          'The team says average gate wait is 15 minutes. A random sample of 30 fans is used to test whether it is longer.',
-          'A machine is advertised to have sessions averaging 45 minutes. A random sample of 22 sessions tests the claim.',
-          'A parking app claims lots near the stadium average $40. A random sample of 28 lots tests whether the mean differs.',
-          'A vendor claims fries take 10 minutes on average. A random sample of 16 customers is timed to test whether it is more.',
+          'The bathhouse says average gate wait is 15 minutes. A random sample of 30 guests is used to test whether it is longer.',
+          'A study club is advertised to have sessions averaging 45 minutes. A random sample of 22 sessions tests the claim.',
+          'A travel app claims campsites in the region average $40. A random sample of 28 campsites tests whether the mean differs.',
+          'A vendor claims buns take 10 minutes on average. A random sample of 16 customers is timed to test whether it is more.',
         ],
       },
       {
         label: 'Paired t procedure on the differences',
         why: 'Two measurements on the SAME subjects (or matched pairs): analyze the differences with a paired t procedure.',
         contexts: [
-          'Twenty camp invitees run the 40-yard dash before and after a speed program.',
-          'The same 15 dealers are timed dealing hands before and after a training course.',
-          'Each of 24 fans rates the crowd noise at a day game and at a night game.',
-          'Eighteen pairs of twins: one twin tries the new cleats and the other the old cleats; kick distances are compared.',
+          'Twenty campers are timed crossing the rope bridge before and after a balance lesson.',
+          'The same 15 bakers are timed folding buns before and after a training course.',
+          'Each of 24 guests rates the noise level at a morning show and at an evening show.',
+          'Eighteen pairs of twins: one twin tries the new paddle and the other the old paddle; paddling distances are compared.',
         ],
       },
       {
         label: 'Two-sample t procedure',
         why: 'Two INDEPENDENT groups and a quantitative variable: two-sample t interval or test.',
         contexts: [
-          'Independent random samples of north-gate and south-gate fans are timed to compare mean wait times.',
-          'Loyalty members are randomly assigned to an email or a text promo, and spending is compared.',
-          'Random samples of Seattle and Tacoma tailgaters are compared on mean food spending.',
-          'Random samples of light-rail trips and bus trips are compared on mean ride time.',
+          'Independent random samples of north-gate and south-gate guests are timed to compare mean wait times.',
+          'Club members are randomly assigned to an email or a text notice, and spending is compared.',
+          'Random samples of lakeside and hilltop picnickers are compared on mean food spending.',
+          'Random samples of tram trips and bus trips are compared on mean ride time.',
         ],
       },
       {
         label: 'One-proportion z procedure',
         why: 'The variable is categorical (yes/no), so the parameter is a proportion, not a mean.',
         contexts: [
-          'A random sample of 300 fans is asked whether they own a 12 flag.',
-          'A random sample of 500 slot spins records whether each triggered a bonus.',
-          'A random sample of 200 tailgaters is asked whether they grill salmon.',
-          'A random sample of 400 ferry riders is asked whether they carry an umbrella.',
+          'A random sample of 300 guests is asked whether they own a yuzu towel.',
+          'A random sample of 500 planted seeds records whether each one sprouted.',
+          'A random sample of 200 picnickers is asked whether they brought tea.',
+          'A random sample of 400 tram riders is asked whether they carry an umbrella.',
         ],
       },
     ],
@@ -711,39 +711,39 @@ const scenarios = [
         label: 'Random: no random sample or random assignment',
         why: 'Self-selected or convenience data fail the Random condition, so results may be biased.',
         contexts: [
-          'Fans who chose to answer a stadium app survey report how long they waited at the gate.',
+          'Guests who chose to answer a bathhouse app survey report how long they waited at the gate.',
           'A host records how much the first 20 people at the buffet spent.',
-          'Players who volunteered for a study report how long their slot sessions lasted.',
-          'A reporter times the ferry crossings she happened to ride this month.',
+          'Students who volunteered for a survey report how long their study sessions lasted.',
+          'A reporter times the rowboat crossings she happened to ride this month.',
         ],
       },
       {
         label: '10%: sample is more than 10% of the population',
         why: 'Sampling without replacement needs n ≤ 0.10N for observations to be close to independent.',
         contexts: [
-          'A random sample of 25 of the 90 employees in the stadium kitchen reports hourly wages.',
-          'A random sample of 40 of the 150 dealers is timed per hand.',
-          'A random sample of 12 of the 53 players on a roster is timed in the 40-yard dash.',
-          'A random sample of 30 of the 120 suites is checked for average occupancy.',
+          'A random sample of 25 of the 90 employees in the lodge kitchen reports hourly wages.',
+          'A random sample of 40 of the 150 bakers is timed per bun.',
+          'A random sample of 12 of the 53 members of a hiking club is timed on the rope bridge.',
+          'A random sample of 30 of the 120 cabins is checked for average occupancy.',
         ],
       },
       {
         label: 'Normal/Large Sample: small n with strong skewness or outliers',
         why: 'With n < 30, strong skewness or outliers in the sample make the t procedure unreliable.',
         contexts: [
-          'A random sample of 10 tailgaters\' spending includes one person who spent $900.',
-          'A random sample of 12 slot sessions is strongly skewed right, with one session of 6 hours.',
-          'A random sample of 8 game days has rainfall values that are strongly skewed with a high outlier.',
-          'A random sample of 14 parking prices shows two extreme outliers on a boxplot.',
+          'A random sample of 10 shoppers\' spending includes one person who spent $900.',
+          'A random sample of 12 study sessions is strongly skewed right, with one session of 6 hours.',
+          'A random sample of 8 spring days has rainfall values that are strongly skewed with a high outlier.',
+          'A random sample of 14 campsite fees shows two extreme outliers on a boxplot.',
         ],
       },
       {
         label: 'Wrong structure: paired data analyzed as two independent samples',
         why: 'Measurements on the same subjects are dependent; analyze the differences with a paired procedure instead.',
         contexts: [
-          'The same 20 fans are timed at the gate before and after new scanners, and a two-sample t test is run.',
-          'Each of 15 kickers kicks in dry weather and in rain, and the two columns are treated as independent samples.',
-          'The same 18 dealers are timed before and after training, analyzed with a two-sample t interval.',
+          'The same 20 guests are timed at the gate before and after new ticket stamps, and a two-sample t test is run.',
+          'Each of 15 players tosses beanbags in dry weather and in rain, and the two columns are treated as independent samples.',
+          'The same 18 bakers are timed before and after training, analyzed with a two-sample t interval.',
           'Twins are split between two diets and analyzed as two independent groups.',
         ],
       },
@@ -751,10 +751,10 @@ const scenarios = [
         label: 'None: conditions are met',
         why: 'Random sample, under 10% of the population, and either n ≥ 30 or a sample with no strong skewness or outliers.',
         contexts: [
-          'A random sample of 45 of thousands of tailgaters reports spending; the histogram is moderately skewed.',
-          'A random sample of 20 ferry crossings has a roughly symmetric dotplot with no outliers.',
-          'A random sample of 60 game-day light-rail trips is timed; the boxplot is slightly skewed.',
-          'A random sample of 16 fans\' wait times shows a fairly symmetric histogram with no outliers.',
+          'A random sample of 45 of thousands of shoppers reports spending; the histogram is moderately skewed.',
+          'A random sample of 20 rowboat crossings has a roughly symmetric dotplot with no outliers.',
+          'A random sample of 60 weekday bus trips is timed; the boxplot is slightly skewed.',
+          'A random sample of 16 guests\' wait times shows a fairly symmetric histogram with no outliers.',
         ],
       },
     ],
@@ -766,5 +766,5 @@ export default {
   generators: [...calc, ...facts, ...scenarios],
 }
 
-// Shared with the Red Zone free-response templates (src/gen/frq/stats.js).
+// Shared with the Long Soak free-response templates (src/gen/frq/stats.js).
 export { TT, tStar, CTX as MEAN_CONTEXTS, draw as drawInRange }

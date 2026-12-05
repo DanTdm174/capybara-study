@@ -1,9 +1,9 @@
-// Playbook chapter: AP Statistics (2026–27) Unit 2, Probability, Random Variables, and Probability Distributions.
-// Locus: The Main Concourse. Boss: Binomialisk the Coin-Flip Hydra.
+// Field Guide chapter: AP Statistics (2026–27) Unit 2, Probability, Random Variables, and Probability Distributions.
+// Locus: The Sandal Shelf. Rival: Dabble the Duck.
 // 2027 scope: no "trials until first success" distribution and no totals/differences of random variables.
 export default {
   unitId: 'stats-2',
-  hook: 'CHOWDER STEAM ON THE MAIN CONCOURSE. Binomialisk the Coin-Flip Hydra swears your luck is DUE. It is lying: every head flips on its own. Read the paytable, not the streak.',
+  hook: 'First light at the Sandal Shelf. Dabble the Duck is sure a strap-up sandal is due after five strap-downs in a row. Each flip is independent, so read the probabilities, not the streak.',
   bigIdea: 'Probability is long-run relative frequency; the addition, multiplication, and conditional rules combine events; and a random variable\'s distribution (including the binomial) is summarized by its mean (expected value) and standard deviation.',
   concepts: [
     {
@@ -17,16 +17,16 @@ export default {
         ['complement rule', 'P(not A) = 1 − P(A)'],
         ['simulation', 'imitating a random process with a chance device to estimate probabilities'],
       ],
-      casino: {
-        analogy: 'Read RTP like the law of large numbers: say a machine is certified at 92% RTP. Over millions of spins, total payouts approach 92% of total bets; over your 40 spins, anything can happen. The certification describes the long run only.',
-        breaks: 'A losing streak does not make a win "due"; the machine has no memory, so the law of large numbers works by swamping early results with many more trials, never by correcting them.',
+      valley: {
+        analogy: 'Suppose a flipped sandal lands strap-up with probability 0.5, and Dabble records every flip on the long paper tally. Over thousands of flips the proportion of strap-ups settles near 0.5, but in the next 10 flips, 8 strap-ups can happen. The probability describes the long run only.',
+        breaks: 'A run of strap-downs does not make a strap-up due; sandals have no memory. The law of large numbers works by swamping early results with many more trials, never by correcting them.',
       },
-      hawks: {
-        analogy: 'Say a kicker makes extra points with probability 0.80 (illustrative). Over a season of 50 tries, his make rate will be near 80%; in one game with 3 tries, missing 2 is unlikely but possible. Simulate it: let digits 0–7 be a make and 8–9 a miss, and read off random digits.',
-        breaks: 'Real kicks are not identical trials: wind, snap, and pressure change the chance from kick to kick, while a simulation assumes the same probability every time.',
+      everyday: {
+        analogy: 'Say a seed sprouts with probability 0.80. In a tray of 50 seeds the fraction sprouting will tend to be near 80%, while in a pot of 3, having 2 fail is unlikely but possible. To simulate it, let digits 0–7 mean "sprouts" and 8–9 mean "fails," and read off random digits.',
+        breaks: 'Real seeds are not identical trials: soil, water, and light differ from pot to pot, while a simulation assumes the same probability every time.',
       },
       table: {
-        caption: 'SIMULATION PAYTABLE: assign the digits',
+        caption: 'Simulation: assign the digits',
         cols: ['Probability of success', 'Single digits 0–9', 'Two-digit numbers 00–99'],
         rows: [
           ['0.3', '0–2 = success (3 digits)', '00–29 = success'],
@@ -36,7 +36,7 @@ export default {
         ],
       },
       mnemonic: '"LONG RUN, NOT NEXT ONE." And for digits: "COUNT THE DIGITS, NOT THE ENDPOINT" (0–6 is SEVEN digits).',
-      palace: 'On the Main Concourse, a cash register spits out one endless receipt of the long-run average; it flaps against your face, smells like clam, and the printed proportion wobbles less and less the longer it gets. A hydra head at the start of the line shouts "YOU\'RE DUE!" and gets a chowder bowl in the face.',
+      palace: 'At the Sandal Shelf at first light, a long paper tally unrolls across the floor, tickling your ankles and smelling of wet ink, and its running proportion of strap-up sandals wobbles less and less the longer it gets. Dabble stands at the start quacking "It is DUE!" while the paper rolls right past.',
       apply: [
         'Interpret any probability as a long-run proportion: "in many repetitions, about 30% of ..."',
         'For "at least one," compute 1 − P(none).',
@@ -44,7 +44,7 @@ export default {
         'Check that the digit assignment uses exactly the right count of digits.',
       ],
       traps: [
-        'Thinking the law of large numbers balances out short runs (the gambler\'s fallacy).',
+        'Thinking the law of large numbers balances out short runs (the "it is due" mistake).',
         'Assigning 0–7 for a probability of 0.7 (that is 8 digits).',
         'Adding probabilities for "at least one" instead of using the complement.',
       ],
@@ -60,16 +60,16 @@ export default {
         ['marginal probability', 'probability of one variable\'s category, from a row or column total'],
         ['two-way table', 'counts classified by two categorical variables'],
       ],
-      casino: {
-        analogy: 'A roulette paytable (American wheel): P(red) = 18/38 and P(green) = 2/38 are mutually exclusive, so P(red or green) = 20/38. But P(red) and P(even) overlap (the red even numbers), so P(red or even) = 18/38 + 18/38 − P(red and even); with 8 red even numbers that is 28/38.',
-        breaks: 'Roulette outcomes are perfectly countable, but real-world events such as "buys fries" and "wears a poncho" have overlaps you can only estimate from data.',
+      valley: {
+        analogy: 'Say a bowl holds bath tokens numbered 1 to 20 and you draw one. "1, 2, or 3" (3/20) and "multiple of 5" (4/20) are mutually exclusive, so P(either) = 7/20. "Even" and "multiple of 5" overlap at 10 and 20, so P(even or multiple of 5) = 10/20 + 4/20 − 2/20 = 12/20.',
+        breaks: 'Tokens can be counted exactly, but real events such as "drinks tea" and "brought a towel" have overlaps you can only estimate from data.',
       },
-      hawks: {
-        analogy: 'A single play is a run OR a pass, never both, so those are mutually exclusive: add them. But "the play gains 10+ yards" and "the play is a pass" can overlap, so subtract the passes that gained 10+ to avoid counting them twice.',
-        breaks: 'Real play classification has fuzzy cases (a sack on a pass play, a backward pass), while mutually exclusive events in probability are defined so they can never both occur.',
+      everyday: {
+        analogy: 'Say that each morning you either ride the bus the whole way or walk the whole way, never both, so those events are mutually exclusive and their probabilities simply add. But "rode the bus" and "arrived late" can overlap, so for "bus or late" subtract the late bus mornings that were counted twice.',
+        breaks: 'Real mornings have fuzzy cases, such as walking halfway and then catching the bus, while mutually exclusive events are defined so they can never both occur.',
       },
       table: {
-        caption: 'RULES PAYTABLE',
+        caption: 'Probability rules',
         cols: ['Want', 'Rule', 'Shortcut condition'],
         rows: [
           ['P(not A)', '1 − P(A)', 'Always'],
@@ -79,7 +79,7 @@ export default {
         ],
       },
       mnemonic: '"OR = ADD, then SUBTRACT the overlap that was counted twice." Disjoint means "Don\'t Join": no overlap to subtract.',
-      palace: 'On the Main Concourse, two food carts (FRIES and PONCHOS) push into each other, and the fans standing in both lines at once get stamped twice in purple ink. A hydra head with an eraser rubs out ONE of the two stamps on each double-stamped fan.',
+      palace: 'At the Sandal Shelf at first light, a basket queue for TEA and a basket queue for TOWELS squish together, and the guests standing in both get stamped twice in squeaky plum ink. Dabble waddles along with a wet sponge, wiping ONE of the two stamps off each double-stamped guest.',
       apply: [
         'Decide whether the question is "or," "and," "not," or "neither."',
         'For "or," check for overlap; subtract P(A and B) once if it exists.',
@@ -102,16 +102,16 @@ export default {
         ['tree diagram', 'branches for each stage; multiply along, add across paths'],
         ['given', 'restricts the sample space to the given event'],
       ],
-      casino: {
-        analogy: 'Say surveillance software flags card counters: it catches 90% of counters but also flags 5% of ordinary players, and only 2% of players count. The tree gives P(flag) = 0.02(0.90) + 0.98(0.05) = 0.067, so P(counter | flag) = 0.018 / 0.067 ≈ 0.27. Most flags are innocent players, which is why casinos double-check before acting.',
-        breaks: 'Real surveillance learns and updates its rates over time, while a tree diagram assumes the branch probabilities are fixed and known.',
+      valley: {
+        analogy: 'Say a duckling inspector checks sandals for cracks: it flags 90% of cracked sandals but also flags 5% of sound ones, and only 2% of sandals are cracked. The tree gives P(flag) = 0.02(0.90) + 0.98(0.05) = 0.067, so P(cracked | flag) = 0.018 / 0.067 ≈ 0.27. Most flagged sandals are fine.',
+        breaks: 'A real inspector gets better with practice, while a tree diagram assumes the branch probabilities are fixed and known.',
       },
-      hawks: {
-        analogy: 'P(the Seahawks win | they lead at halftime) is not the same as P(they lead at halftime | they win). The first restricts to games with a halftime lead; the second restricts to wins. Always find the "given" group first, then ask what fraction of that group has the other trait.',
-        breaks: 'Numbers like these would come from past games played under changing rosters and opponents, so they are not stable probabilities the way a die\'s are.',
+      everyday: {
+        analogy: 'P(it rained | you carried an umbrella) is not the same as P(you carried an umbrella | it rained). The first restricts to days you carried one; the second restricts to rainy days. Find the "given" group first, then ask what fraction of that group has the other trait.',
+        breaks: 'Proportions from your own past days are estimates that shift with seasons and habits, so they are not fixed, known probabilities like the ones in a textbook model.',
       },
       table: {
-        caption: 'TREE PAYTABLE (illustrative screening test)',
+        caption: 'Tree paths (illustrative screening test)',
         cols: ['Path', 'Multiply along the branch', 'Probability'],
         rows: [
           ['Condition, then positive', '0.02 × 0.90', '0.018'],
@@ -122,7 +122,7 @@ export default {
         ],
       },
       mnemonic: '"GIVEN GOES DOWN": the given event goes in the denominator. Trees: "MULTIPLY ALONG, ADD ACROSS."',
-      palace: 'On the Main Concourse, a hydra head stands behind a velvet rope labeled "GIVEN"; only fans already holding chowder may pass, and inside the rope it counts how many of THEM also wear ponchos. A tree of hanging chowder ladles splits at each stand, and the drips multiply as they slide down each branch.',
+      palace: 'At the Sandal Shelf at first light, Dabble guards a reed rope labeled "GIVEN": only guests already wearing sandals may pass, and inside the rope it counts how many of THEM also carry towels. A tree of dripping ladles hangs from the shelf, and the drips multiply as they slide down each branch.',
       apply: [
         'Underline the "given" condition; that group is your denominator.',
         'From a table: cell count / given row or column total.',
@@ -138,20 +138,20 @@ export default {
     {
       id: 'independence',
       title: 'Independent Events',
-      core: 'Events A and B are independent if knowing that one occurred does not change the probability of the other: P(A | B) = P(A), or equivalently P(B | A) = P(B). For independent events, P(A and B) = P(A)·P(B), and this multiplication rule only works when independence holds. To check independence from data, compare P(A | B) with P(A) (or P(A and B) with P(A)·P(B)); if they differ, the events are not independent. Independence is not the same as mutually exclusive: mutually exclusive events with positive probabilities are always dependent, because if one happens the other cannot. Repeated spins of a fair machine, rolls of a die, or flips of a coin are independent. When sampling without replacement, draws are approximately independent if the sample is less than 10% of the population.',
+      core: 'Events A and B are independent if knowing that one occurred does not change the probability of the other: P(A | B) = P(A), or equivalently P(B | A) = P(B). For independent events, P(A and B) = P(A)·P(B), and this multiplication rule only works when independence holds. To check independence from data, compare P(A | B) with P(A) (or P(A and B) with P(A)·P(B)); if they differ, the events are not independent. Independence is not the same as mutually exclusive: mutually exclusive events with positive probabilities are always dependent, because if one happens the other cannot. Repeated flips of a sandal, rolls of a die, or flips of a coin are independent. When sampling without replacement, draws are approximately independent if the sample is less than 10% of the population.',
       keyTerms: [
         ['independent events', 'P(A | B) = P(A); one occurring does not change the other\'s chance'],
         ['multiplication rule (independent)', 'P(A and B) = P(A)·P(B)'],
         ['dependent events', 'knowing one changes the probability of the other'],
         ['10% condition', 'sample < 10% of the population, so draws without replacement are nearly independent'],
       ],
-      casino: {
-        analogy: 'A paytable for two independent spins: say P(win) = 0.2 per spin. Then P(win both) = 0.2 × 0.2 = 0.04, and P(win the second | lost the first) is still 0.2. The machine\'s chance on the next spin is printed on the paytable, not written by your last spin.',
-        breaks: 'Card games dealt from a shoe without replacement are NOT independent: each card removed changes the remaining deck, which is exactly why blackjack differs from slots.',
+      valley: {
+        analogy: 'Say a skipped stone makes at least three hops with probability 0.2, and one throw does not affect the next. Then P(both of two throws make it) = 0.2 × 0.2 = 0.04, and P(second makes it | first did not) is still 0.2: knowing the first result changes nothing.',
+        breaks: 'A real thrower can tire or learn, so independence has to be justified. Drawing bath tokens without putting them back is NOT independent, because each token removed changes what is left.',
       },
-      hawks: {
-        analogy: 'If "it rains at kickoff" and "the home team wins" were independent, P(win | rain) would equal P(win). Comparing those two rates from past games is exactly how you would check independence.',
-        breaks: 'Football plays and games are not independent identical trials: defenses adjust, players tire, and momentum (or fatigue) shifts the chances from snap to snap.',
+      everyday: {
+        analogy: 'If "your phone buzzes during dinner" and "dinner is soup" are independent, then P(soup | buzz) equals P(soup). Comparing those two probabilities is exactly how you check independence.',
+        breaks: 'Rates taken from a short diary will rarely match exactly even when two events are unrelated, and many everyday events, such as rain and slow buses, really are linked.',
       },
       table: {
         caption: 'DISJOINT vs INDEPENDENT',
@@ -164,7 +164,7 @@ export default {
         ],
       },
       mnemonic: '"Disjoint can\'t JOIN; Independent doesn\'t CARE." Check: "Does the GIVEN change the ODDS? If no, independent."',
-      palace: 'On the Main Concourse, every hydra head flips its own chowder bowl with its eyes shut, never peeking at the head next to it (independent). Two heads that try to grab the SAME bowl bonk skulls and only one can ever hold it (mutually exclusive), so knowing one has it tells you the other does not.',
+      palace: 'At the Sandal Shelf at first light, the sandals flip with their eyes shut, never peeking at the sandal beside them (independent). Two ducklings dive for the SAME single slipper and bonk soft heads, because only one can ever have it (mutually exclusive), so knowing one has it tells you the other does not.',
       apply: [
         'Compute P(A | B) and P(A), or P(A and B) and P(A)·P(B), with actual numbers.',
         'Conclude: equal means independent; different means dependent. Show the comparison in your answer.',
@@ -174,52 +174,52 @@ export default {
       traps: [
         'Thinking mutually exclusive events are independent.',
         'Multiplying probabilities for "and" when events are dependent.',
-        'Believing a slot or coin "remembers" past results.',
+        'Believing a coin or a sandal "remembers" past results.',
       ],
     },
     {
       id: 'discrete-random-variables',
       title: 'Discrete Random Variables: Expected Value and Standard Deviation',
-      core: 'A random variable assigns a numerical value to each outcome of a random process. A discrete random variable has a countable set of values, and its probability distribution lists each value with its probability; the probabilities are between 0 and 1 and sum to 1. The mean (expected value) is μ = E(X) = Σ x·P(x), the long-run average of X over many repetitions; it need not be a value X can actually take. The variance is σ² = Σ (x − μ)²·P(x), and the standard deviation σ is its square root, the typical distance of X from μ over many repetitions. For a game, expected net gain = Σ payout·P(payout) − cost; a negative value means players lose money on average in the long run. Interpret both μ and σ in context and as long-run quantities.',
+      core: 'A random variable assigns a numerical value to each outcome of a random process. A discrete random variable has a countable set of values, and its probability distribution lists each value with its probability; the probabilities are between 0 and 1 and sum to 1. The mean (expected value) is μ = E(X) = Σ x·P(x), the long-run average of X over many repetitions; it need not be a value X can actually take. The variance is σ² = Σ (x − μ)²·P(x), and the standard deviation σ is its square root, the typical distance of X from μ over many repetitions. When there is a cost, expected net gain = Σ value·P(value) − cost; a negative result means money is lost on average in the long run. Interpret both μ and σ in context and as long-run quantities.',
       keyTerms: [
         ['random variable', 'a numerical outcome of a random process'],
         ['probability distribution', 'every value of X with its probability; probabilities sum to 1'],
         ['expected value', 'μ = Σ x·P(x), the long-run average'],
         ['standard deviation of X', 'σ = √(Σ (x − μ)²·P(x)), typical distance from μ'],
-        ['house edge', 'the player\'s expected loss as a fraction of the bet (100% minus RTP)'],
+        ['expected net gain', 'expected value received minus the cost; negative means a loss on average'],
       ],
-      casino: {
-        analogy: 'A paytable IS a probability distribution. Say a $2 ticket pays $100 with probability 0.005 and $5 with probability 0.2: expected payout = 100(0.005) + 5(0.2) = $1.50, so expected net = −$0.50 per ticket. RTP = 1.50/2 = 75%, house edge 25%. The SD tells you how wild the swings are around that −$0.50.',
-        breaks: 'Expected value describes the average over a huge number of plays, never the next play; and because the house edge is built in, the long-run expectation for the player is always a loss.',
+      valley: {
+        analogy: 'Say the herb stall sells a mystery bulb for $2: with probability 0.005 it grows a rare flower worth $100, with probability 0.2 a common bloom worth $5, and otherwise nothing. The expected value is 100(0.005) + 5(0.2) = $1.50, so the expected net gain is −$0.50 per bulb. The SD describes how widely single results vary around that average.',
+        breaks: 'Expected value is the average over a huge number of bulbs, never a promise about the next one; no single bulb is even worth exactly $1.50.',
       },
-      hawks: {
-        analogy: 'Fourth-and-short (illustrative): going for it converts with probability 0.6 and is worth, say, 3 expected points if it works and −1 if it fails, so E = 0.6(3) + 0.4(−1) = 1.4 points. Coaches who play the option with the higher expected value win more in the long run, even though any single try can fail.',
-        breaks: 'Football outcomes are not fixed distributions: the defense adjusts, and the point values themselves are estimates, while a probability distribution is assumed to be exactly known.',
+      everyday: {
+        analogy: 'A shortcut home (illustrative): with probability 0.6 it saves 3 minutes, and with probability 0.4 a closed path costs you 1 minute, so E = 0.6(3) + 0.4(−1) = 1.4 minutes saved. Over many walks the shortcut comes out ahead on average, even though any single try can fail.',
+        breaks: 'Real chances shift with the time of day and have to be estimated, while a probability distribution in a problem is treated as exactly known.',
       },
       table: {
-        caption: 'PAYTABLE → DISTRIBUTION (illustrative $2 ticket)',
-        cols: ['Payout x', 'P(x)', 'x·P(x)'],
+        caption: 'From values to a distribution (illustrative $2 mystery bulb)',
+        cols: ['Value x', 'P(x)', 'x·P(x)'],
         rows: [
           ['$100', '0.005', '$0.50'],
           ['$5', '0.200', '$1.00'],
           ['$0', '0.795', '$0.00'],
-          ['Expected payout', '1.000', '$1.50 (net −$0.50 after the $2 cost)'],
+          ['Expected value', '1.000', '$1.50 (net −$0.50 after the $2 cost)'],
         ],
       },
       mnemonic: '"MULTIPLY, then ADD UP" for the mean (Σ x·P). For σ: "SQUARE the gaps, WEIGHT them, ADD, ROOT" (SWAR).',
-      palace: 'On the Main Concourse, a chowder-stand menu board is really a paytable: each price is multiplied by a glowing probability, and the products slide down into a single bowl labeled μ. Beside it, a hydra head squares every gap from μ with a waffle iron, weights the squares on a scale, and pulls the square root out with tongs.',
+      palace: 'At the Sandal Shelf at first light, a chalk price board becomes a distribution: each value is multiplied by its glowing probability, and the products slide down into a teacup labeled μ. Beside it, Dabble squares every gap from μ with a waffle iron, weighs the squares on a scale, and pulls the square root out with tea tongs.',
       apply: [
         'Check the probabilities sum to 1; solve for any missing probability first.',
         'Compute μ = Σ x·P(x); interpret: "over many [trials], the average [X] is about μ."',
         'Compute σ = √(Σ (x − μ)²·P(x)); interpret as the typical distance of X from μ.',
-        'For games, subtract the cost (or use net values for each outcome) before summing.',
+        'If there is a cost, subtract it (or use net values for each outcome).',
         'Use cumulative probabilities like P(X ≤ 2) by adding the probabilities of each value up to 2.',
       ],
       traps: [
         'Averaging the values without weighting by probability.',
         'Reporting the variance instead of the standard deviation.',
         'Interpreting E(X) as the most likely value or the value on the next trial.',
-        'Forgetting the cost to play when computing expected net gain.',
+        'Forgetting to subtract the cost when computing expected net gain.',
       ],
     },
     {
@@ -233,16 +233,16 @@ export default {
         ['binomial SD', 'σ = √(np(1 − p))'],
         ['10% condition', 'n < 10% of the population when sampling without replacement'],
       ],
-      casino: {
-        analogy: 'Read a bonus feature like a binomial paytable: say each spin triggers the bonus with p = 0.1, independently. In n = 20 spins, the expected number of bonuses is np = 2 with SD √(20 × 0.1 × 0.9) ≈ 1.34, and P(no bonus at all) = 0.9^20 ≈ 0.12. The count, not the order, is what X tracks.',
-        breaks: 'A slot\'s per-spin chance is fixed by design, so BINS holds exactly; in most real data p is unknown and must be estimated, and independence has to be justified.',
+      valley: {
+        analogy: 'Say you plant 20 reed seeds and each sprouts with probability 0.1, independently. X = number of sprouts is binomial, with mean np = 2 and SD √(20 × 0.1 × 0.9) ≈ 1.34, and P(no sprouts at all) = 0.9^20 ≈ 0.12. X tracks the count, not which seeds or in what order.',
+        breaks: 'Here p is simply stated. In most real data p is unknown and must be estimated, and seeds sharing one patch of mud may not be independent.',
       },
-      hawks: {
-        analogy: 'Say a kicker makes each 40-yard attempt with probability 0.85 (illustrative) and kicks 10 in practice. If attempts are treated as independent with the same p, X = makes is binomial(10, 0.85): expect 8.5 makes, and P(all 10) = 0.85^10 ≈ 0.20.',
-        breaks: 'Real kicks are not independent, identical trials: fatigue, wind, and confidence change the chance from kick to kick, so the binomial model is an approximation at best.',
+      everyday: {
+        analogy: 'Say each message you send gets a same-day reply with probability 0.85 (illustrative) and you send 10. If the messages are treated as independent with the same p, X = replies is binomial(10, 0.85): expect 8.5 replies, and P(all 10) = 0.85^10 ≈ 0.20.',
+        breaks: 'Real replies are not independent, identical trials: a friend who is away misses several in a row, so the binomial model is an approximation at best.',
       },
       table: {
-        caption: 'BINOMIAL PAYTABLE',
+        caption: 'Binomial toolkit',
         cols: ['Want', 'Calculator', 'By hand'],
         rows: [
           ['P(X = k)', 'binompdf(n, p, k)', 'C(n, k)·p^k·(1 − p)^(n − k)'],
@@ -253,7 +253,7 @@ export default {
         ],
       },
       mnemonic: '"BINS": Binary, Independent, Number fixed, Same p. Mean and SD: "NP, then ROOT of NPQ" (q = 1 − p).',
-      palace: 'Down the Main Concourse, a hydra runs the whole row of food carts: a fixed number of heads (n), each flipping a chowder bowl that lands SPLAT or SAVE (binary), the same chance each flip (same p), no head watching any other (independent). A scoreboard above the carts counts the SAVEs and flashes "NP!" in purple neon.',
+      palace: 'At the Sandal Shelf at first light, Dabble scoops exactly ten sandals off the shelf (n) and flips them: each lands strap-up or strap-down (binary), with the same chance every flip (same p), and no sandal cares how the last one landed (independent). A slate above the shelf counts the strap-ups and glows "NP!" in soft blue.',
       apply: [
         'Check BINS in context, naming the success, n, and p; check the 10% condition if sampling without replacement.',
         'Translate the words: "at most k" is ≤ k, "fewer than k" is ≤ k − 1, "at least k" is ≥ k, "more than k" is ≥ k + 1.',
@@ -270,11 +270,11 @@ export default {
   ],
   strategy: {
     memorize: [
-      'Walk the Main Concourse scene every morning for a week: endless receipt (law of large numbers), double-stamped fans (addition rule), GIVEN velvet rope (conditional), eyes-shut heads (independence), menu-board paytable (expected value), cart row (BINS).',
+      'Walk the Sandal Shelf scene every morning for a week: long paper tally (law of large numbers), double-stamped guests (addition rule), GIVEN reed rope (conditional), eyes-shut sandals (independence), chalk price board (expected value), ten flipped sandals (BINS).',
       'Spaced retrieval on days 1, 3, 7, and 14: write the rules table (complement, addition, multiplication, conditional) and the binomial formulas from memory, then check.',
       'Drill the "disjoint vs independent" table until you can explain why disjoint events with positive probabilities are dependent in one sentence.',
       'Make flashcards for word-to-symbol translation: at least, at most, more than, fewer than, exactly, neither, given.',
-      'Re-derive one paytable\'s expected value a day using made-up payouts, ending with the house edge, to lock in Σ x·P(x).',
+      'Work one expected value a day from a made-up distribution with a cost, ending with the expected net gain, to lock in Σ x·P(x).',
     ],
     apply: [
       'Name events with letters and write the probability statement (P(A | B), P(X ≥ 3)) before calculating; AP graders reward correct notation.',

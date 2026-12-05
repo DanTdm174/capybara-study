@@ -1,8 +1,8 @@
-// Playbook chapter: AP Statistics Unit 4 (2026–27 framework)
-// Inference for Quantitative Data: Means. Arena/locus: The 12 Flag Deck.
+// Field Guide chapter: AP Statistics Unit 4 (2026–27 framework)
+// Inference for Quantitative Data: Means. Stop: The Yuzu Grove. Rival: Truffle the Boar.
 export default {
   unitId: 'stats-4',
-  hook: 'UP ON THE 12 FLAG DECK THE ROPE IS WET AND THE POLE IS WHIPPING. Tailgate the t-Titan says you can use z without knowing sigma. Every extra hand on the rope says otherwise.',
+  hook: 'IT IS FIRST LIGHT IN THE YUZU GROVE AND THE BASKET SWING IS SWAYING WIDE. Truffle the Boar says you can use z without knowing sigma. Not so: when σ is unknown you estimate it with s and use t with n − 1 degrees of freedom.',
   bigIdea: 'When we estimate a population mean we do not know σ, so we use s and the heavier-tailed t-distribution with n − 1 degrees of freedom to build intervals and tests for one mean, a mean difference from paired data, and a difference between two independent means.',
   concepts: [
     {
@@ -15,16 +15,16 @@ export default {
         ['t*', 'critical value with area C between −t* and t*'],
         ['standard error of x̄', 's/√n, the estimated SD of x̄'],
       ],
-      casino: {
-        analogy: 'Read t* like a volatility surcharge on a paytable. A low-volatility game with a known spec sheet (σ known) uses the plain z table. When you have to estimate the volatility from your own short session (s), the house adds a cushion: with df = 4, a 95% cushion is t* = 2.776 instead of 1.96. Log more spins and the cushion shrinks toward 1.96.',
-        breaks: 'Breaks: a longer session narrows your estimate of the average payout; it does not pull results back toward even or make a win more likely on the next spin.',
+      valley: {
+        analogy: 'You judge the grove’s average yuzu weight from a small basket, using the basket’s own spread (s) because σ for the whole grove is unknown. With 5 fruit, df = 4 and the 95% critical value is t* = 2.776 instead of z* = 1.96; weigh more fruit and t* shrinks toward 1.96.',
+        breaks: 'A bigger basket makes your estimate steadier, but it does not make the yuzu on the trees any more alike or their weights any more normal. The t-distribution describes the standardized sample mean, not individual fruit.',
       },
-      hawks: {
-        analogy: 'Judging a new running back\'s average gain after only 5 carries means your estimate of his consistency (s) is shaky, so your honest range must be wide (heavy tails). After 60 carries, your estimate of spread is solid and the range behaves almost like the normal model.',
-        breaks: 'Breaks: carries in a real game are not a random sample; down, distance, and opponent change each one, so the t conditions would not actually hold.',
+      everyday: {
+        analogy: 'You time your bus ride on only 5 mornings, so your estimate of how much it varies (s) is shaky and your honest range for the true mean must allow for that (heavier tails, df = 4). After 60 mornings the estimate of spread is much steadier and t behaves almost like the standard normal.',
+        breaks: 'Five mornings in a row are not a random sample of all rides; weather and traffic cluster. The t conditions would still need to be checked before trusting the interval.',
       },
       table: {
-        caption: 't* PAYTABLE (illustrative rows from the t-table)',
+        caption: 't* VALUES (illustrative rows from the t-table)',
         cols: ['df', '90% (tail .05)', '95% (tail .025)', '99% (tail .005)'],
         rows: [
           ['4', '2.132', '2.776', '4.604'],
@@ -35,8 +35,8 @@ export default {
           ['z* (∞)', '1.645', '1.960', '2.576'],
         ],
       },
-      mnemonic: '"Sigma unknown? t is shown." And "Fat tails, few hands": small df, fat tails, big t*. df = n − 1 ("one hand holds the mean in place").',
-      palace: 'On the 12 Flag Deck the stone titan hauls the flag; with only four fans on the wet rope the pole whips wildly and the flag\'s tails flop far out (heavy tails, big t*). Each new fan grabbing the cold rope is one more degree of freedom, and the pole stiffens until it stands nearly as steady as the normal curve painted on the wall.',
+      mnemonic: '"Sigma unknown? t is shown." And "Few fruit, fat tails": small df, fat tails, big t*. df = n − 1 ("one fruit’s worth of freedom is spent pinning down the mean").',
+      palace: 'In the Yuzu Grove at first light, the boar hangs his basket from the rope swing with only four yuzu in it, and it sways wildly, creaking, far out to both sides (heavy tails, big t*). Each new dewy fruit is one more degree of freedom, and the swing steadies until it hangs almost like the bell-shaped lantern beside it (the normal curve).',
       apply: [
         'Ask: is the parameter a mean, and is σ unknown? Then use t, not z.',
         'Find df: n − 1 (one sample or pairs); for two samples, use technology\'s df or the conservative (smaller n) − 1.',
@@ -60,16 +60,16 @@ export default {
         ['SE = s/√n', 'estimated standard deviation of x̄'],
         ['margin of error', 't*·s/√n'],
       ],
-      casino: {
-        analogy: 'Estimate a machine\'s average payout per session from 20 random sessions: average them (x̄), measure the swing (s), and widen by t* to cover estimation risk. High volatility (large s) and a short log (small n) make the band wide; more sessions shrink the standard error like a bigger bankroll smooths a graph.',
-        breaks: 'Breaks: the interval is about the long-run average payout, not about what your next session will pay.',
+      valley: {
+        analogy: 'To estimate the mean soak time in the Reed Pool, you time 20 randomly chosen soaks, take their average (x̄), measure their spread (s) and report x̄ ± t*·s/√n. A large s widens the interval, and more timed soaks shrink the standard error.',
+        breaks: 'The interval is about the mean soak time of all soaks, not about how long the next capybara will stay in.',
       },
-      hawks: {
-        analogy: 'Estimating average yards per carry from a sample of runs: the coach reports "say, 3.9 to 5.1 yards" rather than one number, because a different set of carries would give a different average.',
-        breaks: 'Breaks: game carries are not a random sample from a fixed population; defenses adapt, so the inference assumptions are only a picture.',
+      everyday: {
+        analogy: 'Estimating the mean time a pot of rice takes on your stove, you report an interval, say 18 to 22 minutes, rather than one number, because a different set of cooking nights would give a different x̄. The margin of error is t* times s/√n.',
+        breaks: 'Your own recent dinners are not a random sample from a fixed population; the pot, the rice and your habits drift, so the conditions are only roughly pictured.',
       },
       table: {
-        caption: 'PAYTABLE: what moves the margin of error',
+        caption: 'WHAT MOVES THE MARGIN OF ERROR',
         cols: ['Change', 'Effect on ME', 'Why'],
         rows: [
           ['n goes up', 'Smaller', 's/√n shrinks and t* shrinks'],
@@ -79,7 +79,7 @@ export default {
         ],
       },
       mnemonic: '"Stat ± crit × SE" again: x̄ ± t*·s/√n. Interpretation: "C% confident the interval captures the TRUE MEAN of ALL [context]."',
-      palace: 'On the 12 Flag Deck, the titan\'s flag has a giant x̄ stitched on; two streamers hang left and right, each labeled "t* s over root n." When the wind (s) picks up the streamers get longer; when more fans grab the rope (n) they shrink.',
+      palace: 'In the Yuzu Grove at first light, the boar’s basket has a big x-bar painted on it, with a ribbon trailing left and right, each labeled "t* s over root n." When the fruit weights are more scattered (s) the ribbons grow longer; when more yuzu go into the basket (n) they shrink.',
       apply: [
         'STATE: μ = true mean __ of all __; confidence level.',
         'PLAN: one-sample t interval; check Random, 10%, Normal/Large Sample (n ≥ 30 or no strong skew/outliers).',
@@ -103,16 +103,16 @@ export default {
         ['p-value', 'probability of results this extreme assuming H₀'],
         ['α', 'significance level, chosen before collecting data'],
       ],
-      casino: {
-        analogy: 'The casino advertises that slot sessions average, say, 45 minutes (H₀). You time 22 random sessions and get 52 minutes. The p-value reads like the odds column on a paytable: assuming the ad is honest, how often would a random 22-session log average 52 or more just by chance?',
-        breaks: 'Breaks: a small p-value is not the probability the ad is false; it is the probability of data this extreme if the ad were true.',
+      valley: {
+        analogy: 'A sign by the hot pool says soaks last 45 minutes on average (H₀: μ = 45). You time 22 random soaks and get a mean of 52 minutes; the p-value asks how often a random sample of 22 would average at least that far above 45 if the sign were right.',
+        breaks: 'A small p-value is not the probability that the sign is false. It is the probability of data this extreme if the sign were true.',
       },
-      hawks: {
-        analogy: 'The scouting report claims a kicker averages 45 yards on practice makes (H₀). If a random sample of his makes averages much more, with a p-value under α, you overturn the report; if not, the report stands, unproven.',
-        breaks: 'Breaks: practice kicks are not independent trials; wind and fatigue change from kick to kick.',
+      everyday: {
+        analogy: 'A bus company says the ride to school averages 25 minutes (H₀). If your random sample of rides averages much longer and the p-value falls below α, you have convincing evidence the true mean is greater; if not, the claim stands, unproven.',
+        breaks: 'A claim that survives the test has not been shown true. A small sample can easily miss a real difference.',
       },
       table: {
-        caption: 'DECISION PAYTABLE',
+        caption: 'DECISION TABLE',
         cols: ['Result', 'Decision', 'Conclusion wording'],
         rows: [
           ['p-value < α', 'Reject H₀', 'Convincing evidence that [Hₐ in context]'],
@@ -120,7 +120,7 @@ export default {
         ],
       },
       mnemonic: '"Low p, let it go (H₀); high p, let it be (but not proven)." Steps SPDC: State, Plan, Do, Conclude.',
-      palace: 'A referee on the 12 Flag Deck holds a wet flag reading μ₀. The titan plants the x̄ flag some distance away and the referee counts how many SE-length rope segments lie between them (t). The farther apart, the louder the crowd roars and the smaller the p-value.',
+      palace: 'In the Yuzu Grove at first light, a wooden sign reading μ₀ is nailed to one tree and the boar’s x-bar basket swings some distance away. A mole paces between them, counting how many standard-error-length knots of rope fit in the gap (t); the more knots, the louder the grove rustles and the smaller the p-value.',
       apply: [
         'STATE: H₀: μ = μ₀, Hₐ, define μ in context, α.',
         'PLAN: one-sample t test; Random, 10%, Normal/Large Sample.',
@@ -144,13 +144,13 @@ export default {
         ['μ_d', 'true mean difference for the population'],
         ['s_d', 'standard deviation of the sample differences'],
       ],
-      casino: {
-        analogy: 'Compare one group of players on a regular night and on a promo night, player by player. Each player\'s own bankroll style cancels out when you look at their personal difference, the way reading the same paytable twice isolates the one rule that changed.',
-        breaks: 'Breaks: in a real study the order of the two nights could matter (players learn or tire), which a randomized order helps control; the analogy hides that.',
+      valley: {
+        analogy: 'Measure each capybara’s pulse before and after the same soak, then subtract to get one difference d per capybara. Each animal’s own naturally fast or slow pulse cancels, and you run a one-sample t procedure on the differences.',
+        breaks: 'Before and after come in a fixed order, so something else that changes over that time, such as the day warming up, can hide inside the difference. When a study compares two conditions, randomizing their order helps.',
       },
-      hawks: {
-        analogy: 'Time each camp invitee\'s 40-yard dash before and after a speed program. Fast players stay fast and slow ones stay slow, so comparing each player to himself shows the program\'s effect far more clearly than comparing two separate groups.',
-        breaks: 'Breaks: a real camp group is not a random sample of all players, so the inference would only describe similar invitees.',
+      everyday: {
+        analogy: 'Each of several friends times how long they take to type the same message on their phone and on a laptop. Fast typists stay fast and slow ones stay slow, so each person’s difference shows the device effect far more clearly than two separate groups would.',
+        breaks: 'Your friends are not a random sample of all typists, so the inference would only describe people like them, and the order of the two devices should be randomized.',
       },
       table: {
         caption: 'PAIRED vs TWO-SAMPLE',
@@ -163,7 +163,7 @@ export default {
         ],
       },
       mnemonic: '"Same face? Subtract in place." Pair, subtract, then treat it as one sample.',
-      palace: 'On the 12 Flag Deck, every fan on the rope is chained to a twin; the titan ignores the twins\' heights and only reads the tiny tag between each pair that shows their difference. The chains clank and the tags flutter in the rain.',
+      palace: 'In the Yuzu Grove at first light, every yuzu is weighed twice, once wet with dew and once wiped dry, and the two weighings are tied together with twine. Truffle ignores how big each fruit is and reads only the little paper tag showing their difference, while the tags flutter and smell of peel.',
       apply: [
         'Spot pairing: same subjects measured twice, or a clear matching design.',
         'Define d = (one) − (other) and μ_d in context.',
@@ -188,16 +188,16 @@ export default {
         ['conservative df', '(smaller n) − 1'],
         ['independent samples', 'no pairing or matching between the groups'],
       ],
-      casino: {
-        analogy: 'Compare average session length on two machines from separate random logs. Each machine\'s volatility (its s²/n) adds to the uncertainty of the gap, the same way playing two high-variance games in one night makes your bankroll swing more, not less.',
-        breaks: 'Breaks: a casino could look up each machine\'s spec, but real populations have no spec sheet, which is exactly why we estimate.',
+      valley: {
+        analogy: 'Compare the mean soak length at two pools using a separate random sample of soaks from each. Each pool’s own s²/n adds to the uncertainty of the gap x̄₁ − x̄₂, so the standard error is √(s₁²/n₁ + s₂²/n₂).',
+        breaks: 'The two samples must really be independent. If the same capybaras were timed at both pools, the data would be paired and need the differences instead.',
       },
-      hawks: {
-        analogy: 'Compare mean gate wait times at the north and south gates from two separate random samples of fans. The question is whether the gap in sample means is bigger than the noise from both gates combined.',
-        breaks: 'Breaks: on a real game day the two gates share the same weather and kickoff rush, so their waits may not be truly independent.',
+      everyday: {
+        analogy: 'Compare mean waiting time in two lunch lines using separate random samples of students from each. The question is whether the gap in sample means is large compared with the noise from both samples combined.',
+        breaks: 'On any one day both lines share the same bell schedule and crowd, so their waits may not be truly independent.',
       },
       table: {
-        caption: 'TWO-SAMPLE PAYTABLE',
+        caption: 'TWO-SAMPLE FORMULAS',
         cols: ['Piece', 'Formula'],
         rows: [
           ['Estimate', 'x̄₁ − x̄₂'],
@@ -207,8 +207,8 @@ export default {
           ['df', 'technology, or (smaller n) − 1'],
         ],
       },
-      mnemonic: '"Variances ADD, even when means SUBTRACT." And "zero in = no win": if 0 is in the interval, no convincing difference.',
-      palace: 'Two titans stand at opposite ends of the 12 Flag Deck, each hauling its own flag (x̄₁ and x̄₂). The rope between them is braided from both of their wobbles added together, never subtracted, and it groans under the combined weight.',
+      mnemonic: '"Variances ADD, even when means SUBTRACT." And "zero inside, no side to pick": if 0 is in the interval, no convincing difference.',
+      palace: 'At first light, two baskets hang from two separate trees at opposite ends of the Yuzu Grove, each swinging under its own x-bar (x̄₁ and x̄₂). The rope Truffle strings between them is braided from both wobbles added together, never subtracted, and it groans under the combined sway.',
       apply: [
         'Confirm the groups are independent (not paired).',
         'STATE μ₁, μ₂ in context; PLAN two-sample t; check conditions for EACH group.',
@@ -233,13 +233,13 @@ export default {
         ['Normal/Large Sample', 'normal population, n ≥ 30, or no strong skew/outliers in a small sample'],
         ['Central Limit Theorem', 'for large n, x̄ is approximately normal whatever the population shape'],
       ],
-      casino: {
-        analogy: 'Before trusting an average-payout estimate, read the house rules: were sessions picked at random? Did you log under 10% of a small batch? With a short log, is there one monster jackpot session (an outlier) dominating the average? A single outlier in a 10-session log is like one huge win distorting your whole bankroll graph.',
-        breaks: 'Breaks: a jackpot is part of the machine\'s real payout distribution; with small n it is the reliability of the t procedure, not the jackpot\'s legitimacy, that is in question.',
+      valley: {
+        analogy: 'Before trusting a mean yuzu weight, check that the fruit were chosen at random (Random), that you picked no more than 10% of the grove’s fruit (10%), and, with only a small basket, that a dotplot shows no strong skew or outliers (Normal/Large Sample). One giant yuzu among 10 can drag x̄ a long way.',
+        breaks: 'The giant yuzu is a real fruit, not a mistake to throw away. With a small n, what is in doubt is whether the t procedure is reliable.',
       },
-      hawks: {
-        analogy: 'A scout\'s report only counts if the film is a fair sample (Random), if it isn\'t most of the season\'s snaps from a tiny pool (10%), and if, with only a few clips, no single freak play warps the average (Normal/Large Sample).',
-        breaks: 'Breaks: game film is never a true random sample, so in real scouting the conditions are a reminder of what to worry about, not something you could fully satisfy.',
+      everyday: {
+        analogy: 'You ask a group chat how long homework took: if only the people who felt like replying answered, the Random condition fails. If you instead draw names at random from a big enough class and get just a few replies from everyone drawn, you still need a graph with no wild outlier.',
+        breaks: 'Real polls also lose people who never reply, which no sample size repairs. Passing the other conditions cannot rescue a biased sample.',
       },
       table: {
         caption: 'NORMAL/LARGE SAMPLE CHECK',
@@ -252,7 +252,7 @@ export default {
         ],
       },
       mnemonic: '"R-T-N": Random, Ten percent, Normal/large. For small n: "Sketch it, check it" (graph the sample, look for strong skew or outliers).',
-      palace: 'On the 12 Flag Deck, three gatekeepers guard the flagpole: a dealer shuffling fans onto the rope (Random), a sign reading "max 1 in 10" (10%), and a titan squinting at a dotplot chalked on the deck, ready to smash any flag with a wildly long tail (Normal/Large Sample).',
+      palace: 'At first light, three gatekeepers guard the biggest tree in the Yuzu Grove: a mole drawing numbered tags to choose fruit (Random), a painted sign reading "no more than 1 in 10" (10%), and Truffle squinting at a dotplot chalked on a flat stone, snorting at any wildly long tail (Normal/Large Sample).',
       apply: [
         'Write all three conditions with evidence from the stem.',
         'For n < 30, say what graph you would check and what you see ("no strong skewness or outliers").',
@@ -272,7 +272,7 @@ export default {
       'Spaced review on days 1, 3, 7, 14: write the three SE formulas (s/√n, s_d/√n, √(s₁²/n₁ + s₂²/n₂)) from memory.',
       'Chunk the unit by data structure: one sample, paired, two independent samples. Each chunk has its own SE and df.',
       'Practice reading the t-table: for 95%, find the .025 column; for 90%, the .05 column; drill five df values per session.',
-      'Walk the 12 Flag Deck palace in order: whipping pole (t), x̄ flag streamers (interval), referee (test), chained twins (paired), two titans (two-sample), gatekeepers (conditions).',
+      'Walk the Yuzu Grove palace in order: swaying basket (t), x̄ basket ribbons (interval), sign and knotted rope (test), twice-weighed fruit (paired), two baskets (two-sample), gatekeepers (conditions).',
       'Retrieval cue: "Same subjects? Subtract first."',
     ],
     apply: [

@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback, lazy, Suspense } from 'react'
 import { loadSave, writeSave, rollDaily, heroStats, power, HERO_BY_ID, xpToNext } from './lib/engine.js'
-import { WORLD } from './data/theme.js'
+import { WORLD, MODES, MODE_BY_ID } from './data/theme.js'
 import * as sfx from './lib/audio.js'
 import { HeroSprite, Bar, Title } from './components/ui.jsx'
 import { MusicBar } from './components/MusicBar.jsx'
@@ -18,20 +18,10 @@ import Roster from './screens/Roster.jsx'
 import { challengeFromHash } from './lib/challenge.js'
 import { useNative } from './lib/native.js'
 
-const TABS = [
-  ['lobby', '🏟', 'LOBBY'],
-  ['machine', '🎰', 'REEL'],
-  ['camp', '🏈', 'CAMP'],
-  ['redzone', '🚩', 'RED ZONE'],
-  ['arena', '⚔', 'BOSSES'],
-  ['playbook', '📖', 'PLAYBOOK'],
-  ['binder', '🃏', 'WILDCARDS'],
-  ['film', '🎞', 'FILM ROOM'],
-  ['roster', '🦅', 'ROSTER'],
-]
+const TABS = MODES.map((m) => [m.id, m.icon, m.tab])
 // Screens reachable by link or button but not shown in the tab bar.
 const HIDDEN = ['challenge']
-const Loading = ({ what }) => <div className="pixel p-6 text-center text-xs text-white/60">OPENING {what}…</div>
+const Loading = ({ id }) => <div className="pixel p-6 text-center text-xs text-white/60">OPENING {MODE_BY_ID[id].name.toUpperCase()}…</div>
 
 export default function App() {
   const [save, setSave] = useState(() => rollDaily(loadSave(), Date.now()))
@@ -84,18 +74,18 @@ export default function App() {
         {tab === 'camp' && <Camp {...ctx} />}
         {tab === 'arena' && <Arena {...ctx} />}
         {tab === 'playbook' && (
-          <Suspense fallback={<Loading what="THE PLAYBOOK" />}>
+          <Suspense fallback={<Loading id="playbook" />}>
             <Playbook key={study?.n || 0} {...ctx} study={study} />
           </Suspense>
         )}
         {tab === 'binder' && (
-          <Suspense fallback={<Loading what="THE BINDER" />}>
+          <Suspense fallback={<Loading id="binder" />}>
             <Binder {...ctx} />
           </Suspense>
         )}
-        {tab === 'redzone' && <Suspense fallback={<Loading what="THE RED ZONE" />}><RedZone {...ctx} /></Suspense>}
-        {tab === 'film' && <Suspense fallback={<Loading what="THE FILM ROOM" />}><FilmRoom {...ctx} /></Suspense>}
-        {tab === 'challenge' && <Suspense fallback={<Loading what="THE CHALLENGE BOARD" />}><Challenge {...ctx} incoming={incoming} clearIncoming={clearIncoming} /></Suspense>}
+        {tab === 'redzone' && <Suspense fallback={<Loading id="redzone" />}><RedZone {...ctx} /></Suspense>}
+        {tab === 'film' && <Suspense fallback={<Loading id="film" />}><FilmRoom {...ctx} /></Suspense>}
+        {tab === 'challenge' && <Suspense fallback={<Loading id="challenge" />}><Challenge {...ctx} incoming={incoming} clearIncoming={clearIncoming} /></Suspense>}
         {tab === 'roster' && <Roster {...ctx} />}
       </main>
       <MusicBar />

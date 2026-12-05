@@ -16,8 +16,8 @@ import WebKit
 let appName = "Capybara Study"
 
 let tabs: [(id: String, title: String)] = [
-  ("lobby", "Lobby"), ("machine", "Reel"), ("camp", "Training Camp"), ("redzone", "Red Zone Rush"), ("arena", "Bosses"),
-  ("playbook", "Playbook"), ("binder", "Wildcards"), ("film", "Film Room"), ("roster", "Roster"),
+  ("lobby", "The Porch"), ("machine", "The Gift Pond"), ("camp", "The Study Springs"), ("redzone", "The Long Soak"), ("arena", "The Debate Deck"),
+  ("playbook", "The Field Guide"), ("binder", "The Guest Book"), ("film", "The Journal"), ("roster", "The Lodge"),
 ]
 
 // ---------------------------------------------------------------------------
@@ -30,7 +30,7 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
 
   private static let mime: [String: String] = [
     "html": "text/html; charset=utf-8", "js": "text/javascript; charset=utf-8", "css": "text/css; charset=utf-8",
-    "json": "application/json", "webmanifest": "application/manifest+json", "svg": "image/svg+xml", "png": "image/png",
+    "json": "application/json", "webmanifest": "application/manifest+json", "svg": "image/svg+xml", "png": "image/png", "webp": "image/webp",
     "jpg": "image/jpeg", "ico": "image/x-icon", "woff2": "font/woff2", "woff": "font/woff", "txt": "text/plain; charset=utf-8",
   ]
 
@@ -140,7 +140,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
       it.representedObject = t.id
       return it
     }
-    let challenge = item("Challenge a Friend", #selector(switchTab(_:)), "0", target: self)
+    let challenge = item("Postcards", #selector(switchTab(_:)), "0", target: self)
     challenge.representedObject = "challenge"
     go.append(challenge)
     go += [.separator(), item("Reload", #selector(reload), "r", target: self), item("Enter Full Screen", #selector(NSWindow.toggleFullScreen(_:)), "f", mods: [.command, .control])]

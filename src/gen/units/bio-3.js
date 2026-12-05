@@ -1,4 +1,4 @@
-// bio-3 — Cellular Energetics. Synthase-9000, The Generator Room.
+// bio-3 — Cellular Energetics. Rival: Flicker the Firefly. Stop: The Footbath.
 import { factPool, scenario, fmt } from '../core.js'
 
 // build() keys a question as `genId|prompt|correct`, so a factPool can emit at
@@ -35,7 +35,7 @@ const rateFromData = {
     const rate = (y2 - y1) / dt
     const u = (x) => `${fmt(x, 2)} ${c.unit}/min`
     return {
-      prompt: `In the Generator Room, a probe tracks ${c.what}. The reading is ${fmt(y1, 1)} at ${t1} min and ${fmt(y2, 1)} at ${t2} min. What is the average rate over that interval?`,
+      prompt: `Beside the Footbath, a probe tracks ${c.what}. The reading is ${fmt(y1, 1)} at ${t1} min and ${fmt(y2, 1)} at ${t2} min. What is the average rate over that interval?`,
       correct: u(rate),
       wrongs: [
         u(y2 / t2), // divided the final reading by the final time (ignored the starting point)
@@ -56,7 +56,7 @@ const ENZ_COND = [
   'A human digestive enzyme is moved from 37 °C to 50 °C.',
   'A human digestive enzyme is moved from 37 °C to 15 °C.',
   'Salivary amylase is moved from 37 °C to 5 °C.',
-  'An enzyme from a Puget Sound fish (optimum near 12 °C) is moved from 12 °C to 30 °C.',
+  'An enzyme from a cold-stream fish (optimum near 12 °C) is moved from 12 °C to 30 °C.',
 ]
 
 const ratePctChange = {
@@ -92,9 +92,9 @@ const Q10_CTX = [
   'a garter snake (O₂ consumption)',
   'yeast (CO₂ production)',
   'goldfish (O₂ consumption)',
-  'a banana slug (O₂ consumption)',
+  'a garden snail (O₂ consumption)',
   'Daphnia (heart rate)',
-  'a Pacific tree frog (O₂ consumption)',
+  'a green tree frog (O₂ consumption)',
 ]
 
 const q10 = {
@@ -145,10 +145,10 @@ const RESP = [
   { stage: 'the Krebs cycle', what: 'FADH₂', v: 2, w: [[1, 'counted one turn'], [6, 'confused FADH₂ with NADH'], [4, 'doubled the per-glucose yield']] },
   { stage: 'the Krebs cycle', what: 'ATP (by substrate-level phosphorylation)', v: 2, w: [[1, 'counted one turn'], [4, 'used glycolysis\'s gross ATP'], [0, 'thought all Krebs ATP comes from the ETC']] },
   { stage: 'the Krebs cycle', what: 'CO₂', v: 4, w: [[2, 'counted one turn'], [6, 'included pyruvate oxidation'], [3, 'counted all three pyruvate carbons per turn']] },
-  { stage: 'lactic acid fermentation (glycolysis plus pyruvate → lactate)', what: 'net ATP', v: 2, ctx: ['a muscle cell in a sprinting receiver', 'an oxygen-starved thigh muscle cell in the fourth quarter', 'a Lactobacillus cell in yogurt'], w: [[4, 'counted gross ATP'], [0, 'thought fermentation makes no ATP at all'], [1, 'counted per pyruvate']] },
+  { stage: 'lactic acid fermentation (glycolysis plus pyruvate → lactate)', what: 'net ATP', v: 2, ctx: ['a muscle cell in a sprinting hare', 'an oxygen-starved thigh muscle cell late in a hard race', 'a Lactobacillus cell in yogurt'], w: [[4, 'counted gross ATP'], [0, 'thought fermentation makes no ATP at all'], [1, 'counted per pyruvate']] },
   { stage: 'alcohol fermentation (glycolysis plus pyruvate → ethanol)', what: 'CO₂', v: 2, ctx: ['a yeast cell in bread dough', 'a yeast cell in a sealed fermentation tank', 'a yeast cell in grape juice with no O₂'], w: [[6, 'used complete aerobic oxidation'], [1, 'counted per pyruvate'], [4, 'used the Krebs cycle yield']] },
 ]
-const RESP_CTX = ['a muscle cell in a sprinting receiver', 'a yeast cell in a well-aerated flask', 'a liver cell', 'a heart muscle cell', 'a neuron in a fan screaming in the 12s', 'a cell in a Douglas-fir root']
+const RESP_CTX = ['a muscle cell in a jogging capybara', 'a yeast cell in a well-aerated flask', 'a liver cell', 'a heart muscle cell', 'a neuron in an owl listening at night', 'a cell in a cedar-tree root']
 
 const respCount = {
   id: 'bio3-resp-count',
@@ -162,7 +162,7 @@ const respCount = {
     const ctx = rng.pick(it.ctx || RESP_CTX) // fermentation items use organisms that actually run that pathway
     const many = g === 1 ? 'one glucose molecule' : `${g} glucose molecules`
     return {
-      prompt: `Synthase-9000 audits ${ctx}. If ${many} pass completely through ${it.stage}, how many ${it.what} are produced in that stage alone?`,
+      prompt: `Flicker the Firefly checks on ${ctx}. If ${many} pass completely through ${it.stage}, how many ${it.what} are produced in that stage alone?`,
       correct: String(g * it.v),
       wrongs: it.w.map(([v]) => String(g * v)), // each: see the named mistake in RESP
       explanation: `${it.stage[0].toUpperCase() + it.stage.slice(1)} yields ${it.v} ${it.what} per glucose, so ${g} × ${it.v} = ${g * it.v}. Top trap: ${it.w[0][1]}. Remember each glucose makes TWO pyruvates, so later stages run twice per glucose.`,
@@ -171,7 +171,7 @@ const respCount = {
 }
 
 // ---------------- Calvin cycle bookkeeping ----------------
-const CALVIN_CTX = ['a spinach leaf cell', 'a kelp cell in Puget Sound', 'a Douglas-fir needle cell', 'a moss cell on the stadium roof', 'a cell of a phytoplankton alga', 'a grass blade on the practice field']
+const CALVIN_CTX = ['a spinach leaf cell', 'a kelp cell in a rocky cove', 'a pine needle cell', 'a moss cell on the tea porch roof', 'a cell of a phytoplankton alga', 'a grass blade in the firefly meadow']
 
 const calvinCount = {
   id: 'bio3-calvin-count',
@@ -222,7 +222,7 @@ const DG_CTX = [
   'A root cell drives an uphill transport step',
   'A neuron runs an endergonic step',
   'A yeast cell runs a synthesis step',
-  'A cell in a salmon\'s gill runs a step',
+  'A cell in a trout\'s gill runs a step',
   'A sprinter\'s muscle cell runs a step',
   'A leaf cell runs an assembly step',
 ]
@@ -298,7 +298,7 @@ const enzymePool = pool({
     "Enzymes make the ΔG of a reaction more negative.": "False: ΔG depends only on the reactants and products; enzymes change the path (activation energy), not ΔG.",
     "The active site is rigid and never changes shape when substrate binds.": "False: in induced fit, the active site shifts slightly to grip the substrate more snugly.",
     "Enzymes work by heating up their substrates.": "False: enzymes lower activation energy by binding and positioning substrates; heating would denature most enzymes.",
-    'Enzymes are used up after a single reaction.': 'False: this is Synthase-9000\'s taunt. An enzyme comes out of the reaction unchanged and can catalyze the reaction again and again.',
+    'Enzymes are used up after a single reaction.': 'False: this is Flicker\'s mix-up. An enzyme comes out of the reaction unchanged and can catalyze the reaction again and again.',
     'An enzyme alone can make an endergonic reaction spontaneous.': 'False: enzymes lower activation energy but do not change ΔG. Endergonic reactions need coupling to an exergonic one, such as ATP hydrolysis.',
   },
 })
@@ -420,7 +420,7 @@ const photoPool = pool({
     "Rubisco splits water to release O₂.": "False: water is split at photosystem II in the light reactions. Rubisco fixes CO₂ onto RuBP in the Calvin cycle.",
     "During the light reactions H⁺ builds up in the stroma.": "False: H⁺ builds up in the thylakoid space and flows out to the stroma through ATP synthase.",
     "NADPH is made in the Calvin cycle and used up in the light reactions.": "False: NADPH is made in the light reactions and used in the Calvin cycle.",
-    'Plants photosynthesize instead of carrying out cellular respiration.': 'False: this is Synthase-9000\'s taunt. Plant cells have mitochondria and respire all the time; photosynthesis makes the sugar that respiration breaks down.',
+    'Plants photosynthesize instead of carrying out cellular respiration.': 'False: this is Flicker\'s mix-up. Plant cells have mitochondria and respire all the time; photosynthesis makes the sugar that respiration breaks down.',
     'The Calvin cycle keeps running indefinitely in the dark because it does not use light directly.': 'False: it depends on ATP and NADPH from the light reactions, so it slows and stops once those run out in the dark.',
     'The O₂ released by photosynthesis comes from CO₂.': 'False: isotope experiments show the O₂ comes from water split at photosystem II. The oxygen of CO₂ ends up in sugar (and water).',
   },
@@ -462,7 +462,7 @@ const respPool = pool({
     "The Krebs cycle directly makes most of the cell's ATP.": "False: the Krebs cycle makes only 2 ATP per glucose directly; most ATP comes from oxidative phosphorylation.",
     "Cyanide boosts ATP production by speeding up the electron transport chain.": "False: cyanide blocks the final transfer of electrons to O₂, stopping the ETC and most ATP production.",
     "Plant cells do not carry out cellular respiration.": "False: plant cells have mitochondria and respire constantly, day and night.",
-    'The O₂ you breathe in leaves your body as CO₂.': 'False: this is Synthase-9000\'s taunt. Inhaled O₂ picks up electrons and H⁺ at the end of the ETC and becomes water; the CO₂ you exhale carries carbon from your food.',
+    'The O₂ you breathe in leaves your body as CO₂.': 'False: this is Flicker\'s mix-up. Inhaled O₂ picks up electrons and H⁺ at the end of the ETC and becomes water; the CO₂ you exhale carries carbon from your food.',
     'Prokaryotes cannot carry out aerobic respiration because they lack mitochondria.': 'False: many prokaryotes respire aerobically using electron transport chains in their plasma membrane.',
   },
 })
@@ -512,7 +512,7 @@ const fermPool = pool({
 const inhibitionScenario = scen({
   id: 'bio3-enzyme-effect',
   concept: 'enzyme-environment',
-  prompt: (ctx) => `Synthase-9000 fires a Competitive Inhibitor... or does it? ${ctx} What best explains the result?`,
+  prompt: (ctx) => `Flicker blames a Competitive Inhibitor... but is that right? ${ctx} What best explains the result?`,
   answers: [
     {
       label: 'Competitive inhibition',
@@ -580,7 +580,7 @@ const inhibitionScenario = scen({
 const stageScenario = scen({
   id: 'bio3-stage-id',
   concept: 'cellular-respiration',
-  prompt: (ctx) => `A cable in the Generator Room is labeled only with this: ${ctx} Which process or stage is it?`,
+  prompt: (ctx) => `A tag on the little water wheel reads only this: ${ctx} Which process or stage is it?`,
   answers: [
     {
       label: 'Glycolysis',
@@ -711,7 +711,7 @@ const locationScenario = scen({
       why: 'The light-capturing photosystems, the photosynthetic ETC, and chloroplast ATP synthase are all embedded in the thylakoid membrane.',
     },
     {
-      label: 'Thylakoid space (lumen)',
+      label: 'Thylakoid space (interior)',
       contexts: [
         'H⁺ accumulates here during the light reactions.',
         'This chloroplast compartment has the lowest pH in the light.',

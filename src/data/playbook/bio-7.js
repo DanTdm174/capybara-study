@@ -1,7 +1,7 @@
-// bio-7: Natural Selection. Boss: The Hardy-Weinberg Basilisk. Locus: The Spiral Ramps.
+// bio-7: Natural Selection. Rival: Bolt the Hare. Stop: The Cedar Tub, in the lantern-lit evening.
 export default {
   unitId: 'bio-7',
-  hook: 'SIDEWAYS RAIN ON THE SPIRAL RAMPS. The Hardy-Weinberg Basilisk freezes the crowd with one glare and hisses that individuals evolve if they try hard enough. Nobody on these ramps grew a poncho by wanting one. Prove it with p and q.',
+  hook: 'The Cedar Tub, in the lantern-lit evening, with the first snow falling. Bolt the Hare is sure that individuals evolve if they try hard enough. Not so: individuals do not evolve; populations do, as heritable variants become more or less common. Read the rules carved on the rim and prove it with p and q.',
   bigIdea: 'Populations evolve when allele frequencies change across generations through natural selection, genetic drift, gene flow, mutation, and non-random mating. Hardy-Weinberg is the no-change baseline, and fossils, anatomy, molecules, and trees show that all life shares common ancestry and keeps evolving.',
   concepts: [
     {
@@ -16,16 +16,16 @@ export default {
         ['disruptive selection', 'both extremes are favored; the distribution can split into two peaks'],
         ['artificial selection', 'humans choose which individuals reproduce'],
       ],
-      casino: {
-        analogy: 'Fill a room with players who each use one fixed strategy for the whole night. Say the house rules punish big bets: by closing time the room is mostly players whose fixed strategy happened to suit those rules, because the others went bust and left. Nobody changed strategy; the mix in the room changed. That is selection: the rules (environment) filter existing variation (strategies), and the population (room) changes.',
-        breaks: 'Breaks: gamblers can watch and switch strategies mid-game, but organisms cannot change their genes to suit the environment; the population changes only because of who reproduces. Also, no strategy beats the house edge in the long run, while real adaptations do raise fitness.',
+      valley: {
+        analogy: 'Snails among the reeds already differ in shell color (variation), and say the color is passed to their young (heritability): the ones the herons spot least often leave more offspring (fitness), so the mix of colors shifts over generations. Herons taking mostly one extreme shade is directional selection, taking both extremes is stabilizing, and taking mostly the middle shades is disruptive.',
+        breaks: 'It is easy to imagine a snail dimming its shell once the herons arrive. No snail changes color to suit the danger; only the population changes, because of which snails reproduce.',
       },
-      hawks: {
-        analogy: 'Roster cuts are selection: players arrive already different (variation), the scheme and the season decide which traits stick (selection pressure), and over many seasons the roster\'s makeup shifts (evolution of the population). A run-heavy scheme favors big backs (directional); a scheme that cuts both the slowest and the most injury-prone extremes keeps mid-sized players (stabilizing).',
-        breaks: 'Breaks: coaches cut with a goal in mind and players improve by training; natural selection has no goal, and traits earned in a lifetime are not passed on, only heritable variation counts.',
+      everyday: {
+        analogy: 'On a dry kitchen windowsill, wild basil seedlings already differ in how well they hold water, and the ones that cope set more seed, so after several generations of reseeding themselves the pot holds mostly water-savers (selection on heritable variation). If the pot were left somewhere damp, a different set of seedlings might do best.',
+        breaks: 'A person tending the pot and choosing which seed to sow is doing artificial selection. Natural selection has no chooser and no goal, and toughness a plant picks up in its own lifetime is not passed on in its genes.',
       },
       table: {
-        caption: 'Selection-mode paytable (read the before/after histogram)',
+        caption: 'Selection modes (read the before/after histogram)',
         cols: ['Mode', 'Who wins', 'Mean', 'Spread'],
         rows: [
           ['Directional', 'One extreme', 'Shifts toward that extreme', 'About the same'],
@@ -34,7 +34,7 @@ export default {
         ],
       },
       mnemonic: '"VIDA": Variation, Inheritance, Differential reproduction, Adaptation over generations. Modes: "Direction Drifts the mean, Stabilizing Squeezes, Disruptive Divides."',
-      palace: 'On the Spiral Ramps the sideways rain is the environment: fans who were born with ponchos climb to the next level dry, and the kids waiting at the top landing are mostly poncho kids. Off to one side, a wind gust pushes the crowd\'s average toward the rail (directional), squeezes it to the middle of the ramp (stabilizing), or splits it to both walls (disruptive).',
+      palace: 'At the Cedar Tub in the lantern-lit evening, the first snow hisses onto the steam: hares born with thick fur hop home snug and raise noisy litters, so next year’s crowd around the tub is mostly thick-furred. A cold gust shoves the crowd’s average toward one rim (directional), packs it into the middle (stabilizing) or splits it to both sides (disruptive).',
       apply: [
         'Name the four requirements (variation, heritability, overproduction, differential reproduction) in any "explain how selection caused X" FRQ.',
         'Read the graph: compare the before and after distributions; a moved mean is directional, a narrower peak is stabilizing, two peaks is disruptive.',
@@ -59,16 +59,16 @@ export default {
         ['gene flow', 'transfer of alleles between populations; makes them more similar'],
         ['allele frequency', 'the share of all copies of a gene in a population that are one allele'],
       ],
-      casino: {
-        analogy: 'Drift is sampling variance. Say a machine is set so that 50% of spins land red: over 10 spins you can easily see 7 reds, but over 10,000 spins you will land very close to 50%. A small population is the 10-spin night, where chance alone moves the allele frequencies a lot; a big population is the 10,000-spin sample that stays near its starting frequencies.',
-        breaks: 'Breaks: every spin is independent and the next 10 spins do not "correct" the last 10, and that part holds for drift too; but in a population each generation is drawn from the previous one, so a random shift becomes the new starting point and can carry an allele all the way to loss or fixation.',
+      valley: {
+        analogy: 'Say each flipped sandal at the shelf lands strap-up 50% of the time: in 10 flips you can easily see 7 strap-up, but in 10,000 flips you will land very close to 50%. A small population is the 10-flip evening, where chance alone moves allele frequencies a lot (genetic drift); a big population is the 10,000-flip tally that stays near its starting frequencies.',
+        breaks: 'Each new batch of sandal flips starts again at 50%. In a population each generation is drawn from the one before, so a random shift becomes the new starting point and can carry an allele all the way to loss or fixation.',
       },
-      hawks: {
-        analogy: 'Drift is a bus crash before the season: the players who happen to survive set the roster, whatever their talent (bottleneck). An expansion team stocked with a handful of players from one club is the founder effect. Trades between teams, which blend the rosters, are gene flow.',
-        breaks: 'Breaks: front offices pick who gets traded and who joins an expansion team, but drift and founder events are random with respect to traits.',
+      everyday: {
+        analogy: 'A jar of mixed beads gets knocked off the kitchen table and only a handful survive, whatever their color deserved (bottleneck effect); scooping a few into a brand-new jar is the founder effect. Pouring beads back and forth between two jars blends their color mixes (gene flow).',
+        breaks: 'Beads sit still once they are in the jar. Real populations keep reproducing, so allele frequencies can go on drifting for generations after the bottleneck or founding event.',
       },
       table: {
-        caption: 'Mechanism paytable',
+        caption: 'Mechanisms of evolution compared',
         cols: ['Mechanism', 'Random or adaptive?', 'Effect on diversity', 'Biggest in'],
         rows: [
           ['Natural selection', 'Adaptive (tracks fitness)', 'Often reduces', 'Any population'],
@@ -79,7 +79,7 @@ export default {
         ],
       },
       mnemonic: '"MS. DNG" (the five ways to break equilibrium): Mutation, Selection, Drift, Non-random mating, Gene flow.',
-      palace: 'Halfway up the Spiral Ramps, a random gust (genetic drift) scatters the flags of the smallest fan group; the ramp narrows to one person wide and only a few squeeze through (bottleneck), while three fans peel off to start a new section in the upper deck carrying only their own flags (founder effect). Fans from the opposing section walk over and swap scarves (gene flow).',
+      palace: 'At the Cedar Tub in the lantern-lit evening, a chance gust whooshes through and scatters the fur tufts of the smallest group of hares (genetic drift); only a few squeeze through a gap in the snowbank (bottleneck), while three others scamper off to start a new burrow carrying only their own fur colors (founder effect). Visitors from over the ridge hop in and join the families (gene flow).',
       apply: [
         'Ask "random or tied to fitness?" Random event → drift; trait-linked survival → selection.',
         'Small population plus a random change → drift (bottleneck if a disaster, founder if a new colony).',
@@ -103,13 +103,13 @@ export default {
         ['carrier', 'heterozygote (Aa) who carries the recessive allele without showing it'],
         ['equilibrium', 'allele and genotype frequencies stay constant across generations'],
       ],
-      casino: {
-        analogy: 'Hardy-Weinberg is the fair-game baseline on a paytable: if the game is perfectly fair, you can compute exactly what to expect (p², 2pq, q²). Then you compare what actually happened with that baseline. A big, consistent gap does not mean the dice are "due"; it means something is acting on the game, just as a gap from p² + 2pq + q² means evolution is acting on the population.',
-        breaks: 'Breaks: a casino game\'s odds are designed and fixed, but allele frequencies are shifted by real biological forces, and a population can stay in equilibrium only while all five conditions hold.',
+      valley: {
+        analogy: 'Imagine a huge crowd of hares where nobody arrives or leaves, mates pair at random, nothing mutates and no fur type does better: say p = 0.6 and q = 0.4, so the genotypes sit at 0.36, 0.48 and 0.16, generation after generation. That unchanging crowd is Hardy-Weinberg equilibrium, the baseline you compare a real population against.',
+        breaks: 'A real valley never meets all five conditions. The model is a measuring line, not a description of how hares live, and a clear departure from it does not by itself say which force caused it.',
       },
-      hawks: {
-        analogy: 'Picture the 12s in a sold-out stadium where nobody enters, leaves, or switches jerseys between seasons: the share of each jersey color stays the same year after year. That frozen crowd is Hardy-Weinberg. The moment fans transfer in (gene flow), a few sections empty out at random (drift), or one jersey gets a giveaway boost (selection), the mix changes.',
-        breaks: 'Breaks: fans choose jerseys and can switch them, but alleles are inherited, and equilibrium is a statement about frequencies across generations, not about any one fan.',
+      everyday: {
+        analogy: 'It works like zeroing a kitchen scale before you weigh anything: p², 2pq and q² are the zero reading you expect when nothing is acting on the population. A real, consistent difference between your observed genotype numbers and that zero tells you at least one condition is not being met.',
+        breaks: 'A scale reading tells you how much was added. A gap from equilibrium does not tell you what acted or how strongly, and small gaps can come from sampling alone.',
       },
       table: {
         caption: 'Hardy-Weinberg cheat sheet',
@@ -121,8 +121,8 @@ export default {
           ['Carriers in a group of N', 'Find 2pq', 'Multiply by N'],
         ],
       },
-      mnemonic: '"Big Ramps Never Move, Nobody Stops": Big population, Random mating, No mutation, No migration (gene flow), No Selection. For math: "Root the Recessive, never the dominant."',
-      palace: 'At the top landing of the Spiral Ramps the Basilisk has frozen one crowd solid, and five statues hold signs: BIG CROWD, RANDOM MATING, NO MUTATION, NOBODY IN OR OUT, NO SELECTION. Beneath them a scoreboard flashes p + q = 1 and p² + 2pq + q² = 1, and the statue holding the q² sign has a square-root symbol carved into its forehead.',
+      mnemonic: '"Big Rabbits Make Mushroom Soup": Big population, Random mating, and no Mutation, no Migration (gene flow), no Selection. For math: "Root the Recessive, never the dominant."',
+      palace: 'At the Cedar Tub in the lantern-lit evening, Bolt stares so hard that the crowd freezes solid, and five rules glow around the carved rim: HUGE CROWD, RANDOM MATING, NO MUTATION, NOBODY IN OR OUT, NO SELECTION. Steam spells p + q = 1 and p² + 2pq + q² = 1 above the water, and the hare holding the q² sign wears a square-root sprig of pine on its forehead.',
       apply: [
         'Start from the homozygous recessive class: q² → q → p.',
         'Translate the question: "carriers" = 2pq, "affected" = q², "dominant phenotype" = p² + 2pq.',
@@ -148,16 +148,16 @@ export default {
         ['radiometric dating', 'using radioactive decay to estimate the age of rocks and fossils'],
         ['molecular homology', 'shared DNA or protein sequences that reveal relatedness'],
       ],
-      casino: {
-        analogy: 'Read evidence like checking a machine\'s serial numbers. Two cabinets with the same internal wiring, even if one runs poker and the other runs slots, came from the same factory line (homologous). Two cabinets that both take tickets but have completely different wiring were built by different makers for the same job (analogous). The code itself, nearly identical across every machine on the floor, is the strongest serial number of all (the genetic code).',
-        breaks: 'Breaks: machines are designed and built on purpose, while shared features in organisms come from inheritance with modification over many generations, with no designer.',
+      valley: {
+        analogy: 'A scoop and a back scratcher carved from the same family pattern share one underlying shape despite different jobs (homologous structures), while a leaf umbrella and a woven hat both keep off rain but are built quite differently (analogous structures). A worn notch that no longer holds anything is like a vestigial structure.',
+        breaks: 'Ladles and hats are made on purpose by someone. Shared features in organisms come from inheritance with modification over many generations, with no carver and no plan.',
       },
-      hawks: {
-        analogy: 'A coaching tree: assistants who came up under the same head coach run offenses with the same underlying structure, even when they call different plays (homology). Two unrelated coaches who both invented a quick-pass game to beat the same blitz-heavy league show convergence (analogy). Old game film from past decades is the fossil record.',
-        breaks: 'Breaks: coaches copy ideas from anyone at any time, but organisms inherit traits only from their ancestors (bacteria trading genes is a special exception).',
+      everyday: {
+        analogy: 'Cousins’ versions of one grandmother’s soup recipe share the same underlying steps even though the dishes now differ (homology), while two strangers who each worked out a way to keep soup warm on the bus show convergence (analogy). Dated photos of the family’s old kitchen are like the fossil record.',
+        breaks: 'Cooks can copy an idea from anyone at any time. Organisms inherit their traits from their ancestors (bacteria trading genes is a special exception).',
       },
       table: {
-        caption: 'Evidence paytable',
+        caption: 'Lines of evidence',
         cols: ['Evidence', 'Example', 'What it shows'],
         rows: [
           ['Homologous structures', 'Cat leg, bat wing, whale flipper', 'Common ancestry'],
@@ -168,7 +168,7 @@ export default {
         ],
       },
       mnemonic: '"Homo = Home-made from the same ancestor; Ana = Another origin."',
-      palace: 'Along the ramp wall hang a cat leg, a bat wing, and a whale flipper, all with the same glowing bones (homology), next to a bird wing and an insect wing that look alike but have nothing inside in common (analogy). A tiny whale pelvis rattles in a display case (vestigial), and a time-lapse rock wall shows fossils changing layer by layer as you climb.',
+      palace: 'At the Cedar Tub in the lantern-lit evening, a cat leg, a bat wing and a whale flipper are carved into the staves, all with the same glowing bones (homology), beside a bird wing and an insect wing that look alike but share nothing inside (analogy). A tiny whale pelvis rattles in the soap dish (vestigial), and the snowbank shows fossils changing layer by layer as you dig.',
       apply: [
         'Ask "same structure or same function?" Same structure, different use = homologous; same use, different structure = analogous.',
         'For molecular data, fewer differences means more closely related.',
@@ -192,16 +192,16 @@ export default {
         ['clade', 'an ancestor and all of its descendants'],
         ['most recent common ancestor', 'the latest ancestor shared by two lineages'],
       ],
-      casino: {
-        analogy: 'Read a tree like a bracket sheet, not like a leaderboard. Who is "closest" to whom is read from where their lines join (nodes), not from who is printed next to whom, and flipping a bracket\'s halves does not change any matchup.',
-        breaks: 'Breaks: a bracket is a schedule of future games decided by results, but a tree is a hypothesis about past ancestry inferred from shared traits, and no lineage on it is a "winner."',
+      valley: {
+        analogy: 'A hanging mobile of paper lanterns shows a tree: each place where cords split is a node (common ancestor), and the two lanterns whose cords join most recently are the closest relatives. Spinning any branch around its knot changes which lanterns look like neighbors without changing a single relationship.',
+        breaks: 'A mobile is tied together by someone who knows how it was made. A phylogenetic tree is a hypothesis about past ancestry inferred from shared derived characters and molecular data, and it can be revised.',
       },
-      hawks: {
-        analogy: 'Think of a franchise family tree: two current assistants who learned under the same coordinator share a more recent "node" than either does with a coach from a different branch. The tree\'s tips are today\'s coaches; nobody at the tips is the ancestor of anybody else at the tips.',
-        breaks: 'Breaks: coaching trees can merge and borrow freely, while species lineages, once split, mostly evolve independently.',
+      everyday: {
+        analogy: 'In a family tree, two cousins who share grandparents join at a more recent branch point than either does with a second cousin. The cousins at the tips are relatives of one another, and none of them is the ancestor of any other.',
+        breaks: 'In a family each person has two parents and branches can marry back together, while separate species lineages, once split, mostly evolve independently.',
       },
       mnemonic: '"Read the Nodes, not the Neighbors." And "Derived Defines": shared derived characters define clades.',
-      palace: 'At a landing on the Spiral Ramps, the ramp itself forks into branches; at each fork stands a statue of the common ancestor, and the fans at the ends of the branches spin around their fork like a turnstile without changing who shares which statue.',
+      palace: 'At the Cedar Tub in the lantern-lit evening, a snowy pine bough hangs over the water and forks again and again, with a little ancestor statue wedged in each fork (node). The hares perched on the twig tips twirl around their fork with a creak, trading places without changing who shares which statue.',
       apply: [
         'To find the closest relative, trace both species back to their most recent shared node; the more recent, the closer.',
         'To build a tree from a character table, group species by shared derived traits, with the out-group lacking them.',
@@ -227,16 +227,16 @@ export default {
         ['punctuated equilibrium', 'long stasis broken by rapid change'],
         ['adaptive radiation', 'one lineage rapidly diversifies to fill many niches'],
       ],
-      casino: {
-        analogy: 'Read the barriers like a sequence of checkpoints between a player and a payout: wrong room (habitat), wrong hour (temporal), wrong handshake (behavioral), card will not fit the reader (mechanical), chip rejected at the cage (gametic). Even if you get through all of those, the ticket can still be void (hybrid inviability), unredeemable (hybrid sterility), or worthless next time (hybrid breakdown).',
-        breaks: 'Breaks: casino checkpoints are rules people set and can change, while reproductive barriers are biological differences that build up over generations without anyone choosing them.',
+      valley: {
+        analogy: 'Two kinds of frogs may fail to breed because they use different pools (habitat), call at different times of evening (temporal), ignore each other’s songs (behavioral), do not fit together (mechanical) or have eggs and sperm that cannot fuse (gametic). If a zygote does form, the hybrid may still die early, live but be sterile, or have weak offspring of its own (postzygotic barriers).',
+        breaks: 'A frog may seem to be turning down a partner after weighing it up. Reproductive isolation is a set of biological differences that build up over generations without either population aiming at it.',
       },
-      hawks: {
-        analogy: 'Split one fan base across two cities with no travel between them (a geographic barrier) and, over decades, their chants, colors, and traditions drift apart until they no longer mix: that is allopatric speciation. Two groups inside the same stadium that stop mixing because they sit in different sections and keep different game-day schedules model sympatric speciation.',
-        breaks: 'Breaks: fan cultures can merge again in a single season, while species, once reproductively isolated, generally cannot interbreed to produce fertile offspring.',
+      everyday: {
+        analogy: 'Split a group of friends between two towns with no travel between them (a geographic barrier) and over the years their slang drifts until they can hardly follow each other’s group chat, a picture of allopatric speciation. Two sets of neighbors in one building who stop mixing because they keep opposite schedules model sympatric speciation.',
+        breaks: 'Slang can merge again within a season once people reconnect. Species that are reproductively isolated generally cannot go back to producing fertile offspring together.',
       },
       table: {
-        caption: 'Reproductive barrier paytable',
+        caption: 'Reproductive barriers',
         cols: ['Barrier', 'Type', 'Clue in the question'],
         rows: [
           ['Habitat', 'Prezygotic', 'Same area, different places (water vs land)'],
@@ -249,8 +249,8 @@ export default {
           ['Hybrid breakdown', 'Postzygotic', 'F1 fine, F2 weak or sterile'],
         ],
       },
-      mnemonic: 'Prezygotic in order: "Hawks Take Big Mean Grabs": Habitat, Temporal, Behavioral, Mechanical, Gametic. Postzygotic: "Viability, Fertility, Breakdown: dies, sterile, grandkids fail."',
-      palace: 'At a split in the Spiral Ramps, a turnstile jams so one crowd climbs the left ramp and the other the right (allopatric), and they arrive in the upper deck chanting different songs. A mule in a 12 jersey trots past, healthy but holding a sign that says NO KIDS (reduced hybrid fertility).',
+      mnemonic: 'Prezygotic in order: "Herons Take Big Mean Gulps": Habitat, Temporal, Behavioral, Mechanical, Gametic. Postzygotic: "Viability, Fertility, Breakdown: dies, sterile, grandkids fail."',
+      palace: 'At the Cedar Tub in the lantern-lit evening, a snowdrift splits the crowd so half soak on one side and half in a second tub beyond it (allopatric), and by spring they thump out different courtship rhythms. A mule trudges past, steaming and healthy, holding a sign that says NO FOALS (reduced hybrid fertility).',
       apply: [
         'Decide pre- or postzygotic first: did a zygote form?',
         'For prezygotic, match the clue (place, time, signal, fit, gamete chemistry) to the barrier.',
@@ -274,16 +274,16 @@ export default {
         ['ribozyme', 'RNA molecule that acts as a catalyst'],
         ['protocell', 'membrane-bound droplet of organic molecules, a proposed precursor to cells'],
       ],
-      casino: {
-        analogy: 'Read the timeline like a long session log: the casino opened (Earth formed, about 4.6 billion years ago) long before the first recorded win (earliest fossil life, about 3.5 billion years ago). The RNA world is like a single card that can be both a chip and a dealer: it stores value (information) and runs the game (catalysis).',
-        breaks: 'Breaks: a casino log records deliberate events, while life\'s origin was a chemical process; and nothing about the timeline implies life was "due" to appear at any given moment.',
+      valley: {
+        analogy: 'Picture the valley guest book as a timeline: the first page is Earth forming about 4.6 billion years ago, and the earliest signature of life appears about 3.5 billion years ago. The RNA world is like one capybara who both keeps the recipe (stores information) and stirs the pot (catalyzes reactions, as a ribozyme).',
+        breaks: 'A guest signs a book on purpose and on a particular day. Life’s origin was a chemical process, its exact timing is not known, and the earliest fossil only shows life existed by then.',
       },
-      hawks: {
-        analogy: 'Before there was a franchise, there were pickup games: loose players (monomers) formed teams (polymers), and the first player-coach (RNA) both knew the plays (stored information) and ran practice (catalyzed reactions). Later, a full front office took over the playbook (DNA) and the coaching (proteins).',
-        breaks: 'Breaks: players choose to form teams, while molecules assemble because of chemistry and energy, without any intention.',
+      everyday: {
+        analogy: 'Think of a recipe card stiff enough to stir the pot with: like RNA in the RNA world hypothesis, one item holds the instructions and also does some of the work. Later a sturdier cookbook took over storage (DNA) and proper utensils took over most of the work (proteins).',
+        breaks: 'Someone designs a better cookbook and buys utensils. Molecules were not upgraded by anyone; changes took hold through chemistry and, once things could replicate, through selection.',
       },
       mnemonic: '"4.6 to build, 3.5 to live." And "RNA did double duty: notes and work."',
-      palace: 'At the very top of the Spiral Ramps, lightning cracks into a jar of cloudy gas on a railing and amino-acid confetti rains out (Miller-Urey), while an RNA strand wearing both a headset and a clipboard runs the drill (ribozyme: information plus catalysis).',
+      palace: 'At the very bottom of the Cedar Tub in the lantern-lit evening, lightning cracks into a lidded jar of cloudy gas and amino-acid confetti fizzes out (Miller-Urey). Beside it a long ribbon of RNA reads itself aloud while snipping its own loose end with a snick (ribozyme: information plus catalysis).',
       apply: [
         'Use the two dates correctly: Earth about 4.6 billion years ago, earliest fossils about 3.5 billion years ago.',
         'For Miller-Urey, say it made organic molecules, not life.',
@@ -298,7 +298,7 @@ export default {
   ],
   strategy: {
     memorize: [
-      'Palace walk up the Spiral Ramps: poncho crowd (selection), random gust and narrow ramp (drift), frozen crowd and five statues (Hardy-Weinberg), wall of limbs and wings (evidence), forking ramp with statues at the forks (phylogeny), jammed turnstile and the mule (speciation), lightning jar at the top (origin of life).',
+      'Palace walk at the Cedar Tub in the lantern-lit evening: thick-furred hares in the snow (selection), chance gust and snowbank gap (drift), frozen crowd and five carved rules (Hardy-Weinberg), carved limbs and wings (evidence), forking pine bough (phylogeny), splitting snowdrift and the mule (speciation), lightning jar at the bottom of the tub (origin of life).',
       'Write "MS. DNG" and the five Hardy-Weinberg conditions from memory every other day for two weeks.',
       'Make one flashcard per reproductive barrier with a clue word on the front; shuffle and sort them into pre- and postzygotic piles.',
       'Practice three Hardy-Weinberg problems a day, alternating starting points (recessive percent, dominant percent, genotype counts).',

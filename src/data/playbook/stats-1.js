@@ -1,14 +1,14 @@
-// Playbook chapter: AP Statistics (2026–27) Unit 1, Exploring One-Variable Data and Collecting Data.
-// Locus: The North Gate Turnstiles. Boss: Biasmaw the Sample Dragon.
+// Field Guide chapter: AP Statistics (2026–27) Unit 1, Exploring One-Variable Data and Collecting Data.
+// Locus: The Gate Curtain. Rival: Honk Loudwater the Goose.
 export default {
   unitId: 'stats-1',
-  hook: 'RAIN ON THE TURNSTILES. Biasmaw the Sample Dragon is waving in only the loudest fans and calling it "the crowd." Your job: decide who gets counted, then describe what you counted, with shape, center, and spread.',
+  hook: 'First light at the Gate Curtain. Honk Loudwater the Goose has asked the three nearest geese and is calling that "everyone." Your job: decide who gets counted, then describe what you counted, with shape, center, and spread.',
   bigIdea: 'Good statistics starts with a question about a group, collects data so that chance (not convenience) decides who is measured or which treatment they get, and then describes the distribution of each variable with shape, center, variability, and unusual features.',
   concepts: [
     {
       id: 'investigative-questions',
       title: 'Investigative Questions, Survey Questions, and Variables',
-      core: 'A statistical investigative question asks about a whole population or group, anticipates variability, and is answered by collecting and analyzing data, for example "What is the typical number of hours of sleep for students at our school?" A survey question is the question you ask each individual to collect one data value, for example "How many hours did you sleep last night?" The investigative question drives the study; survey questions are the tool that gathers the data. A question with one fixed answer ("What time is kickoff?") is not statistical because nothing varies. Each characteristic recorded is a variable: categorical variables place individuals into groups (gate used, favorite game), and quantitative variables are numbers where arithmetic makes sense (minutes waited). Numbers used as labels, like jersey numbers or zip codes, are categorical. A parameter describes a population; a statistic describes a sample and is used to estimate the parameter.',
+      core: 'A statistical investigative question asks about a whole population or group, anticipates variability, and is answered by collecting and analyzing data, for example "What is the typical number of hours of sleep for students at our school?" A survey question is the question you ask each individual to collect one data value, for example "How many hours did you sleep last night?" The investigative question drives the study; survey questions are the tool that gathers the data. A question with one fixed answer ("What time does the valley gate open?") is not statistical because nothing varies. Each characteristic recorded is a variable: categorical variables place individuals into groups (gate used, favorite tea), and quantitative variables are numbers where arithmetic makes sense (minutes waited). Numbers used as labels, like locker numbers or zip codes, are categorical. A parameter describes a population; a statistic describes a sample and is used to estimate the parameter.',
       keyTerms: [
         ['statistical investigative question', 'a question about a group that anticipates variability and is answered with data'],
         ['survey question', 'a question asked of each individual to collect one data value'],
@@ -16,26 +16,26 @@ export default {
         ['quantitative variable', 'a numerical value where arithmetic such as averaging makes sense'],
         ['parameter vs statistic', 'a number describing a population vs a number describing a sample'],
       ],
-      casino: {
-        analogy: 'Read it like an audit sheet. The investigative question is the line at the top of the auditor\'s report: "What is this machine\'s typical payout per spin?" The survey question is what the auditor logs for each spin: "What did this spin pay?" One spin answers the survey question; only the whole log answers the investigative question.',
-        breaks: 'A slot machine\'s true payout is fixed by its programming and printed on a spec sheet, but a real population has no spec sheet, so the investigative question can only be answered by sampling.',
+      valley: {
+        analogy: 'The gate attendant chalks one big question on a slate: "How long do guests typically soak here in a morning?" The slate is the statistical investigative question about the whole group. "How many minutes did you soak?" is the survey question she asks each guest, and each answer is one value of a quantitative variable.',
+        breaks: 'In a tiny valley the attendant could ask every guest, which would be a census. Most investigative questions concern groups too large to ask completely, so you measure a sample and use its statistic to estimate the parameter.',
       },
-      hawks: {
-        analogy: 'The scouting director asks, "How fast are the edge rushers in this draft class, typically?" That is the investigative question about the whole class. Each scout\'s stopwatch question, "What did THIS player run?", is the survey question that collects one data value per player.',
-        breaks: 'Scouts usually time every invited player, which is closer to a census of the invitees than a sample; most statistical questions are about populations far too big to measure completely.',
+      everyday: {
+        analogy: 'A club organizer wonders, "How long does it typically take our members to get to meetings?" That is the investigative question about the whole club. The group chat message "How many minutes did YOUR trip take today?" is the survey question, and each reply is one data value.',
+        breaks: 'A chat message only collects answers from people who bother to reply, so a well-worded question does not by itself give trustworthy data. How the individuals are chosen matters just as much.',
       },
       table: {
-        caption: 'PAYTABLE: Which kind of question is it?',
+        caption: 'Which kind of question is it?',
         cols: ['Question', 'Type', 'Why'],
         rows: [
-          ['What is the typical wait at the North Gate on game day?', 'Statistical investigative', 'About the group; answers vary; needs data'],
+          ['What is the typical wait at the bathhouse door on rest days?', 'Statistical investigative', 'About the group; answers vary; needs data'],
           ['How many minutes did you wait today?', 'Survey', 'Asked of one person; gives one data value'],
           ['What time do the gates open?', 'Not statistical', 'One fixed answer, no variability'],
-          ['Do fans in the upper deck wait longer than lower-bowl fans?', 'Statistical investigative', 'Compares two groups using data'],
+          ['Do morning guests wait longer than evening guests do?', 'Statistical investigative', 'Compares two groups using data'],
         ],
       },
       mnemonic: 'GROUP vs YOU: the investigative question is about the GROUP; the survey question says "YOU" ("How many did YOU...?"). Variables: "Labels are Categories, Math is Quantitative" (LC-MQ).',
-      palace: 'At the North Gate Turnstiles, the dragon holds a giant clipboard titled "THE GROUP?" while a tiny ticket-taker whispers "and YOU?" into each fan\'s ear and drops one wet stub per fan into a bucket. The bucket of stubs is the data; the clipboard is the investigative question.',
+      palace: 'At the Gate Curtain at first light, the goose in the paper hat holds up a huge slate reading "THE GROUP?" while a tiny attendant whispers "and YOU?" to each guest and drops one damp slip per guest into a wooden pail. The pail of slips is the data; the slate is the investigative question.',
       apply: [
         'Ask: is the question about one person or one fixed fact? If so, it is not a statistical investigative question.',
         'Check that the investigative question names the population and expects the answers to vary.',
@@ -44,7 +44,7 @@ export default {
       ],
       traps: [
         'Choosing the survey question ("How many hours did you sleep?") when asked for the investigative question.',
-        'Calling jersey numbers or zip codes quantitative because they are digits.',
+        'Calling locker numbers or zip codes quantitative because they are digits.',
         'Mixing up parameter (population) and statistic (sample).',
       ],
     },
@@ -59,16 +59,16 @@ export default {
         ['histogram', 'bars over intervals of a quantitative variable; shows shape but hides individual values'],
         ['boxplot', 'graph of the five-number summary, with outliers plotted separately'],
       ],
-      casino: {
-        analogy: 'A variance chart on a slot\'s spec sheet works like a histogram of payouts: a tall stack of zero and tiny wins on the left and a long, thin tail of rare jackpots on the right. That is a right-skewed distribution, and the tail (the jackpots) is where the skew gets its name.',
-        breaks: 'A spec sheet shows the machine\'s designed probabilities; a histogram of your audited spins only approximates that shape, and a short log can look quite different from the design.',
+      valley: {
+        analogy: 'Damp towels stacked along the bench form a histogram of soak times: tall stacks at the short times and a thin run of towels stretching toward the very long soaks. That distribution is skewed right, because skew is named for the long tail toward larger values, not for where the tall stacks are.',
+        breaks: 'The towels show one morning of guests only. Describing that distribution is fine, but claiming other mornings look the same needs data collected in a way that supports it.',
       },
-      hawks: {
-        analogy: 'Plot every punt in a practice on a dotplot (illustrative numbers): most land around 45 yards with a few shanks trailing down toward 25. The trail of shanks is a left tail, so the distribution is skewed left even though most punts sit on the right side of the plot.',
-        breaks: 'Punts in one practice come from one punter on one day, so they are not a random sample of anything bigger; describing them is fine, but generalizing needs a better sample.',
+      everyday: {
+        analogy: 'Make a dotplot of how many minutes your bus ride takes (illustrative numbers): most rides land around 30 minutes, with a few unusually quick ones trailing down toward 15. The quick rides form a left tail, so the distribution is skewed left even though most dots sit on the right side of the plot.',
+        breaks: 'Rides recorded during one week on one route are not a random sample of all rides; describing them is fine, but generalizing needs a better sample.',
       },
       table: {
-        caption: 'DISPLAY PAYTABLE: pick the right graph',
+        caption: 'Pick the right graph',
         cols: ['Display', 'Variable type', 'Shows individual values?', 'Best for'],
         rows: [
           ['Bar chart', 'Categorical', 'No', 'Comparing category counts or percents'],
@@ -78,7 +78,7 @@ export default {
         ],
       },
       mnemonic: 'SOCS in context: Shape, Outliers, Center, Spread. And "the TAIL tells the TALE": skew is named for the tail.',
-      palace: 'Just past the North Gate Turnstiles, soaked fans stack themselves into a human histogram piled high on the left, with one long line of shivering fans trailing off to the right like a tail. A foghorn shouts "S-O-C-S!" every time a fan joins.',
+      palace: 'Just inside the Gate Curtain at first light, damp towels slap themselves into a histogram along the bench, piled high on the left with one long soggy line trailing off to the right like a tail. The goose honks "S-O-C-S!" every time a new towel lands.',
       apply: [
         'Name the variable and its type before choosing a graph.',
         'Describe Shape, Outliers, Center, and Spread, with numbers and units from the context.',
@@ -104,16 +104,16 @@ export default {
         ['1.5 × IQR rule', 'outlier if below Q1 − 1.5·IQR or above Q3 + 1.5·IQR'],
         ['five-number summary', 'min, Q1, median, Q3, max'],
       ],
-      casino: {
-        analogy: 'Read a bankroll log like a paytable audit. Say 200 spins pay mostly $0 to $2, plus one $500 hit: the MEAN payout jumps because that one jackpot is averaged in, while the MEDIAN payout stays near $0.50. That is why RTP (a mean) can sound generous while the typical spin pays almost nothing.',
-        breaks: 'RTP is a long-run mean the machine is designed to hit; in a data set, the mean is just a summary of the values you happened to collect, and a single new outlier can move it a lot.',
+      valley: {
+        analogy: 'Say most guests bring 0 to 2 yuzu to the pool, and one guest arrives pushing a cart of 500. The mean number of yuzu leaps because that one outlier is averaged in, like the enormous towel dragging the MEAN pole, while the median barely moves, like the capybara asleep on the MEDIAN cushion.',
+        breaks: 'The sleeping capybara never moves at all, but a median can shift a little when a value is added, because the middle position changes. Resistant means not strongly affected, not frozen.',
       },
-      hawks: {
-        analogy: 'A running back\'s carries (illustrative): mostly 2 to 5 yards, plus one 70-yard breakaway. The mean yards per carry gets dragged up by the breakaway, but the median carry is still about 3 yards, and the IQR describes his typical middle-half carries without the big run.',
-        breaks: 'In football, that 70-yard run counts on the scoreboard just like any other yard; in statistics, the choice of median vs mean depends on whether you want a typical value or a total-based average, not on which is "fair."',
+      everyday: {
+        analogy: 'Say your lunch orders mostly arrive in 20 to 35 minutes, except for one 3-hour mix-up. The mean wait gets dragged up by that outlier, but the median stays near a usual wait, and the IQR describes the spread of the middle half of orders.',
+        breaks: 'It is tempting to delete the mix-up as unfair. An outlier is a real value unless there is evidence of an error, and choosing median or mean depends on whether you want a typical value or a total-based average.',
       },
       table: {
-        caption: 'RESISTANCE PAYTABLE',
+        caption: 'Which statistics are resistant?',
         cols: ['Statistic', 'Measures', 'Resistant?', 'Pair it with'],
         rows: [
           ['Mean', 'Center', 'No', 'Standard deviation'],
@@ -124,7 +124,7 @@ export default {
         ],
       },
       mnemonic: '"Mean is MEAN to outliers: it chases them. Median MINDS its own business." And for fences: "Q-up 1.5": start at the Quartile, then go 1.5 IQRs.',
-      palace: 'At the North Gate Turnstiles, a bus-sized foam finger drags the MEAN banner toward a lone fan in the parking lot, while the MEDIAN mascot stays planted in the middle turnstile, yawning. Two velvet ropes hang exactly 1.5 IQR-lengths beyond the quartile posts; anyone past the ropes gets an OUTLIER wristband.',
+      palace: 'At the Gate Curtain at first light, one enormous dripping towel at the far end of the bench drags the pole marked MEAN toward it, while the capybara asleep on the MEDIAN cushion in the middle does not even twitch. Two bamboo markers stand exactly 1.5 IQR-lengths beyond the quartile posts; any towel lying past them gets an OUTLIER tag.',
       apply: [
         'Check the shape first: skewed or outliers means median and IQR; roughly symmetric means mean and SD.',
         'For outliers, compute IQR = Q3 − Q1, then fences Q1 − 1.5·IQR and Q3 + 1.5·IQR; compare the min and max to the fences.',
@@ -149,16 +149,16 @@ export default {
         ['empirical rule', 'about 68% / 95% / 99.7% within 1 / 2 / 3 SDs of the mean'],
         ['density curve', 'curve with total area 1; area = proportion'],
       ],
-      casino: {
-        analogy: 'Say a casino audits a machine\'s weekly payout and finds mean $600, SD $100, roughly normal. A $800 week has z = 2, so the empirical rule says only about 2.5% of weeks pay that much or more. That is reading a variance table: z tells you how unusual a week is in SD units, not in dollars.',
-        breaks: 'Real slot payouts per spin are wildly right-skewed, not normal; only totals over many spins tend to look bell-shaped, so never apply the empirical rule to single-spin payouts.',
+      valley: {
+        analogy: 'Say the number of yuzu floating in the big pool each day is roughly normal with mean 600 and SD 100. A day with 800 has z = (800 − 600)/100 = 2, so by the empirical rule only about 2.5% of days have that many or more: z measures how unusual a day is in SD units, not in yuzu.',
+        breaks: 'The empirical rule applies here only because the distribution was stated to be roughly normal. A strongly skewed count would not follow 68-95-99.7, even though you could still compute a z-score.',
       },
-      hawks: {
-        analogy: 'Compare two kickers (illustrative): one hits a 55-yarder when his practice mean is 45 with SD 5 (z = 2), another hits 50 when his mean is 46 with SD 2 (z = 2). Same z, so each kick is equally impressive relative to its own kicker, even though the yards differ.',
-        breaks: 'A z-score only describes position within one distribution; it says nothing about game pressure, wind, or whether the kick mattered.',
+      everyday: {
+        analogy: 'Compare two quizzes (illustrative): you score 55 where the class mean is 45 with SD 5, and a friend scores 50 on another quiz with mean 46 and SD 2. Both have z = 2, so each score is equally far above its own group in SD units, even though the raw scores differ.',
+        breaks: 'A z-score only describes position within one distribution; it does not show that the two quizzes were equally hard, and it gives a normal percentile only if the distribution is roughly normal.',
       },
       table: {
-        caption: 'EMPIRICAL RULE PAYTABLE (normal model only)',
+        caption: 'The empirical rule (normal model only)',
         cols: ['Band', 'Approximate % of values'],
         rows: [
           ['Within 1 SD of the mean', '68%'],
@@ -170,7 +170,7 @@ export default {
         ],
       },
       mnemonic: '"68-95-99.7, the bell rings to heaven." z-score: "Minus the Mean, Divide by the Deviation" (MMDD, like a date stamp).',
-      palace: 'Behind the North Gate Turnstiles, a giant brass bell hangs in the drizzle. When it rings once, 68 fans step inside the inner rope; twice, 95; three times, 99.7, and one wet fan is left half-outside. Each fan\'s wristband shows a z-number in big LED digits, minus signs for those standing left of center.',
+      palace: 'Behind the Gate Curtain at first light, a giant bronze bell hums in the steam. When it rings once, 68 of every 100 guests step inside the inner rope; twice, 95; three times, 99.7, and one damp guest is left mostly outside. Each guest wears a token showing a z-number, with minus signs for those standing left of center.',
       apply: [
         'Check the normal model is reasonable (stated, or a roughly symmetric unimodal graph) before using the empirical rule or normalcdf.',
         'Sketch the curve, mark the mean, and shade the area you want.',
@@ -196,16 +196,16 @@ export default {
         ['systematic random sample', 'random start, then every k-th individual'],
         ['census', 'data from every member of the population'],
       ],
-      casino: {
-        analogy: 'Auditing a casino floor: an SRS is pulling 50 random machine IDs from the full list. Stratified is pulling 10 random machines from EACH denomination ($0.01, $0.25, $1, $5, high-limit), so every tier is represented. Cluster is randomly picking 3 whole rows of machines and auditing every machine in those rows.',
-        breaks: 'An auditor could just read each machine\'s programmed RTP from its chip; real populations offer no such readout, so the sampling method itself carries the burden of being fair.',
+      valley: {
+        analogy: 'The attendant wants to hear about the water. A simple random sample draws 50 bath tokens from a bowl holding one for every guest; a stratified sample draws a few tokens from EACH pool\'s group of soakers; a cluster sample draws 3 whole benches at random and asks everyone sitting on them.',
+        breaks: 'Real guests wander off or sit with their friends. Stratifying helps when guests within a group are similar on the response, and clustering works best when each bench is a mini-version of the whole crowd.',
       },
-      hawks: {
-        analogy: 'Scouting a draft class: stratified is watching a random few players from EVERY position group; cluster is randomly picking a few college programs and watching EVERY draft-eligible player on those teams. A convenience sample is only watching the guys who showed up to your local pro day.',
-        breaks: 'Real scouts deliberately choose whom to watch; in statistics, chance must do the picking, and that is exactly what makes the sample trustworthy.',
+      everyday: {
+        analogy: 'Surveying a school about lunch: stratified is picking a random few students from EVERY grade, while cluster is randomly picking a few homerooms and asking EVERY student in them. A convenience sample is only asking whoever sits at your table.',
+        breaks: 'Lunch tables can look like handy clusters, but friends who sit together tend to think alike. Chance must do the picking, and the best clusters are each a mix of the whole population.',
       },
       table: {
-        caption: 'SAMPLING METHOD PAYTABLE',
+        caption: 'Sampling methods compared',
         cols: ['Method', 'Split into groups?', 'Which groups sampled?', 'Who is measured?'],
         rows: [
           ['SRS', 'No', 'n/a', 'n random individuals'],
@@ -215,7 +215,7 @@ export default {
         ],
       },
       mnemonic: '"STRATA: Sample from Them ALL. CLUSTER: Choose a few, Look at Us ALL." Strata are alike inside; clusters are mini-populations.',
-      palace: 'At the North Gate Turnstiles, the dragon in a ticket-taker vest pulls seat numbers out of a helmet (SRS). Behind him, four color-coded lines (strata: lower bowl, club, upper deck, suites) each get a few random fans waved in, while a whole bus (a cluster) is let through all at once after a coin flip.',
+      palace: 'At the Gate Curtain at first light, the goose in the paper hat draws numbered bath tokens from her bowl without looking (SRS). Behind her, four color-coded queues (strata) each have a few random guests waved through, while one whole bench of guests (a cluster), picked by a blind draw, shuffles under the curtain together.',
       apply: [
         'Ask: was the population split into groups first? If not, it is an SRS or systematic sample.',
         'If groups: were a FEW groups chosen and everyone in them measured (cluster), or was a sample taken from EVERY group (stratified)?',
@@ -239,16 +239,16 @@ export default {
         ['response bias', 'responses are systematically inaccurate (wording, interviewer, sensitivity)'],
         ['voluntary response bias', 'self-selected respondents over-represent strong opinions'],
       ],
-      casino: {
-        analogy: 'Read a casino\'s "WINNERS WALL" like a biased sample: only players who hit jackpots volunteer their photo, so the wall over-represents big wins. Estimating typical payouts from that wall would be far too high, and doubling the size of the wall would just give a bigger wrong answer.',
-        breaks: 'A casino\'s posted RTP comes from the machine\'s design and regulators\' testing, not from a sample of players, so it does not carry voluntary response bias the way a winners wall does.',
+      valley: {
+        analogy: 'A board by the curtain invites any guest to pin up a note about the water temperature. Guests with strong complaints are the likeliest to bother, so the board shows voluntary response bias, and collecting twice as many notes would only give a bigger pile of the same lean.',
+        breaks: 'The board suggests unhappy guests always dominate. In another setting the delighted ones may respond most, so you have to argue the direction of the bias from who is motivated to answer.',
       },
-      hawks: {
-        analogy: 'A sports radio call-in poll on firing the offensive coordinator hears mostly from angry fans, which is voluntary response bias. A poll of only season-ticket holders about ALL fans\' views on ticket prices leaves out everyone who was priced out, which is undercoverage.',
-        breaks: 'Talk radio is not trying to estimate anything; it is entertainment. Bias is only a flaw when you use the sample to estimate a population value.',
+      everyday: {
+        analogy: 'A "reply if you care" message about moving the meeting time hears mostly from people annoyed by the current time, which is voluntary response bias. Asking only the people at today\'s meeting why members skip meetings leaves out the very people in question, which is undercoverage.',
+        breaks: 'A casual chat question is not always meant to estimate anything. Bias is a flaw when you use the answers to estimate a population value.',
       },
       table: {
-        caption: 'BIAS PAYTABLE: where it happens',
+        caption: 'Types of bias: where each happens',
         cols: ['Bias', 'When it happens', 'Signature clue'],
         rows: [
           ['Voluntary response', 'Choosing who is in the sample', '"Anyone can call / click / text"'],
@@ -259,7 +259,7 @@ export default {
         ],
       },
       mnemonic: '"VCU-NR": Volunteers, Convenience, Undercoverage happen at SELECTION; Nonresponse happens at CONTACT; Response happens at the ANSWER.',
-      palace: 'Next to the North Gate Turnstiles, a scalper who reeks of burnt garlic fries screams that only volunteers should count. Behind him, a fence with a missing section (undercoverage) lets no upper-deck fans through, a pile of unopened envelopes (nonresponse) blocks a turnstile, and a fan with a megaphone asks "DON\'T you love the roof?" (response bias).',
+      palace: 'Beside the Gate Curtain at first light, three loud geese insist on answering although nobody drew their number (voluntary response). A bowl missing every token for the upper pools (undercoverage) rattles, a soggy pile of unanswered notes (nonresponse) blocks the path, and a goose bellows "Don\'t you LOVE the water?" (response bias).',
       apply: [
         'Locate WHEN the problem happens: choosing people, reaching them, or getting their answers.',
         'Name the bias, then describe the mechanism in the context of the problem.',
@@ -284,16 +284,16 @@ export default {
         ['double-blind', 'neither subjects nor those measuring the response know the treatment'],
         ['scope of inference', 'random selection → generalize; random assignment → causation'],
       ],
-      casino: {
-        analogy: 'Say a casino wants to know if louder win jingles make guests play longer. Watching which machines guests choose is observational (high-rollers may pick loud machines). Randomly assigning loud or quiet jingles to 60 identical machines is an experiment; blocking by floor (main floor vs high-limit room) removes floor-to-floor variability from the comparison.',
-        breaks: 'Machines are identical hardware, but people are not; in real experiments the units vary a lot, which is exactly why random assignment and replication matter.',
+      valley: {
+        analogy: 'The attendant wonders whether yuzu in the water makes guests soak longer. Watching which tubs guests choose is observational (sleepy guests might head for the yuzu), but randomly assigning yuzu or plain water to 60 similar tubs is an experiment. Blocking by bank (sunny or shady) removes bank-to-bank variability from the comparison.',
+        breaks: 'Tubs can be made nearly alike, but the guests who climb into them vary a lot, which is why random assignment and replication matter. Guests can also smell the yuzu, so blinding would be hard here.',
       },
-      hawks: {
-        analogy: 'Testing a new cleat: letting players choose cleats is observational, because faster players might pick the new cleat. A matched pairs design has every receiver run the drill in BOTH cleats, with a coin flip for the order, so each player is compared with himself.',
-        breaks: 'A football team cares only about its own players, so it does not need random selection; a study that wants to generalize to all athletes would need a random sample as well.',
+      everyday: {
+        analogy: 'Testing two phone alarm tones: letting friends choose a tone is observational, because early risers might pick the gentle one. A matched pairs design has every friend try BOTH tones on different mornings, with a coin flip for the order, so each person is compared with themselves.',
+        breaks: 'A handful of your friends is not a random sample, so even a well-run test supports cause and effect only for the people tested. Generalizing further would need random selection too.',
       },
       table: {
-        caption: 'SCOPE OF INFERENCE PAYTABLE',
+        caption: 'Scope of inference',
         cols: ['', 'Random assignment: YES', 'Random assignment: NO'],
         rows: [
           ['Random selection: YES', 'Cause and effect, generalize to population', 'Association only, generalize to population'],
@@ -301,7 +301,7 @@ export default {
         ],
       },
       mnemonic: 'Design principles: "CRRC" = Comparison, Random assignment, Replication, Control. Scope: "SELECT to GENERALIZE, ASSIGN to EXPLAIN (cause)."',
-      palace: 'At the North Gate Turnstiles, a coin-flipping usher assigns each fan to turnstile A or B (random assignment), while a sign reading "SELECT → GENERALIZE / ASSIGN → CAUSE" flashes overhead. Twin fans in matching rain ponchos each try both turnstiles in coin-flip order (matched pairs), and a blindfolded ticket scanner records their times (blinding).',
+      palace: 'At the Gate Curtain at first light, a coin-flipping attendant sends each guest to the warm or the cool basin (random assignment), under a lantern sign reading "SELECT → GENERALIZE / ASSIGN → CAUSE." Twin capybaras each try both basins in coin-flip order (matched pairs), and a blindfolded timekeeper records their soaks (blinding).',
       apply: [
         'Ask: did researchers impose a treatment? No means observational: association only.',
         'For an experiment, describe random assignment concretely (number the units, random number generator, first half to treatment A).',
@@ -319,7 +319,7 @@ export default {
   ],
   strategy: {
     memorize: [
-      'Walk the North Gate Turnstiles scene in order once a day for a week: helmet of seat numbers (SRS), scalper (bias), human histogram (shape), foam finger and yawning median (resistance), brass bell (68-95-99.7), coin-flipping usher (random assignment).',
+      'Walk the Gate Curtain scene in order once a day for a week: slate and pail (questions), towel histogram (shape), dragged MEAN pole and sleeping MEDIAN capybara (resistance), bronze bell (68-95-99.7), bowl of numbered tokens (SRS), three loud geese (bias), coin-flipping attendant (random assignment).',
       'Spaced retrieval: day 1, day 3, day 7, day 14, write the five bias types and the four sampling methods from memory, then check.',
       'Chunk the unit into two halves: "COLLECT" (questions, sampling, bias, experiments) and "DESCRIBE" (graphs, SOCS, center and spread, z and normal). Drill one chunk per session.',
       'Make a two-column flashcard deck: left side a study description, right side the method name plus one-line reason. Shuffle and time yourself.',

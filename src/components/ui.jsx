@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { BOSS_SPRITES, HERO_TEMPLATE, HERO_ATTACK, ITEM_ICONS, ITEM_PALETTES } from '../lib/sprites.js'
 import { HERO_BY_ID } from '../lib/engine.js'
-import { UNIT_THEME } from '../data/theme.js'
+import { UNIT_THEME, WORLD } from '../data/theme.js'
 import { RARITY_COLOR } from './ui-kit.js'
+import { artFor } from '../data/art.js'
 import { critterSprite, silhouette } from '../lib/critters.js'
 import { WILDCARD_BY_KEY } from '../data/wildcards.js'
 import { COURSES, COURSE_BY_ID, UNIT_BY_ID, unitTag, unitLabel } from '../data/courses.js'
@@ -34,9 +35,24 @@ export function Sprite({ rows, palette, scale = 4, className = '', flip = false,
   return <canvas ref={ref} width={w} height={h} title={title} className={`sprite ${className}`} style={{ width: w * scale, height: h * scale }} />
 }
 
+/** Player-supplied art (src/art/) in a box the size the pixel sprite would take. */
+function ArtImage({ src, size, className = '', flip = false, title }) {
+  return <img src={src} alt={title || ''} title={title} className={className} style={{ width: size, height: size, objectFit: 'contain', transform: flip ? 'scaleX(-1)' : undefined }} />
+}
+
+/** A wide picture slot. Renders nothing until its file exists. */
+export function Scene({ slot, alt = '', className = '' }) {
+  const src = artFor(slot)
+  return src ? <img src={src} alt={alt} className={`w-full ${className}`} style={{ maxHeight: 260, objectFit: 'cover', boxShadow: '0 0 0 3px #f3ead7' }} /> : null
+}
+
 export function BossSprite({ unitId, scale = 6, className = '' }) {
   const t = UNIT_THEME[unitId]
-  const s = BOSS_SPRITES[t?.sprite] || Object.values(BOSS_SPRITES)[0] // TODO(art): procedural rival sprite
+  const art = artFor(`rival-${t?.sprite}`)
+  if (art) return <ArtImage src={art} size={24 * scale} className={className} title={t?.boss} />
+  // courses without a hand-drawn rival borrow one of the animals, picked by unit id
+  const all = Object.values(BOSS_SPRITES)
+  const s = BOSS_SPRITES[t?.sprite] || all[[...String(unitId)].reduce((n, c) => n + c.charCodeAt(0), 0) % all.length]
   if (!s) return null
   return <Sprite rows={s.rows} palette={s.palette} scale={scale} className={className} title={t?.boss} />
 }
@@ -44,8 +60,10 @@ export function BossSprite({ unitId, scale = 6, className = '' }) {
 export function HeroSprite({ heroId, scale = 5, attacking = false, className = '' }) {
   const hero = HERO_BY_ID[heroId]
   if (!hero) return null
-  const [jersey, trim, skin] = hero.palette
-  const pal = ['#1b130f', jersey, trim, skin, '#ffffff', '#b9b2a3']
+  const art = (attacking && artFor(`companion-${heroId}-cheer`)) || artFor(`companion-${heroId}`)
+  if (art) return <ArtImage src={art} size={16 * scale} className={className} title={hero.name} />
+  const [fur, accessory, muzzle] = hero.palette
+  const pal = ['#1b130f', fur, accessory, muzzle, '#ffffff', '#b9b2a3']
   return <Sprite rows={attacking ? HERO_ATTACK : HERO_TEMPLATE} palette={pal} scale={scale} className={className} title={hero.name} />
 }
 
@@ -82,7 +100,7 @@ export function Title({ children, className = '', color = '#f6c945' }) {
 
 
 export function RarityTag({ rarity }) {
-  return <span className="pixel px-1.5 py-0.5 text-[8px]" style={{ background: RARITY_COLOR[rarity], color: '#0e1a18' }}>{rarity.toUpperCase()}</span>
+  return <span className="pixel px-1.5 py-0.5 text-[8px]" style={{ background: RARITY_COLOR[rarity], color: '#0e1a18' }}>{WORLD.rarity[rarity]}</span>
 }
 
 /** Floating "+10" style numbers. */

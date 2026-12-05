@@ -1,4 +1,4 @@
-// bio-8: Ecology. Boss: The Biogeochemical Leviathan. Locus: The Roof Arches.
+// bio-8: Ecology. Rival: Brook the Otter. Stop: The Tea Porch.
 import { factPool, scenario, round, fmt } from '../core.js'
 
 // factPool / scenario keys are id|prompt|correct, so distractor sets do not make distinct
@@ -13,17 +13,17 @@ const nf = (x, dp = 2) => {
 }
 
 const POPS = [
-  'a population of harbor seals in Puget Sound',
-  'a colony of banana slugs in a Seattle park',
-  'a herd of Roosevelt elk on the Olympic Peninsula',
-  'a population of Pacific tree frogs in a wetland',
+  'a population of harbor seals in a rocky bay',
+  'a colony of garden snails in a town park',
+  'a herd of elk in a high mountain valley',
+  'a population of tree frogs in a wetland',
   'a duckweed population on a pond',
   'a yeast culture in a lab flask',
-  'a population of crows roosting near the stadium',
+  'a population of crows roosting near the orchard',
   'a sea urchin population in a kelp bed',
-  'a population of salmon in a restored creek',
+  'a population of trout in a restored creek',
   'a bacterial culture in a petri dish',
-  'a population of Douglas squirrels in a city forest',
+  'a population of pine squirrels in a city forest',
   'a colony of barnacles on a pier piling',
 ]
 
@@ -120,11 +120,11 @@ const logistic = {
 // CALC 3: energy transfer between trophic levels
 // --------------------------------------------------------------------------
 const CHAINS = [
-  ['phytoplankton', 'zooplankton', 'herring', 'Chinook salmon', 'orcas'],
-  ['grasses', 'grasshoppers', 'garter snakes', 'red-tailed hawks', 'none'],
-  ['kelp', 'sea urchins', 'sea otters', 'orcas', 'none'],
-  ['alder leaves', 'caterpillars', 'warblers', 'Cooper\'s hawks', 'none'],
-  ['diatoms', 'krill', 'juvenile salmon', 'harbor seals', 'orcas'],
+  ['phytoplankton', 'zooplankton', 'minnows', 'trout', 'otters'],
+  ['grasses', 'grasshoppers', 'garter snakes', 'golden eagles', 'none'],
+  ['kelp', 'sea urchins', 'sea otters', 'sharks', 'none'],
+  ['alder leaves', 'caterpillars', 'warblers', 'falcons', 'none'],
+  ['diatoms', 'krill', 'small fish', 'harbor seals', 'sharks'],
   ['meadow plants', 'voles', 'weasels', 'great horned owls', 'none'],
 ]
 const LEVEL = ['producers', 'primary consumers', 'secondary consumers', 'tertiary consumers']
@@ -175,12 +175,12 @@ const energy = {
 // CALC 4: Simpson's diversity index 1 − Σ(n/N)²
 // --------------------------------------------------------------------------
 const COMMUNITIES = [
-  ['a Puget Sound tide pool', ['ochre sea stars', 'green anemones', 'hermit crabs', 'purple urchins', 'gooseneck barnacles']],
-  ['a bird count at Discovery Park', ['crows', 'robins', 'chickadees', 'Steller\'s jays', 'juncos']],
-  ['a Hoh rainforest plot', ['western hemlocks', 'Sitka spruces', 'bigleaf maples', 'sword ferns', 'vine maples']],
-  ['a meadow on Mount Rainier', ['lupines', 'paintbrushes', 'asters', 'heathers', 'bistorts']],
+  ['a rocky-shore tide pool', ['ochre sea stars', 'green anemones', 'hermit crabs', 'purple urchins', 'gooseneck barnacles']],
+  ['a bird count at a lakeside park', ['crows', 'robins', 'chickadees', 'Steller\'s jays', 'juncos']],
+  ['a cloud-forest plot', ['western hemlocks', 'Sitka spruces', 'bigleaf maples', 'sword ferns', 'vine maples']],
+  ['a high mountain meadow', ['lupines', 'paintbrushes', 'asters', 'heathers', 'bistorts']],
   ['a stream survey', ['mayfly larvae', 'caddisfly larvae', 'stonefly larvae', 'snails', 'midge larvae']],
-  ['a stadium-roof insect trap', ['flies', 'beetles', 'moths', 'aphids', 'spiders']],
+  ['an orchard insect trap', ['flies', 'beetles', 'moths', 'aphids', 'spiders']],
 ]
 const simpson = {
   id: 'bio8-simpson',
@@ -215,7 +215,7 @@ const simpson = {
 // CALC 5: Q10 temperature coefficient
 // --------------------------------------------------------------------------
 const ECTOS = [
-  'a Dungeness crab', 'a Pacific tree frog', 'a banana slug', 'a tidepool sculpin', 'a garter snake',
+  'a shore crab', 'a tree frog', 'a garden snail', 'a tidepool sculpin', 'a garter snake',
   'an earthworm', 'a blue mussel', 'a rough-skinned newt',
 ]
 const QS = [1.5, 2, 2.5, 3]
@@ -484,7 +484,7 @@ const scenRelation = scen({
   prompt: (ctx) => `Which ecological relationship is this? ${ctx}`,
   answers: [
     { label: 'Mutualism (+/+)', why: 'Both species benefit from the interaction.', contexts: [
-      'Mycorrhizal fungi help Douglas-fir roots absorb water and minerals, and the tree supplies the fungi with sugars.',
+      'Mycorrhizal fungi help pine tree roots absorb water and minerals, and the tree supplies the fungi with sugars.',
       'Bees collect nectar from flowers and carry pollen between them, helping the plants reproduce.',
       'Nitrogen-fixing bacteria in clover root nodules supply usable nitrogen, and the plant supplies the bacteria with sugars.',
       'Cleaner wrasse eat parasites off larger fish, which get cleaned while the wrasse get a meal.',
@@ -505,7 +505,7 @@ const scenRelation = scen({
       'Fleas live on a dog and feed on its blood.',
     ] },
     { label: 'Predation (+/−)', why: 'The predator kills and eats its prey.', contexts: [
-      'Orcas hunt and kill harbor seals in Puget Sound.',
+      'Sharks hunt and kill seals off a rocky coast.',
       'A bald eagle catches and eats a salmon.',
       'Sea stars pry open and eat mussels in the intertidal zone.',
       'Owls capture and eat mice at night.',
@@ -550,15 +550,15 @@ const scenCycle = scen({
       'Decomposers release NH₄⁺ from the nitrogen compounds in dead organisms.',
     ] },
     { label: 'Photosynthesis', why: 'Producers use light energy to fix CO₂ into sugars, removing carbon from the air or water.', contexts: [
-      'Phytoplankton in Puget Sound take up CO₂ and build sugars using light energy.',
-      'Douglas-fir needles fix atmospheric carbon into glucose.',
+      'Phytoplankton in a coastal bay take up CO₂ and build sugars using light energy.',
+      'Pine tree needles fix atmospheric carbon into glucose.',
       'Kelp absorbs dissolved CO₂ and turns it into organic carbon in sunlight.',
       'Moss converts CO₂ and water into carbohydrates using sunlight.',
     ] },
     { label: 'Cellular respiration', why: 'Organisms break down sugars to make ATP and release CO₂.', contexts: [
       'A salmon breaks down glucose to make ATP, releasing CO₂ into the water.',
       'Root cells use oxygen to break down sugars and give off CO₂.',
-      'A running fan\'s muscle cells use oxygen to break down glucose and release CO₂.',
+      'A running hare\'s muscle cells use oxygen to break down glucose and release CO₂.',
       'Plant cells break down stored sugars at night, releasing CO₂.',
     ] },
     { label: 'Combustion', why: 'Burning organic material or fossil fuels rapidly releases stored carbon as CO₂.', contexts: [
@@ -594,14 +594,14 @@ const scenDisrupt = scen({
       'Fig trees fruit when little else does, and many animal species in the forest depend on them through the lean season.',
     ] },
     { label: 'Invasive species', why: 'A non-native species spreads rapidly and harms native species, often because it lacks predators or competitors.', contexts: [
-      'European green crabs spread along the Washington coast and outcompete native crabs.',
+      'European green crabs spread along a North American coast and outcompete native crabs.',
       'Kudzu, brought to the southeastern United States, grows over native plants and shades them out.',
       'Zebra mussels from Europe spread through North American lakes, crowding out native mussels.',
       'Cane toads introduced to Australia spread rapidly with few natural predators.',
     ] },
     { label: 'Primary succession', why: 'Communities develop on newly exposed surfaces with no soil, starting with pioneer species.', contexts: [
       'Lichens and mosses colonize bare lava rock where no soil exists.',
-      'A retreating glacier on Mount Rainier exposes bare rock that is slowly colonized.',
+      'A retreating mountain glacier exposes bare rock that is slowly colonized.',
       'A new volcanic island forms and is gradually colonized, starting with pioneer species.',
       'A landslide scrapes away all soil, and lichens begin to colonize the bare rock.',
     ] },
@@ -612,13 +612,13 @@ const scenDisrupt = scen({
       'A hurricane flattens a forest, and new plants grow from the surviving soil and seed bank.',
     ] },
     { label: 'Eutrophication', why: 'Excess nutrients cause algal blooms; decomposition of the algae then depletes oxygen.', contexts: [
-      'Phosphate-rich sewage entered Lake Washington, algae bloomed, and decomposition drained oxygen from deep water.',
+      'Phosphate-rich sewage entered a city lake, algae bloomed, and decomposition drained oxygen from deep water.',
       'Nitrogen runoff from farms fuels algal blooms that create a low-oxygen dead zone in coastal waters.',
       'Lawn fertilizer washes into a pond, causing an algal bloom followed by fish deaths when the algae decompose.',
       'Nutrient-rich wastewater makes a bay turn green with algae, and oxygen levels later crash.',
     ] },
     { label: 'Biomagnification', why: 'Persistent toxins become more concentrated at each higher trophic level.', contexts: [
-      'PCB levels are much higher in orcas than in the salmon and herring they eat.',
+      'PCB levels are much higher in dolphins than in the mackerel and herring they eat.',
       'DDT concentrations were far higher in fish-eating eagles than in the fish, thinning the eagles\' eggshells.',
       'Mercury levels rise at each step up a lake food chain, from plankton to small fish to large predatory fish.',
       'A pesticide found at trace levels in water is found at high levels in fish-eating birds.',

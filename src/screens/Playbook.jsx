@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react'
 import { UNIT_BY_ID } from '../data/units.js'
 import { COURSES, unitTag } from '../data/courses.js'
 import { CHAPTERS as chapters } from '../data/chapters.glob.js'
-import { UNIT_THEME, PALACE, VOICE, routeStop } from '../data/theme.js'
+import { UNIT_THEME, PALACE, VOICE, routeStop, courseWeather } from '../data/theme.js'
 import { nextQuestion, bankSize } from '../gen/index.js'
 import { campAnswer, bumpDaily } from '../lib/engine.js'
-import { Box, Title, BossSprite, UnitTag, CourseNotice } from '../components/ui.jsx'
+import { Box, Title, BossSprite, UnitTag, CourseNotice, CoursePicker } from '../components/ui.jsx'
 import { QuestionCard } from '../components/QuestionCard.jsx'
 import * as sfx from '../lib/audio.js'
 
@@ -45,7 +45,7 @@ export default function Playbook({ save, setSave, seen, study }) {
       <div className="grid gap-4">
         <div className="flex flex-wrap gap-1">
           <button className="btn btn-sm btn-dark" onClick={() => { setView('index'); setDrill(null) }}>◂ ALL UNITS</button>
-          <button className="btn btn-sm btn-dark" onClick={() => setView('palace')}>🏟 PALACE WALK</button>
+          <button className="btn btn-sm btn-dark" onClick={() => setView('palace')}>🚶 VALLEY WALK</button>
         </div>
         <Box>
           <div className="flex items-center gap-3">
@@ -60,10 +60,10 @@ export default function Playbook({ save, setSave, seen, study }) {
           {ch && <p className="prose-study mt-2"><b>Big idea:</b> {ch.bigIdea}</p>}
         </Box>
 
-        {(t.hawkLens || t.casinoLens) && (
+        {(t.valleyLens || t.everydayLens) && (
           <div className="grid gap-4 sm:grid-cols-2">
-            {t.hawkLens && <Lens title="🏈 THE HAWKS LENS" color="#8fd45a" text={t.hawkLens} breaks={t.hawkBreaks} />}
-            {t.casinoLens && <Lens title="🎰 THE CASINO LENS" color="#f6c945" text={t.casinoLens} breaks={t.casinoBreaks} />}
+            {t.valleyLens && <Lens title="♨️ THE VALLEY LENS" color="#8fd45a" text={t.valleyLens} breaks={t.valleyBreaks} />}
+            {t.everydayLens && <Lens title="🫖 THE EVERYDAY LENS" color="#f6c945" text={t.everydayLens} breaks={t.everydayBreaks} />}
           </div>
         )}
 
@@ -90,8 +90,8 @@ export default function Playbook({ save, setSave, seen, study }) {
                 </dl>
               )}
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                <Analogy icon="🎰" label="READ IT LIKE A PAYTABLE" a={c.casino} color="#f6c945" />
-                <Analogy icon="🏈" label="HAWKS FILM ROOM" a={c.hawks} color="#8fd45a" />
+                <Analogy icon="♨️" label="IN THE VALLEY" a={c.valley} color="#f6c945" />
+                <Analogy icon="🫖" label="EVERYDAY VERSION" a={c.everyday} color="#8fd45a" />
               </div>
               {c.table && (
                 <div className="mt-3 overflow-x-auto bg-ink p-2" style={{ boxShadow: '0 0 0 3px #f6c945' }}>
@@ -112,7 +112,7 @@ export default function Playbook({ save, setSave, seen, study }) {
                   )}
                   {c.palace && (
                     <div className="bg-ink p-3" style={{ boxShadow: '0 0 0 2px #4cc9c0' }}>
-                      <div className="pixel text-[9px] text-spring">🏟 PALACE IMAGE{locus ? ` @ ${locus.locus}` : ''}</div>
+                      <div className="pixel text-[9px] text-spring">🚶 PICTURE IT{locus ? ` @ ${locus.locus}` : ''}</div>
                       <p className="prose-study mt-1">{c.palace}</p>
                     </div>
                   )}
@@ -121,18 +121,18 @@ export default function Playbook({ save, setSave, seen, study }) {
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 {c.apply?.length > 0 && (
                   <div>
-                    <div className="pixel text-[9px] text-moss">▶ RUN THE PLAY (APPLY)</div>
+                    <div className="pixel text-[9px] text-moss">▶ HOW TO USE IT</div>
                     <ol className="prose-study mt-1 list-decimal pl-5">{c.apply.map((s, i) => <li key={i}>{s}</li>)}</ol>
                   </div>
                 )}
                 {c.traps?.length > 0 && (
                   <div>
-                    <div className="pixel text-[9px] text-rust">⚠ TRAP PLAYS</div>
+                    <div className="pixel text-[9px] text-rust">⚠ WATCH OUT FOR</div>
                     <ul className="prose-study mt-1 list-disc pl-5">{c.traps.map((s, i) => <li key={i}>{s}</li>)}</ul>
                   </div>
                 )}
               </div>
-              <button className="btn btn-sm mt-3" onClick={() => startDrill(c.id)}>🏈 DRILL THIS CONCEPT</button>
+              <button className="btn btn-sm mt-3" onClick={() => startDrill(c.id)}>♨️ PRACTICE THIS</button>
               {drill?.concept === c.id && drill.q && (
                 <div className="mt-3">
                   <QuestionCard
@@ -149,7 +149,7 @@ export default function Playbook({ save, setSave, seen, study }) {
 
         {ch?.strategy && (
           <Box tone="nes-green">
-            <Title color="#8fd45a">GAME PLAN FOR THIS UNIT</Title>
+            <Title color="#8fd45a">STUDY PLAN FOR THIS UNIT</Title>
             <div className="mt-2 grid gap-4 sm:grid-cols-2">
               <div>
                 <div className="pixel text-[9px] text-violet">🧠 MEMORIZE</div>
@@ -170,10 +170,10 @@ export default function Playbook({ save, setSave, seen, study }) {
   return (
     <div className="grid gap-4">
       <Box>
-        <Title>📖 THE PLAYBOOK</Title>
-        <p className="prose-study mt-1">Each unit has its concepts, broken down three ways: plain explanation, a casino paytable reading, and Seahawks film. Every chapter also gives you a mnemonic, a memory-palace image, steps to run the play, and the traps to watch for.</p>
+        <Title>📖 THE FIELD GUIDE</Title>
+        <p className="prose-study mt-1">Each concept is explained three ways: plainly, as a picture from the valley, and as something from everyday life. You also get a memory trick, a place to picture it, steps for using it, and what to watch out for.</p>
         <div className="mt-3 flex flex-wrap gap-1">
-          <button className="btn btn-blue" onClick={() => setView('palace')}>🏟 WALK THE MEMORY PALACE</button>
+          <button className="btn btn-blue" onClick={() => setView('palace')}>🚶 TAKE THE VALLEY WALK</button>
           <button className="btn btn-dark" onClick={() => setView('methods')}>🧠 HOW TO STUDY (METHODS)</button>
         </div>
       </Box>
@@ -225,68 +225,72 @@ function Analogy({ icon, label, a, color }) {
   )
 }
 
-function PalaceWalk({ back, open }) {
+export function PalaceWalk({ back, open }) {
+  const [courseId, setCourseId] = useState(COURSES[0]?.id)
   const [step, setStep] = useState(0)
   const [hide, setHide] = useState(false)
-  const r = PALACE.route[step]
-  const unit = UNIT_BY_ID[r.unitId]
+  const course = COURSES.find((c) => c.id === courseId) || COURSES[0]
+  const unit = course.units[Math.min(step, course.units.length - 1)]
+  const r = routeStop(unit)
+  const scene = UNIT_THEME[unit.id]?.scene
   return (
     <div className="grid gap-4">
-      <button className="btn btn-sm btn-dark w-fit" onClick={back}>◂ PLAYBOOK</button>
+      <button className="btn btn-sm btn-dark w-fit" onClick={back}>◂ FIELD GUIDE</button>
       <Box tone="nes-rarity-rare">
-        <Title color="#4cc9c0">🏟 MEMORY PALACE: {PALACE.venue.toUpperCase()}</Title>
+        <Title color="#4cc9c0">🚶 MEMORY WALK: {PALACE.venue.toUpperCase()}</Title>
         <p className="prose-study mt-2">{PALACE.intro}</p>
-        <p className="term mt-2 text-lg text-white/60">How to use it: walk the {PALACE.route.length} stops in order. At each stop, cover the image and try to recall it, and every unit idea it encodes, before revealing it. Recall first, then check. That retrieval is what makes it stick.</p>
+        <p className="term mt-2 text-lg text-white/60">At each stop, cover the scene and try to recall it, and every unit idea in it, before revealing it. Recall first, then check.</p>
+        <div className="mt-2"><CoursePicker value={course.id} showAll={false} onChange={(id) => { setCourseId(id); setStep(0) }} /></div>
       </Box>
       <Box>
         <div className="flex items-center gap-3">
-          <BossSprite unitId={r.unitId} scale={4} />
+          <BossSprite unitId={unit.id} scale={4} />
           <div>
-            <div className="pixel text-[9px] text-white/50">STOP {step + 1} / {PALACE.route.length}</div>
+            <div className="pixel text-[9px] text-white/50">STOP {step + 1} / {course.units.length} · {courseWeather(COURSES.indexOf(course)).toUpperCase()}</div>
             <Title color={unit.color}>{r.locus.toUpperCase()}</Title>
             <div className="term text-lg text-white/60"><UnitTag unitId={unit.id} className="" />: {unit.name}</div>
           </div>
         </div>
         <p className="term mt-3 text-xl text-white/70">🚶 {r.walk}</p>
-        {hide ? (
-          <button className="btn btn-gold mt-3" onClick={() => setHide(false)}>👁 REVEAL THE IMAGE</button>
+        {!scene ? <p className="prose-study mt-3">Invent your own odd little scene for this unit, right here.</p> : hide ? (
+          <button className="btn btn-gold mt-3" onClick={() => setHide(false)}>👁 REVEAL THE SCENE</button>
         ) : (
-          <p className="prose-study mt-3 text-[17px]">{r.image}</p>
+          <p className="prose-study mt-3 text-[17px]">{scene}</p>
         )}
         <div className="mt-4 flex flex-wrap gap-1">
           <button className="btn btn-sm btn-dark" disabled={step === 0} onClick={() => { setStep(step - 1); sfx.playClick() }}>◂ PREV STOP</button>
-          <button className="btn btn-sm" disabled={step === PALACE.route.length - 1} onClick={() => { setStep(step + 1); sfx.playClick() }}>NEXT STOP ▸</button>
+          <button className="btn btn-sm" disabled={step >= course.units.length - 1} onClick={() => { setStep(step + 1); sfx.playClick() }}>NEXT STOP ▸</button>
           <button className={`btn btn-sm ${hide ? 'btn-gold' : 'btn-dark'}`} onClick={() => setHide(!hide)}>🙈 RECALL MODE {hide ? 'ON' : 'OFF'}</button>
-          <button className="btn btn-sm btn-blue" onClick={() => open(r.unitId)}>OPEN CHAPTER ▸</button>
+          <button className="btn btn-sm btn-blue" onClick={() => open(unit.id)}>OPEN CHAPTER ▸</button>
         </div>
       </Box>
       <div className="flex flex-wrap gap-1">
-        {PALACE.route.map((x, i) => (
-          <button key={x.unitId} className={`btn btn-sm ${i === step ? 'btn-gold' : 'btn-dark'}`} onClick={() => setStep(i)}>{i + 1}</button>
+        {course.units.map((u, i) => (
+          <button key={u.id} className={`btn btn-sm ${i === step ? 'btn-gold' : 'btn-dark'}`} onClick={() => setStep(i)}>{i + 1}</button>
         ))}
       </div>
     </div>
   )
 }
 
-function Methods({ back }) {
+export function Methods({ back }) {
   const methods = [
-    ['🏟 Method of Loci (Memory Palace)', 'Attach each idea to a place on a route you know cold. Here that route is Lumen Field, gate to roof. Make each image absurd, physical and loud: you remember a 12-foot foam finger made of p-hats better than a definition. Walk the route in order, recall first, then check.'],
-    ['🔁 Spaced Repetition', 'Review just before you would forget. The app’s Leitner boxes do this for you: a miss resets a concept to box 1 (today), and each hit pushes it out to 1, 3, 7, then 16 days. Clear “Due reviews” in Training Camp daily.'],
-    ['🧪 Retrieval Practice', 'Testing yourself beats rereading. Every rep in Camp is retrieval practice. When you miss, read the explanation, then hit “Study this play”, then drill that concept until you land 3 in a row.'],
+    ['🏟 Method of Loci (Memory Palace)', 'Attach each idea to a place on a route you know cold. Here that route is Yuzu Hollow, from the gate curtain up to the summit spring. Make each image odd and physical: you remember a goose in a paper hat better than a definition. Walk the route in order, recall first, then check.'],
+    ['🔁 Spaced Repetition', 'Review just before you would forget. The app’s Leitner boxes do this for you: a miss resets a concept to box 1 (today), and each hit pushes it out to 1, 3, 7, then 16 days. Clear “Due reviews” in the Study Springs when you visit.'],
+    ['🧪 Retrieval Practice', 'Testing yourself beats rereading. Every answer in the Study Springs is retrieval practice. When you miss, read the explanation, tap “Read about this”, then practice that concept until you get 3 in a row.'],
     ['🔀 Interleaving', 'Mix units instead of blocking them. The exam does. Exam-weighted mode interleaves automatically, so you practice choosing the right tool, not just using it.'],
     ['🧠 Mnemonics & Chunking', 'Turn lists into acronyms or chants (each chapter has one), and chunk long processes into 3–5 stages. Say them out loud: speaking is an extra retrieval channel.'],
     ['✍ Elaboration (“Why?”)', 'For every fact ask “why is this true?” and “how is it different from its look-alike?” The “where it breaks” lines under each analogy exist for this: knowing where a model fails is a deeper understanding than the model itself.'],
-    ['🏈 Application: run the play', 'On FRQs: identify the procedure, check its conditions, compute, then interpret in context. Each concept card has its own “Run the play” steps. Practice those steps until they’re automatic, like a two-minute drill.'],
+    ['✍️ Application', 'On written answers: identify the procedure, check its conditions, compute, then interpret in context. Each concept card has its own “How to use it” steps. Practice them until they feel automatic.'],
   ]
   return (
     <div className="grid gap-4">
-      <button className="btn btn-sm btn-dark w-fit" onClick={back}>◂ PLAYBOOK</button>
+      <button className="btn btn-sm btn-dark w-fit" onClick={back}>◂ FIELD GUIDE</button>
       {methods.map(([t, d]) => (
         <Box key={t}><Title color="#f6c945">{t}</Title><p className="prose-study mt-2">{d}</p></Box>
       ))}
       <Box tone="nes-green">
-        <Title color="#8fd45a">COACH’S TIPS</Title>
+        <Title color="#8fd45a">STUDY TIPS</Title>
         <ul className="prose-study mt-2 list-disc pl-5">{VOICE.studyTips.map((s) => <li key={s}>{s}</li>)}</ul>
       </Box>
     </div>
