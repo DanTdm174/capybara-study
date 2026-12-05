@@ -109,8 +109,8 @@ main table { overflow-wrap: normal; }
 /* readable long-form study text */
 .prose-study { font-family: var(--font-body); font-size: 15px; line-height: 1.65; color: #dfe7ee; }
 .prose-study b, .prose-study strong { color: #fff; }
-.paytable { width: 100%; border-collapse: collapse; font-family: var(--font-term); font-size: 20px; }
-.paytable th { color: #f6c945; text-align: left; border-bottom: 3px solid #f6c945; padding: 2px 8px; font-weight: normal; }
-.paytable td { border-bottom: 2px dashed rgba(243,234,215,.15); padding: 2px 8px; vertical-align: top; }
+.guide-table { width: 100%; border-collapse: collapse; font-family: var(--font-term); font-size: 20px; }
+.guide-table th { color: #f6c945; text-align: left; border-bottom: 3px solid #f6c945; padding: 2px 8px; font-weight: normal; }
+.guide-table td { border-bottom: 2px dashed rgba(243,234,215,.15); padding: 2px 8px; vertical-align: top; }
 
 ::-webkit-scrollbar { width: 12px; } ::-webkit-scrollbar-thumb { background: #8fd45a; border: 3px solid #0e1a18; } ::-webkit-scrollbar-track { background: #0e1a18; }

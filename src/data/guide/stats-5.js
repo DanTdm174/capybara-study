@@ -1,4 +1,4 @@
-// Field Guide chapter: AP Statistics Unit 5 (2026–27 framework)
+// Field Guide chapter: Statistics Unit 5 (2026–27 framework)
 // Regression Analysis (descriptive). Stop: The Stepping Stones. Rival: Stilts the Heron.
 export default {
   unitId: 'stats-5',

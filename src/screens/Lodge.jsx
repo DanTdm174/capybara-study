@@ -8,7 +8,7 @@ import * as sfx from '../lib/audio.js'
 const SLOTS = GEAR_SLOTS
 const STAT_LABEL = { atk: 'ATK', def: 'DEF', hp: 'HP', crit: 'CRIT%' }
 
-export default function Roster({ save, setSave }) {
+export default function Lodge({ save, setSave }) {
   const [sel, setSel] = useState(save.activeHero)
   const def = HEROES.find((h) => h.id === sel)
   const h = save.heroes[sel]

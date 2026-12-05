@@ -1,5 +1,5 @@
 // Study-guide chapters by unit id. Pure registry: the app fills it from
-// src/data/playbook/*.js (see chapters.glob.js), tests fill it by hand, and the
+// src/data/guide/*.js (see chapters.glob.js), tests fill it by hand, and the
 // Course Workshop adds chapters for courses made on this device.
 export const CHAPTERS = {}
 

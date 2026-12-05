@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback, lazy, Suspense } from 'react'
 import { loadSave, writeSave, rollDaily, heroStats, power, HERO_BY_ID, xpToNext } from './lib/engine.js'
-import { WORLD, MODES, MODE_BY_ID } from './data/theme.js'
+import { WORLD, MODES, HIDDEN_MODES, MODE_BY_ID } from './data/theme.js'
 import * as sfx from './lib/audio.js'
 import { HeroSprite, Bar, Title } from './components/ui.jsx'
 import { MusicBar } from './components/MusicBar.jsx'
@@ -8,14 +8,15 @@ import Lobby from './screens/Lobby.jsx'
 import Machine from './screens/Machine.jsx'
 import Camp from './screens/Camp.jsx'
 import Arena from './screens/Arena.jsx'
-// The Playbook carries every chapter's text, so it loads on first visit instead of up front.
-const Playbook = lazy(() => import('./screens/Playbook.jsx'))
+// The Field Guide carries every chapter's text, so it loads on first visit instead of up front.
+const Guide = lazy(() => import('./screens/Guide.jsx'))
 const Binder = lazy(() => import('./screens/Binder.jsx'))
-const RedZone = lazy(() => import('./screens/RedZone.jsx'))
-const FilmRoom = lazy(() => import('./screens/FilmRoom.jsx'))
+const Write = lazy(() => import('./screens/Write.jsx'))
+const Journal = lazy(() => import('./screens/Journal.jsx'))
 const Challenge = lazy(() => import('./screens/Challenge.jsx'))
 const Workshop = lazy(() => import('./screens/Workshop.jsx'))
-import Roster from './screens/Roster.jsx'
+const Legal = lazy(() => import('./screens/Legal.jsx'))
+import Lodge from './screens/Lodge.jsx'
 import { challengeFromHash } from './lib/challenge.js'
 import { useNative } from './lib/native.js'
 import * as bank from './gen/index.js'
@@ -27,7 +28,7 @@ const booted = bootUserCourses({ bank })
 
 const TABS = MODES.map((m) => [m.id, m.icon, m.tab])
 // Screens reachable by link or button but not shown in the tab bar.
-const HIDDEN = ['challenge']
+const HIDDEN = HIDDEN_MODES.map((m) => m.id)
 const Loading = ({ id }) => <div className="pixel p-6 text-center text-xs text-white/60">OPENING {MODE_BY_ID[id].name.toUpperCase()}…</div>
 
 export default function App() {
@@ -36,10 +37,10 @@ export default function App() {
   const [incoming, setIncoming] = useState(() => challengeFromHash(window.location.hash))
   const [tab, setTab] = useState(() => {
     if (incoming) return 'challenge'
-    const want = new URLSearchParams(window.location.hash.replace(/^#/, '')).get('go') // app-icon shortcuts: #go=redzone
+    const want = new URLSearchParams(window.location.hash.replace(/^#/, '')).get('go') // app-icon shortcuts: #go=write
     return TABS.some(([id]) => id === want) || HIDDEN.includes(want) ? want : 'lobby'
   })
-  const [study, setStudy] = useState(null) // { unitId, concept } deep-link into the playbook
+  const [study, setStudy] = useState(null) // { unitId, concept } deep-link into the Field Guide
   const [locked, setLocked] = useState(false) // true mid-fight: no tab switching
   const [seen] = useState(() => new Set()) // per-session question keys: no repeats
 
@@ -65,8 +66,8 @@ export default function App() {
   }, [])
 
   const go = useCallback((t) => { sfx.unlockAudio(); sfx.playClick(); setTab(t); window.scrollTo(0, 0) }, [])
-  // each deep-link gets a fresh key so Playbook mounts straight into that chapter
-  const openStudy = useCallback((unitId, concept) => { setStudy((s) => ({ unitId, concept, n: (s?.n || 0) + 1 })); go('playbook') }, [go])
+  // each deep-link gets a fresh key so the Guide mounts straight into that chapter
+  const openStudy = useCallback((unitId, concept) => { setStudy((s) => ({ unitId, concept, n: (s?.n || 0) + 1 })); go('guide') }, [go])
 
   const clearIncoming = useCallback(() => {
     setIncoming(null)
@@ -93,9 +94,9 @@ export default function App() {
         {tab === 'machine' && <Machine {...ctx} />}
         {tab === 'camp' && <Camp {...ctx} />}
         {tab === 'arena' && <Arena {...ctx} />}
-        {tab === 'playbook' && (
-          <Suspense fallback={<Loading id="playbook" />}>
-            <Playbook key={study?.n || 0} {...ctx} study={study} />
+        {tab === 'guide' && (
+          <Suspense fallback={<Loading id="guide" />}>
+            <Guide key={study?.n || 0} {...ctx} study={study} />
           </Suspense>
         )}
         {tab === 'binder' && (
@@ -103,10 +104,11 @@ export default function App() {
             <Binder {...ctx} />
           </Suspense>
         )}
-        {tab === 'redzone' && <Suspense fallback={<Loading id="redzone" />}><RedZone {...ctx} /></Suspense>}
-        {tab === 'film' && <Suspense fallback={<Loading id="film" />}><FilmRoom {...ctx} /></Suspense>}
+        {tab === 'write' && <Suspense fallback={<Loading id="write" />}><Write {...ctx} /></Suspense>}
+        {tab === 'journal' && <Suspense fallback={<Loading id="journal" />}><Journal {...ctx} /></Suspense>}
         {tab === 'challenge' && <Suspense fallback={<Loading id="challenge" />}><Challenge {...ctx} incoming={incoming} clearIncoming={clearIncoming} /></Suspense>}
-        {tab === 'roster' && <Roster {...ctx} />}
+        {tab === 'lodge' && <Lodge {...ctx} />}
+        {tab === 'legal' && <Suspense fallback={<Loading id="legal" />}><Legal {...ctx} /></Suspense>}
         {tab === 'workshop' && <Suspense fallback={<Loading id="workshop" />}><Workshop {...ctx} workshop={workshop} changeWorkshop={changeWorkshop} problem={booted.problem} /></Suspense>}
       </main>
       <MusicBar />

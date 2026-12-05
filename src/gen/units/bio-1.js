@@ -13,7 +13,7 @@ const LABS = [
   'A food-science group at a small tea startup',
   'A lab working the night before a deadline',
   'A research group beside the lake',
-  'A pair of students in a rainy-day AP lab',
+  'A pair of students in a rainy-day biology lab',
 ]
 
 // Homopolymers built from one repeated monomer (free-monomer molar masses, g/mol, rounded).

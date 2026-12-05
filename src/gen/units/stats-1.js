@@ -1,4 +1,4 @@
-// AP Statistics (2026–27) Unit 1: Exploring One-Variable Data and Collecting Data.
+// Statistics (2026–27) Unit 1: Exploring One-Variable Data and Collecting Data.
 // Stop: The Gate Curtain. Rival: Honk Loudwater the Goose.
 //
 // SPACE ACCOUNTING (honest): the engine keys a question as `id|prompt|correct`,
@@ -37,7 +37,7 @@ const QCTX = [
   { what: 'steamed-bun orders per day at the snack stall', unit: 'orders', mean: [150, 300], sd: [20, 50] },
   { what: 'cups of tea poured per hour at porch tables', unit: 'cups', mean: [50, 80], sd: [5, 12] },
   { what: 'wait times in the line for the cedar tub', unit: 'minutes', mean: [10, 25], sd: [2, 6] },
-  { what: 'unit-test scores in an AP Statistics class', unit: 'points', mean: [65, 85], sd: [6, 14] },
+  { what: 'unit-test scores in a statistics class', unit: 'points', mean: [65, 85], sd: [6, 14] },
   { what: 'resting heart rates of long-distance runners', unit: 'beats per minute', mean: [45, 60], sd: [4, 9] },
   { what: 'seed counts in jars at the seed shed (in hundreds)', unit: 'hundred seeds', mean: [80, 200], sd: [15, 40] },
   { what: 'walking times from the valley gate up to the tea porch', unit: 'minutes', mean: [12, 20], sd: [2, 4] },
@@ -340,7 +340,7 @@ const shape = {
 // ============================================================================
 const TOPICS = [
   { measure: 'number of hours of sleep on school nights', survey: 'How many hours did you sleep on your most recent school night?', single: 'How many hours did the student body president sleep last night?', vague: 'Is sleep important?',
-    pops: [['students at a valley high school', 'freshmen and seniors at a valley high school'], ['choir students at a valley high school', 'first-year and returning choir students at a valley high school'], ['AP Statistics students in the district', 'AP Statistics students at two district high schools']] },
+    pops: [['students at a valley high school', 'freshmen and seniors at a valley high school'], ['choir students at a valley high school', 'first-year and returning choir students at a valley high school'], ['statistics students in the district', 'statistics students at two district high schools']] },
   { measure: 'travel time to the hot springs', survey: 'How many minutes did your trip to the springs take today?', single: 'How long did it take the first bus to reach the springs today?', vague: 'Is the road bad?',
     pops: [['guests visiting the springs this season', 'guests who walk and guests who take the bus to the springs'], ['season-pass holders at the springs', 'season-pass holders who live in the valley and those who live outside it'], ['staff who work at the springs', 'kitchen workers and attendants at the springs']] },
   { measure: 'amount spent on snacks per visit', survey: 'How much did you spend on food and drinks during today\'s visit?', single: 'What is the price of a bun basket at the snack stall?', vague: 'Are stall snacks good?',
@@ -348,7 +348,7 @@ const TOPICS = [
   { measure: 'number of visits to the springs per season', survey: 'How many times did you visit the springs this season?', single: 'How many days are the springs open this season?', vague: 'Do people like baths?',
     pops: [['members of the bathing club', 'club members who joined this year and those who joined earlier'], ['adults who live in the county', 'county adults who live in the valley and those who live outside it'], ['students at a valley high school', 'students who garden and students who do not']] },
   { measure: 'minutes spent on homework each night', survey: 'How many minutes did you spend on homework last night?', single: 'How many minutes of homework did your teacher assign for tonight?', vague: 'Is homework useful?',
-    pops: [['students at a valley high school', 'juniors and seniors at a valley high school'], ['AP Statistics students in the district', 'AP Statistics students who have jobs and those who do not'], ['choir students at a valley high school', 'choir students during concert weeks and other weeks']] },
+    pops: [['students at a valley high school', 'juniors and seniors at a valley high school'], ['statistics students in the district', 'statistics students who have jobs and those who do not'], ['choir students at a valley high school', 'choir students during concert weeks and other weeks']] },
   { measure: 'time spent per library visit', survey: 'How many minutes did you stay in the library today?', single: 'What time does the library close tonight?', vague: 'Are libraries fun?',
     pops: [['members of a library reading club', 'weekday and weekend members of a library reading club'], ['visitors to a town library', 'visitors who borrow books and visitors who use computers'], ['first-time visitors to a library', 'first-time visitors who arrive alone and those who arrive in groups']] },
   { measure: 'number of reusable water bottles owned', survey: 'How many reusable water bottles do you own?', single: 'What is the price of the bottle in the gift shop window?', vague: 'Are bottles cool?',
@@ -743,7 +743,7 @@ const poolBias = pool({
     'Voluntary response samples tend to over-represent people with strong opinions.',
     'Increasing the sample size does not reduce bias.',
     'A leading question can produce response bias even in a perfectly random sample.',
-    'To describe bias on the AP exam, state the direction: whether the estimate is likely too high or too low, and why.',
+    'To describe bias on the exam, state the direction: whether the estimate is likely too high or too low, and why.',
   ],
   falses: [
     'Bias is the same thing as random sampling variability.',

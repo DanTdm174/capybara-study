@@ -1,4 +1,4 @@
-// AP Statistics (2026–27) Unit 2: Probability, Random Variables, and Probability Distributions.
+// Statistics (2026–27) Unit 2: Probability, Random Variables, and Probability Distributions.
 // Stop: The Sandal Shelf. Rival: Dabble the Duck.
 // 2027 scope: NO "trials until first success" distributions and NO totals/differences of
 // two random variables. Sampling distributions live in later units.
@@ -34,7 +34,7 @@ const EVENTS = [
   { who: 'guest at the springs', A: 'buys a steamed bun', B: 'wears a straw hat' },
   { who: 'guest at the springs', A: 'is a season-pass holder', B: 'carries a yuzu towel' },
   { who: 'tea club member', A: 'drinks green tea', B: 'drinks ginger tea' },
-  { who: 'valley high-school student', A: 'takes AP Statistics', B: 'joins a fall club' },
+  { who: 'valley high-school student', A: 'takes Statistics', B: 'joins a fall club' },
   { who: 'bus rider on market day', A: 'boards at the mill stop', B: 'carries a basket' },
   { who: 'visitor to the springs', A: 'visits the snack stall', B: 'joins the tea club' },
   { who: 'county adult', A: 'owns an umbrella', B: 'read yesterday\'s forecast' },
@@ -122,7 +122,7 @@ const additionRule = {
 const TABLES = [
   { who: 'guests surveyed at the springs', rows: ['Season-pass holder', 'Day-ticket buyer'], cols: ['Wore rain gear', 'No rain gear'] },
   { who: 'tea house guests surveyed one weekend', rows: ['Club member', 'Not a member'], cols: ['Drank green tea', 'Drank ginger tea', 'Drank no tea'] },
-  { who: 'valley high-school students', rows: ['Takes AP Statistics', 'Does not take AP Statistics'], cols: ['Has a part-time job', 'No part-time job'] },
+  { who: 'valley high-school students', rows: ['Takes Statistics', 'Does not take Statistics'], cols: ['Has a part-time job', 'No part-time job'] },
   { who: 'bus riders on market day', rows: ['Going to the market', 'Not going to the market'], cols: ['Boarded at the mill', 'Boarded at the bridge', 'Boarded at the gate'] },
   { who: 'snack-stall customers', rows: ['Bought soup', 'Did not buy soup'], cols: ['Paid by phone', 'Paid by card', 'Paid cash'] },
   { who: 'board-game club members', rows: ['Played in a tournament', 'Played casual games only'], cols: ['Weekday', 'Weekend'] },
@@ -405,7 +405,7 @@ const planCount = (() => {
   return n
 })()
 const planNet = {
-  id: 'stats2-paytable-ev',
+  id: 'stats2-plan-ev',
   concept: 'discrete-random-variables',
   kind: 'calc',
   space: Math.floor(planCount * ITEMS.length * 0.95),
@@ -666,7 +666,7 @@ const binomialCheck = scen({
       'Five tiles are drawn without replacement from a bag of 52 tiles, 13 of them green; X = the number of green tiles.',
       'From a club of 12 members, 6 are chosen without replacement for a tea ceremony; X = the number of newcomers chosen (4 of the 12 are newcomers).',
       'From a box of 20 pebbles containing 5 white pebbles, 8 pebbles are drawn without replacement; X = the number of white pebbles.',
-      'From a class of 30 students, 15 are chosen without replacement; X = the number who take AP Statistics.',
+      'From a class of 30 students, 15 are chosen without replacement; X = the number who take Statistics.',
     ] },
     { label: 'No: the trials are independent, but p differs from trial to trial by design', why: 'Binomial needs the same p on every trial. Here each trial is set up with a different chance of success, even though no trial affects another.', contexts: [
       'A thrower makes 10 pinecone tosses at a basket moved 5 yards farther away on each attempt; X = the number that land in.',
@@ -698,7 +698,7 @@ const ruleChoice = scen({
     { label: 'General addition rule: P(A) + P(B) − P(A and B)', why: 'For "A or B" with overlapping events, add the two probabilities and subtract the overlap once.', contexts: [
       'You know P(buys a bun), P(buys a towel), and P(buys both), and want P(buys a bun or a towel).',
       'You know P(drinks green tea), P(drinks ginger tea), and P(drinks both), and want P(drinks at least one of them).',
-      'You know P(student takes AP Stats), P(joins a club), and P(both), and want P(either).',
+      'You know P(student takes Statistics), P(joins a club), and P(both), and want P(either).',
       'You know P(guest arrives early), P(guest brings a book), and P(both), and want P(early or book).',
     ] },
     { label: 'Addition for mutually exclusive events: P(A) + P(B)', why: 'When events cannot happen together, P(A and B) = 0, so P(A or B) is simply the sum.', contexts: [
@@ -716,7 +716,7 @@ const ruleChoice = scen({
     { label: 'Conditional probability: P(A and B) / P(B)', why: 'When you are told B has happened and asked about A, restrict to B: divide the joint probability by P(B).', contexts: [
       'You know P(guest is a season-pass holder and wears rain gear) and P(wears rain gear) and want P(season-pass holder | rain gear).',
       'You know P(guest drinks tea and joins the club) and P(joins the club) and want P(drinks tea given a club member).',
-      'You know P(student takes AP Stats and has a job) and P(has a job) and want P(AP Stats | has a job).',
+      'You know P(student takes Statistics and has a job) and P(has a job) and want P(Statistics | has a job).',
       'You know P(it rains and the app predicted rain) and P(the app predicted rain) and want P(rain | prediction).',
     ] },
   ],

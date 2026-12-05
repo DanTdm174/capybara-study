@@ -1,6 +1,6 @@
 # Capybara Study
 
-A cozy pixel-art study game for students 14–18. Capybaras soak in the hot springs of Yuzu Hollow, answer practice questions, and make friends with the small critters that visit each concept. The built-in courses are AP Statistics and AP Biology; the game can hold any course.
+A cozy pixel-art study game for students 14–18. Capybaras soak in the hot springs of Yuzu Hollow, answer practice questions, and make friends with the small critters that visit each concept. The built-in courses cover introductory statistics and biology; the game can hold any course.
 
 ## Run it
 
@@ -41,4 +41,5 @@ Progress is kept in the browser's local storage. Each browser and the Mac app ke
 - `src/data/` holds the theme, the course registry, the friends and the Field Guide chapters.
 - `src/gen/` holds the question generators.
 - `native/macos/` holds the Swift shell for the Mac app.
+- `scripts/trademark-scan.mjs` fails `npm run validate` when a term from `scripts/trademark-denylist.txt` ships; `TRADEMARKS.md` records name checks.
 - `CONTENT_CONTRACT.md` explains how to write content and how to add a built-in course.

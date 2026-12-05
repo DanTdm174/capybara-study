@@ -1,0 +1,253 @@
+# Words that must not appear in anything the app ships (src/, public/, native/,
+# index.html, README.md). Checked by scripts/trademark-scan.mjs (npm run validate).
+#
+# One entry per line, "mode: term":
+#   any    case-insensitive, anywhere (also inside identifiers and file names)
+#   word   case-insensitive, whole word
+#   exact  case-sensitive, whole word (short acronyms, and brands that are also ordinary words)
+#
+# Old or banned words that are NOT machine-checked, because they have ordinary
+# uses or are internal engine names: reels, spins, bets, chips (the save key for
+# yuzu), cards-for-money, "slot" on its own (gear and art slots), boss, heroes,
+# pull, banner, pity, fever, wildcards, sign, scout, evolve, restless, drive,
+# gloves, starter, flagged, enraged.
+
+# ---- the old theme: places, teams, framing ----
+any: Seahawk
+exact: Hawks
+any: Hawk Chips
+exact: Lumen
+any: Lumen Field
+any: Lumen Lobby
+word: 12s
+word: 12th man
+word: 12 flag
+any: Blue Friday
+any: Seattle
+any: Space Needle
+any: Pike Place
+any: Puget Sound
+any: Mount Rainier
+any: Mt. Rainier
+any: Pioneer Square
+any: Fremont Troll
+any: Alki Beach
+any: Gas Works Park
+any: Smith Tower
+any: Elliott Bay
+any: Lake Union
+any: Climate Pledge
+any: Dopamine Casino
+any: dopamine-casino
+any: Legend of the 12s
+
+# ---- the old theme: money-game vocabulary ----
+any: casino
+any: slot machine
+any: slot-machine
+any: jackpot
+exact: RTP
+any: return-to-player
+any: return to player
+any: house edge
+any: paytable
+any: pay table
+any: payout table
+
+# ---- the old theme: sports vocabulary ----
+any: touchdown
+any: field goal
+any: field-goal
+word: intercepted
+any: red zone
+any: red-zone
+any: redzone
+any: training camp
+any: trainingcamp
+any: film room
+any: film-room
+any: filmroom
+any: playbook
+any: kickoff
+any: kick-off
+any: tailgat
+any: sideline
+any: roster
+any: two-minute drill
+any: two minute drill
+any: turnover on downs
+word: all-pro
+word: rookie
+any: home field
+any: mistake tape
+any: re-run the play
+any: study this play
+any: run the play
+any: trap plays
+word: game plan
+word: helmet
+word: cleats
+any: 20-yard
+any: drive stalled
+any: boss defeated
+any: boss lie
+any: fumble
+any: jukebox
+any: boss taunt
+any: drill this concept
+
+# ---- sports leagues and teams ----
+exact: NFL
+exact: NBA
+exact: WNBA
+exact: MLB
+exact: NHL
+exact: MLS
+exact: NCAA
+exact: FIFA
+exact: UEFA
+word: Premier League
+word: La Liga
+word: Super Bowl
+word: World Series
+word: Stanley Cup
+word: March Madness
+exact: Mariners
+exact: Kraken
+exact: Sounders
+word: Seattle Storm
+word: Seattle Reign
+word: 49ers
+word: Green Bay Packers
+word: Dallas Cowboys
+word: New England Patriots
+word: Kansas City Chiefs
+word: Philadelphia Eagles
+word: Chicago Bears
+word: Los Angeles Rams
+word: Arizona Cardinals
+word: Los Angeles Lakers
+word: Golden State Warriors
+word: Boston Celtics
+word: New York Yankees
+word: Boston Red Sox
+word: Los Angeles Dodgers
+word: Manchester United
+word: Real Madrid
+word: FC Barcelona
+
+# ---- game and character franchises, including monster-collecting ones ----
+any: Pokemon
+any: Pokémon
+any: Pikachu
+any: Pokeball
+any: Poké Ball
+any: Digimon
+word: Temtem
+word: Palworld
+word: Yo-kai Watch
+word: Monster Hunter
+word: Tamagotchi
+word: Neopets
+word: Moshi Monsters
+word: Coromon
+word: Cassette Beasts
+word: Nintendo
+word: Mario
+word: Zelda
+word: Animal Crossing
+exact: Kirby
+word: Sonic the Hedgehog
+word: Minecraft
+word: Roblox
+word: Fortnite
+word: Stardew Valley
+word: Genshin
+word: Final Fantasy
+word: Dragon Quest
+word: World of Warcraft
+word: Candy Crush
+word: Angry Birds
+exact: Among Us
+word: Hello Kitty
+word: Sanrio
+word: Disney
+word: Pixar
+exact: Marvel
+word: Star Wars
+word: Harry Potter
+word: Studio Ghibli
+word: Totoro
+
+# ---- exam programs and study brands ----
+exact: AP
+exact: SAT
+exact: PSAT
+exact: ACT
+exact: IB
+exact: GCSE
+exact: A-Level
+exact: A-level
+exact: MCAT
+exact: LSAT
+exact: GRE
+word: College Board
+word: CollegeBoard
+word: Advanced Placement
+word: International Baccalaureate
+word: Khan Academy
+word: Quizlet
+word: Anki
+word: Princeton Review
+word: Duolingo
+word: Kahoot
+word: Gimkit
+word: Blooket
+word: Chegg
+word: Brainly
+
+# ---- music brands ----
+word: Spotify
+word: Apple Music
+word: SoundCloud
+word: YouTube
+word: Shazam
+word: iTunes
+word: Deezer
+word: Bandcamp
+
+# ---- tech brands and platforms (real uses are on the allowlist in trademark-scan.mjs) ----
+exact: Apple
+word: iPhone
+word: iPad
+exact: iOS
+word: macOS
+exact: Mac
+exact: Safari
+exact: Chrome
+exact: Edge
+exact: Cocoa
+exact: WebKit
+word: AppKit
+word: UserNotifications
+word: Xcode
+word: App Store
+word: Google
+word: Microsoft
+word: Android
+word: Firefox
+word: Samsung
+word: PlayStation
+word: Xbox
+word: Facebook
+word: Instagram
+word: TikTok
+word: Snapchat
+word: WhatsApp
+word: Netflix
+word: Amazon Prime
+word: Reddit
+word: Twitter
+exact: Discord
+word: OpenAI
+word: ChatGPT

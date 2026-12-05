@@ -16,6 +16,6 @@
   ],
   "shortcuts": [
     { "name": "Practice", "url": "./#go=camp" },
-    { "name": "Progress", "url": "./#go=film" }
+    { "name": "Progress", "url": "./#go=journal" }
   ]
 }

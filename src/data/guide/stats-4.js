@@ -1,4 +1,4 @@
-// Field Guide chapter: AP Statistics Unit 4 (2026–27 framework)
+// Field Guide chapter: Statistics Unit 4 (2026–27 framework)
 // Inference for Quantitative Data: Means. Stop: The Yuzu Grove. Rival: Truffle the Boar.
 export default {
   unitId: 'stats-4',

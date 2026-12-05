@@ -1,4 +1,4 @@
-// THE LONG SOAK: AP Biology free-response templates. Same contract as stats.js.
+// THE LONG SOAK: Biology free-response templates. Same contract as stats.js.
 // All data are illustrative and generated.
 import { fmt, round } from '../core.js'
 import { CODON_TABLE, SENSE_CODONS, STOP_CODONS } from '../units/bio-6.js'

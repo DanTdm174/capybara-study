@@ -5,6 +5,7 @@
 // engine file knows the fixture exists.
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
@@ -79,18 +80,19 @@ async function renderEverything(label, { courses = [] } = {}) {
   await screen('Machine', '/src/screens/Machine.jsx')
   await screen('Camp', '/src/screens/Camp.jsx')
   await screen('Arena', '/src/screens/Arena.jsx')
-  await screen('Playbook', '/src/screens/Playbook.jsx')
+  await screen('Guide', '/src/screens/Guide.jsx')
   await screen('Binder', '/src/screens/Binder.jsx')
-  await screen('RedZone', '/src/screens/RedZone.jsx')
-  await screen('FilmRoom', '/src/screens/FilmRoom.jsx')
+  await screen('Write', '/src/screens/Write.jsx')
+  await screen('Journal', '/src/screens/Journal.jsx')
   await screen('Challenge', '/src/screens/Challenge.jsx')
-  await screen('Roster', '/src/screens/Roster.jsx')
+  await screen('Lodge', '/src/screens/Lodge.jsx')
+  await screen('Legal', '/src/screens/Legal.jsx')
   const W = await mod('/src/lib/workshop.js')
   await screen('Workshop', '/src/screens/Workshop.jsx', { workshop: W.emptyStore(), changeWorkshop: noop })
-  await screen('PalaceWalk', '/src/screens/Playbook.jsx', { back: noop, open: noop }, 'PalaceWalk')
+  await screen('PalaceWalk', '/src/screens/Guide.jsx', { back: noop, open: noop }, 'PalaceWalk')
   // every unit: its chapter page, a question card, and a fight in each phase
   for (const unitId of units) {
-    await screen(`Playbook ${unitId}`, '/src/screens/Playbook.jsx', { study: { unitId, concept: null, n: 1 } })
+    await screen(`Guide ${unitId}`, '/src/screens/Guide.jsx', { study: { unitId, concept: null, n: 1 } })
     const q = G.nextQuestion(unitId, { seed: 5 })
     assert.ok(q, `${label}: ${unitId} has no questions`)
     await screen(`QuestionCard ${unitId}`, '/src/components/QuestionCard.jsx', { q, onAnswer: noop, onNext: noop }, 'QuestionCard')
@@ -106,17 +108,37 @@ async function renderEverything(label, { courses = [] } = {}) {
   for (const t of F.frqTemplates()) {
     const q = F.makeFrq(t.id, 12345)
     const drive = { q, start: Date.now(), answers: q.parts.map(() => 'A full sentence answer in context.'), checks: q.parts.map((p) => (p.checks || []).map(() => '1')), submittedAt: null, marks: q.parts.map((p) => p.rubric.map(() => true)), result: null }
-    await screen(`Drive ${t.id}`, '/src/screens/RedZone.jsx', { drive, setDrive: noop, onNew: noop }, 'Drive')
-    await screen(`Drive submitted ${t.id}`, '/src/screens/RedZone.jsx', { drive: { ...drive, submittedAt: Date.now() }, setDrive: noop, onNew: noop }, 'Drive')
+    await screen(`Drive ${t.id}`, '/src/screens/Write.jsx', { drive, setDrive: noop, onNew: noop }, 'Drive')
+    await screen(`Drive submitted ${t.id}`, '/src/screens/Write.jsx', { drive: { ...drive, submittedAt: Date.now() }, setDrive: noop, onNew: noop }, 'Drive')
   }
   return out
 }
 
 test('every screen renders with the built-in courses', async () => {
   const out = await renderEverything('built-in')
-  assert.match(out.Playbook, /AP STATISTICS/)
-  assert.match(out.Playbook, /College Board/, 'the trademark notice shows with the course that carries one')
-  assert.doesNotMatch(out.Lobby + out.Camp + out.Arena + out.Roster + out.Machine + out.Challenge, /College Board/, 'and nowhere as global text')
+  assert.match(out.Guide, /AP STATISTICS/)
+  assert.match(out.Guide, /College Board/, 'the trademark notice shows with the course that carries one')
+  assert.doesNotMatch(out.App + out.Lobby + out.Camp + out.Arena + out.Lodge + out.Machine + out.Challenge + out.Binder + out.Write + out.Journal + out.Workshop, /College Board/, 'and nowhere as global text')
+  assert.match(out.Lobby, /ABOUT &amp; LEGAL/, 'the home screen has a way to the Legal screen')
+  assert.match(out.Legal, /College Board/)
+  assert.match(out.Legal, /All data stays on your device/)
+  assert.match(out.Legal, /SIL Open Font License/)
+  const { NOTICE } = await mod('/src/lib/workshop.js')
+  assert.ok(out.Legal.includes(NOTICE), 'the Workshop trademark notice is on the Legal screen')
+  const T = await mod('/src/data/theme.js')
+  assert.equal(T.MODE_BY_ID.legal.name, 'About & Legal')
+  assert.ok(T.HIDDEN_MODES.some((m) => m.id === 'legal'))
+  // the font notices shown in the app match the license files that ship with it
+  for (const f of ['Inter', 'PressStart2P', 'VT323']) {
+    const first = readFileSync(join(root, `public/fonts/OFL-${f}.txt`), 'utf8').split('\n')[0].trim()
+    assert.ok(out.Legal.replaceAll('&quot;', '"').includes(first), `${f}: copyright line differs from its license file`)
+  }
+  // a link straight to the screen routes there
+  globalThis.window.location.hash = '#go=legal'
+  const App = (await mod('/src/App.jsx')).default
+  const routed = html(h(App))
+  globalThis.window.location.hash = ''
+  assert.match(routed.replaceAll('<!-- -->', ''), /OPENING ABOUT &amp; LEGAL|All data stays on your device/) // lazy screens render their loading line here
 })
 
 test('every screen renders with a non-exam fixture course, with no screen or engine changes', async (t) => {
@@ -129,17 +151,17 @@ test('every screen renders with a non-exam fixture course, with no screen or eng
   t.after(() => { G.removeUnits(['garden-1', 'garden-2']); R.uninstallCourse('garden') })
 
   const all = await renderEverything('with fixture')
-  for (const name of ['Camp', 'Arena', 'Playbook', 'Binder', 'FilmRoom', 'Challenge']) assert.match(all[name], /Garden|GARDEN/, `${name} does not show the fixture course`)
-  assert.match(all.Playbook, /KITCHEN GARDEN BASICS/)
-  assert.match(all['Playbook garden-2'], /SEEDS AND SEASONS/)
+  for (const name of ['Camp', 'Arena', 'Guide', 'Binder', 'Journal', 'Challenge']) assert.match(all[name], /Garden|GARDEN/, `${name} does not show the fixture course`)
+  assert.match(all.Guide, /KITCHEN GARDEN BASICS/)
+  assert.match(all['Guide garden-2'], /SEEDS AND SEASONS/)
   // the fixture course carries no notice, so its section shows none
-  const gardenSection = all.Playbook.slice(all.Playbook.indexOf('KITCHEN GARDEN BASICS'))
+  const gardenSection = all.Guide.slice(all.Guide.indexOf('KITCHEN GARDEN BASICS'))
   assert.doesNotMatch(gardenSection, /College Board|trademark/i)
 
   const only = await renderEverything('fixture only', { courses: ['garden'] })
   assert.match(only.Arena, /KITCHEN GARDEN BASICS/)
   assert.doesNotMatch(only.Arena, /AP STATISTICS|AP BIOLOGY/, 'courses that are switched off stay out of the rival board')
-  assert.match(only.RedZone, /None of the courses you have switched on include written-answer questions/)
+  assert.match(only.Write, /None of the courses you have switched on include written-answer questions/)
 })
 
 /** A course made the way a player makes one, through the Workshop's own functions. */
@@ -170,11 +192,11 @@ test('every screen renders with a course made in the Workshop', async (t) => {
   assert.equal(G.fingerprint, fingerprint)
 
   const all = await renderEverything('with a Workshop course')
-  for (const name of ['Camp', 'Arena', 'Playbook', 'Binder', 'FilmRoom']) assert.match(all[name], /Tide Pools|TIDE POOLS/, `${name} does not show the course`)
-  assert.match(all[`Playbook ${made.id}-1`], /Anemones live here\./, 'concept notes read as a chapter')
-  assert.doesNotMatch(all[`Playbook ${made.id}-1`], /Big idea|still being written/)
+  for (const name of ['Camp', 'Arena', 'Guide', 'Binder', 'Journal']) assert.match(all[name], /Tide Pools|TIDE POOLS/, `${name} does not show the course`)
+  assert.match(all[`Guide ${made.id}-1`], /Anemones live here\./, 'concept notes read as a chapter')
+  assert.doesNotMatch(all[`Guide ${made.id}-1`], /Big idea|still being written/)
   assert.doesNotMatch(Object.values(all).join(''), /<img src=x|<b>&/, 'typed markup stays text')
-  assert.match(all.Playbook, /&lt;B&gt;&amp; KIN/)
+  assert.match(all.Guide, /&lt;B&gt;&amp; KIN/)
   const only = await renderEverything('Workshop course only', { courses: [made.id] })
   assert.doesNotMatch(only.Arena, /AP STATISTICS/)
 
@@ -203,7 +225,7 @@ test('every screen renders with a course made in the Workshop', async (t) => {
   const page = async (path, props = {}) => html(h((await mod(path)).default, { ...ctx, ...props }))
   assert.match(await page('/src/screens/Arena.jsx'), /disabled=""[^]*no questions yet/)
   assert.match(await page('/src/screens/Camp.jsx'), /have no questions yet/)
-  assert.match(await page('/src/screens/Playbook.jsx', { study: { unitId: `${halfId}-1`, concept: null, n: 1 } }), /No playable questions/)
+  assert.match(await page('/src/screens/Guide.jsx', { study: { unitId: `${halfId}-1`, concept: null, n: 1 } }), /No playable questions/)
   assert.match(view({ courseId: halfId }, half.store), /different back/)
 })
 

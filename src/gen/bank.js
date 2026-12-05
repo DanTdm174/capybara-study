@@ -65,7 +65,7 @@ export function makeBank(GENERATORS) {
   /**
    * Produce one question for a unit. O(1) amortized: at most `tries` attempts,
    * each O(1); `seen` is a Set of keys from this session.
-   * Optional `concept` restricts to one concept (used by Playbook drills).
+   * Optional `concept` restricts to one concept (used by Field Guide drills).
    */
   function nextQuestion(unitId, { seed = (Math.random() * 2 ** 32) >>> 0, seen, concept, tries = 24 } = {}) {
     const rng = makeRng(seed)

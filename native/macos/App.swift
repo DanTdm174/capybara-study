@@ -16,8 +16,8 @@ import WebKit
 let appName = "Capybara Study"
 
 let tabs: [(id: String, title: String)] = [
-  ("lobby", "The Porch"), ("machine", "The Gift Pond"), ("camp", "The Study Springs"), ("redzone", "The Long Soak"), ("arena", "The Debate Deck"),
-  ("playbook", "The Field Guide"), ("binder", "The Guest Book"), ("film", "The Journal"), ("roster", "The Lodge"),
+  ("lobby", "The Porch"), ("machine", "The Gift Pond"), ("camp", "The Study Springs"), ("write", "The Long Soak"), ("arena", "The Debate Deck"),
+  ("guide", "The Field Guide"), ("binder", "The Guest Book"), ("journal", "The Journal"), ("lodge", "The Lodge"),
   ("workshop", "The Course Workshop"),
 ]
 

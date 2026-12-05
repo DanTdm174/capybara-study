@@ -1,4 +1,4 @@
-// AP Statistics (2026–27 framework) Unit 4: Inference for Quantitative Data: Means.
+// Statistics (2026–27 framework) Unit 4: Inference for Quantitative Data: Means.
 // Stop: The Yuzu Grove. Rival: Truffle the Boar.
 // Every numeric distractor comes from a named mistake (see comments).
 import { factPool, scenario, fmt, round, zStar } from '../core.js'
@@ -9,7 +9,7 @@ const pool = (o) => ({ ...factPool({ ...o, why: { ...(WHY[o.id] || {}), ...(o.wh
 const scen = (o) => ({ ...scenario(o), space: o.answers.reduce((s, a) => s + a.contexts.length, 0) })
 
 // ---------------------------------------------------------------------------
-// t-table (upper-tail areas .10, .05, .025, .02, .01, .005), as on the AP
+// t-table (upper-tail areas .10, .05, .025, .02, .01, .005), as on the exam
 // formula sheet. Values verified by numeric integration of the t density.
 // ---------------------------------------------------------------------------
 const TT = {

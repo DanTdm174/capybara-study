@@ -127,22 +127,22 @@ export async function runValidation({ genDirs, chapterDirs, samples = Number(pro
   for (const { f, path } of pbFiles) {
     const p = (await import(pathToFileURL(path))).default
     const unit = UNIT_BY_ID[p?.unitId]
-    if (!unit) { fail(`playbook ${f}: bad unitId`); continue }
-    if (!p.concepts?.length) fail(`playbook ${f}: no concepts`)
+    if (!unit) { fail(`chapter ${f}: bad unitId`); continue }
+    if (!p.concepts?.length) fail(`chapter ${f}: no concepts`)
     const ids = new Set()
     for (const c of p.concepts || []) {
       ids.add(c.id)
-      for (const k of ['id', 'title', 'core', 'mnemonic', 'palace']) if (!c[k]) fail(`playbook ${unit.id}/${c.id}: missing ${k}`)
-      for (const k of ['valley', 'everyday']) if (!c[k]?.analogy || !c[k]?.breaks) fail(`playbook ${unit.id}/${c.id}: ${k} needs analogy + breaks`)
-      if (!c.apply?.length) fail(`playbook ${unit.id}/${c.id}: no apply steps`)
-      if (c.table && !(c.table.cols?.length && c.table.rows?.every((r) => r.length === c.table.cols.length))) fail(`playbook ${unit.id}/${c.id}: table rows/cols mismatch`)
+      for (const k of ['id', 'title', 'core', 'mnemonic', 'palace']) if (!c[k]) fail(`chapter ${unit.id}/${c.id}: missing ${k}`)
+      for (const k of ['valley', 'everyday']) if (!c[k]?.analogy || !c[k]?.breaks) fail(`chapter ${unit.id}/${c.id}: ${k} needs analogy + breaks`)
+      if (!c.apply?.length) fail(`chapter ${unit.id}/${c.id}: no apply steps`)
+      if (c.table && !(c.table.cols?.length && c.table.rows?.every((r) => r.length === c.table.cols.length))) fail(`chapter ${unit.id}/${c.id}: table rows/cols mismatch`)
     }
-    if (!p.strategy?.memorize?.length || !p.strategy?.apply?.length) fail(`playbook ${unit.id}: strategy missing`)
+    if (!p.strategy?.memorize?.length || !p.strategy?.apply?.length) fail(`chapter ${unit.id}: strategy missing`)
     const banned = bannedFor(unit.id)
     if (banned) {
-      for (const s of deepStrings(p)) if (banned.test(s)) { fail(`playbook ${unit.id}: banned topic term "${s.match(banned)[0]}" in: ${s.slice(0, 80)}`); break }
+      for (const s of deepStrings(p)) if (banned.test(s)) { fail(`chapter ${unit.id}: banned topic term "${s.match(banned)[0]}" in: ${s.slice(0, 80)}`); break }
     }
-    for (const cid of conceptsUsed[unit.id] || []) if (!ids.has(cid)) fail(`${unit.id}: generator concept "${cid}" has no playbook chapter`)
+    for (const cid of conceptsUsed[unit.id] || []) if (!ids.has(cid)) fail(`${unit.id}: generator concept "${cid}" has no chapter`)
   }
 
   // ---------- 4. critters: one per generator concept, text clean, sprites well-formed ----------
@@ -210,6 +210,6 @@ export async function runValidation({ genDirs, chapterDirs, samples = Number(pro
     lines.push(`${u.id.padEnd(8)} ${String(s.toLocaleString()).padStart(16)} distinct questions${spaceByUnit[u.id] == null ? '   (no generators yet)' : ''}`)
   }
   const counts = { courses: COURSES.length, genFiles: genFiles.length, chapters: pbFiles.length, critters: WILDCARDS.length, frq: templates.length }
-  lines.push(`TOTAL ${total.toLocaleString()} distinct questions · ${counts.courses} courses · ${counts.genFiles} generator files · ${counts.chapters} playbook chapters · ${counts.critters} Wildcards · ${counts.frq} free-response templates · ${errors.length} errors`)
+  lines.push(`TOTAL ${total.toLocaleString()} distinct questions · ${counts.courses} courses · ${counts.genFiles} generator files · ${counts.chapters} chapters · ${counts.critters} Wildcards · ${counts.frq} free-response templates · ${errors.length} errors`)
   return { errors, lines, total, spaceByUnit, counts }
 }

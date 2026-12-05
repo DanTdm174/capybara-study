@@ -114,7 +114,7 @@ export default {
         breaks: 'A counter worker would notice a garbled order and ask about it. The ribosome has no judgment, so one inserted letter shifts every code after it (a frameshift).',
       },
       table: {
-        caption: 'Codon highlights (the AP exam provides the full table)',
+        caption: 'Codon highlights (the exam provides the full table)',
         cols: ['Codon(s)', 'Codes for', 'Note'],
         rows: [
           ['AUG', 'Met', 'Also the START signal'],

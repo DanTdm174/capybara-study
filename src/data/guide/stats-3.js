@@ -1,4 +1,4 @@
-// Field Guide chapter: AP Statistics Unit 3 (2026–27 framework)
+// Field Guide chapter: Statistics Unit 3 (2026–27 framework)
 // Inference for Categorical Data: Proportions. Locus: The Footbath. Rival: Old Hoot the Owl.
 export default {
   unitId: 'stats-3',
@@ -52,7 +52,7 @@ export default {
     {
       id: 'inference-conditions',
       title: 'Conditions: Random, 10%, Large Counts',
-      core: 'Every inference procedure for proportions comes with conditions, and on the AP exam you must check them explicitly in context. Random: the data come from a random sample or a randomized experiment; without it, the results cannot be trusted no matter the sample size. 10%: when sampling without replacement, n ≤ 0.10N so observations are close to independent and the SD formula is accurate. Large Counts: the numbers of successes and failures must be at least 10 so p̂ is approximately normal. For a confidence interval, use the observed counts np̂ and n(1 − p̂); for a test, use the expected counts np₀ and n(1 − p₀). For two proportions, check each sample, all four counts, and that the two samples or groups are independent of each other. Random sampling lets you generalize to a population; random assignment lets you conclude cause and effect.',
+      core: 'Every inference procedure for proportions comes with conditions, and on the exam you must check them explicitly in context. Random: the data come from a random sample or a randomized experiment; without it, the results cannot be trusted no matter the sample size. 10%: when sampling without replacement, n ≤ 0.10N so observations are close to independent and the SD formula is accurate. Large Counts: the numbers of successes and failures must be at least 10 so p̂ is approximately normal. For a confidence interval, use the observed counts np̂ and n(1 − p̂); for a test, use the expected counts np₀ and n(1 − p₀). For two proportions, check each sample, all four counts, and that the two samples or groups are independent of each other. Random sampling lets you generalize to a population; random assignment lets you conclude cause and effect.',
       keyTerms: [
         ['Random condition', 'data come from a random sample or random assignment'],
         ['10% condition', 'n ≤ 0.10N when sampling without replacement; protects independence'],

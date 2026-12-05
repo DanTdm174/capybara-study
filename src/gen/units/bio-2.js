@@ -22,7 +22,7 @@ const SOLUTES = [
 const SOL_CTX = [
   'A beaker on the Sandal Shelf holds',
   'A sports drink being tested in a lab contains',
-  'An AP lab group prepares',
+  'A biology lab group prepares',
   'A rocky-shore tide-pool sample is modeled as',
   'A rainy-day dialysis-tubing lab uses',
   'Latch the Turtle tips over a flask holding',

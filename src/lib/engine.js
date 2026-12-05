@@ -223,10 +223,10 @@ const BASE_QUESTS = [
   { id: 'boss1', text: 'Convince 1 rival on the Debate Deck', stat: 'bossWins', goal: 1, reward: 200 },
   { id: 'boss3', text: 'Convince 3 rivals', stat: 'bossWins', goal: 3, reward: 400 },
   { id: 'pond1', text: 'Open today’s free gift at the Gift Pond', stat: 'gifts', goal: 1, reward: 100 },
-  { id: 'playbook3', text: 'Practice 3 different Field Guide concepts', stat: 'drills', goal: 3, reward: 150 },
+  { id: 'guide3', text: 'Practice 3 different Field Guide concepts', stat: 'drills', goal: 3, reward: 150 },
   { id: 'weak10', text: 'Answer 10 with Weakness Hunter ON', stat: 'weakAnswers', goal: 10, reward: 150 },
   { id: 'sign1', text: 'Befriend a critter in the Study Springs', stat: 'signs', goal: 1, reward: 150 },
-  { id: 'redzone1', text: 'Finish one Long Soak written answer', stat: 'redzone', goal: 1, reward: 150, needsFrq: true },
+  { id: 'write1', text: 'Finish one Long Soak written answer', stat: 'write', goal: 1, reward: 150, needsFrq: true },
   { id: 'challenge1', text: 'Play a postcard code', stat: 'challenges', goal: 1, reward: 120, needsBuiltin: true },
 ]
 export const courseStat = (courseId) => `correct:${courseId}`
@@ -540,7 +540,7 @@ export function frqFinish(save, { templateId, earned, possible, onTime }, now) {
   }
   s = grantHeroXp({ ...s, _levelUps: 0 }, s.activeHero, e * CAMP_HERO_XP)
   delete s._levelUps
-  return { save: bumpDaily(s, 'redzone'), reward: { chips, drive, frac, earned: e } }
+  return { save: bumpDaily(s, 'write'), reward: { chips, drive, frac, earned: e } }
 }
 
 /** Record a finished challenge: chips for correct answers, kept on the challenge board. */

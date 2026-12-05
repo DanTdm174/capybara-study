@@ -12,7 +12,7 @@ import * as sfx from '../lib/audio.js'
 const BOX_LABEL = ['', 'NEW/MISSED', 'LEARNING', 'FAMILIAR', 'SOLID', 'LOCKED IN']
 const BOX_COLOR = ['', '#e8604c', '#ff9f1c', '#f6c945', '#4cc9c0', '#8fd45a']
 
-export default function Playbook({ save, setSave, seen, study }) {
+export default function Guide({ save, setSave, seen, study }) {
   const [unitId, setUnitId] = useState(study?.unitId || null)
   const [view, setView] = useState(study ? 'unit' : 'index') // index | unit | palace | methods
   const [focus, setFocus] = useState(study?.concept || null)
@@ -97,7 +97,7 @@ export default function Playbook({ save, setSave, seen, study }) {
               {c.table && (
                 <div className="mt-3 overflow-x-auto bg-ink p-2" style={{ boxShadow: '0 0 0 3px #f6c945' }}>
                   <div className="pixel mb-1 text-[9px] text-gold">📜 {c.table.caption}</div>
-                  <table className="paytable">
+                  <table className="guide-table">
                     <thead><tr>{c.table.cols.map((h) => <th key={h}>{h}</th>)}</tr></thead>
                     <tbody>{c.table.rows.map((r, i) => <tr key={i}>{r.map((cell, j) => <td key={j}>{cell}</td>)}</tr>)}</tbody>
                   </table>

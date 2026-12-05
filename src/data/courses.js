@@ -5,7 +5,7 @@
 // colors, exam facts, banned-topic rules and free-response templates are all
 // looked up here. Unit ids are `${courseId}-${num}` and concept keys are
 // `${unitId}/${concept}`, so generators (src/gen/units), chapters
-// (src/data/playbook), critters (src/data/wildcards.js) and unit themes
+// (src/data/guide), critters (src/data/wildcards.js) and unit themes
 // (src/data/theme.js) attach by id: adding files adds content.
 //
 // A course entry:
@@ -32,8 +32,6 @@
 import STATS_FRQ from '../gen/frq/stats.js'
 import BIO_FRQ from '../gen/frq/bio.js'
 
-const AP_NOTICE = 'AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this app.'
-
 const BUILTIN = [
   {
     id: 'stats',
@@ -43,7 +41,7 @@ const BUILTIN = [
     edition: '2026–27 revised course framework (5 units)',
     level: 'Introductory college level',
     examDate: '2027-05',
-    disclaimer: AP_NOTICE,
+    disclaimer: 'AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this app.',
     // Topics removed from the 2026–27 framework: never taught or quizzed, even in passing.
     bannedTerms: /geometric|chi-?square|χ|combin(e|ing) random|sum of (two )?random|difference of (two )?random|transform|log\(|slope (test|interval)|t-test for slope|inference for (the )?slope|influential|leverage|departure|residual plot/i,
     // weight = midpoint of the published exam-weight range for each unit
@@ -64,7 +62,7 @@ const BUILTIN = [
     edition: '2025–27 course and exam description (8 units)',
     level: 'Introductory college level',
     examDate: '2027-05',
-    disclaimer: AP_NOTICE,
+    disclaimer: 'AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this app.',
     units: [
       { num: 1, name: 'Chemistry of Life', range: '8–11%', weight: 9.5, color: '#38bdf8' },
       { num: 2, name: 'Cell Structure and Function', range: '10–13%', weight: 11.5, color: '#34d399' },

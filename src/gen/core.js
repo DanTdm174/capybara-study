@@ -79,7 +79,7 @@ export function zStar(C) {
 //     generators: [
 //       {
 //         id: 'stats1-zscore',          // unique, kebab-case
-//         concept: 'concept-id',        // matches a concept id in src/data/playbook/<unitId>.js
+//         concept: 'concept-id',        // matches a concept id in src/data/guide/<unitId>.js
 //         kind: 'calc' | 'concept' | 'scenario' | 'fact',
 //         space: 12345,                 // honest count of DISTINCT questions this can emit
 //         make(rng) { return {          // O(1); pure function of rng

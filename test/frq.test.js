@@ -1,4 +1,4 @@
-// Red Zone Rush templates: every seed must produce a complete, self-consistent
+// Long Soak templates: every seed must produce a complete, self-consistent
 // question whose auto-checked numbers match an independent recomputation.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'

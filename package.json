@@ -9,7 +9,7 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "validate": "node scripts/validate.mjs",
+    "validate": "node scripts/validate.mjs && node scripts/trademark-scan.mjs",
     "test": "node --test test/*.test.js",
     "icons": "node scripts/make-icons.mjs",
     "mac": "bash scripts/build-mac.sh"

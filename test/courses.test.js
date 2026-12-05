@@ -123,7 +123,7 @@ test('a fixture course appears in the bank, the engine, challenge codes and the 
   assert.deepEqual(decodeChallenge(before).scope, 'bio-6')
 
   // ---- validator: the whole registry, fixture included, with zero errors
-  const v = await runValidation({ genDirs: [srcGen, fxGen], chapterDirs: [join(here, '../src/data/playbook')], samples: 120 })
+  const v = await runValidation({ genDirs: [srcGen, fxGen], chapterDirs: [join(here, '../src/data/guide')], samples: 120 })
   assert.deepEqual(v.errors, [])
   assert.equal(v.counts.courses, 3)
   assert.ok(v.spaceByUnit['garden-1'] > 0 && v.spaceByUnit['garden-2'] > 0)

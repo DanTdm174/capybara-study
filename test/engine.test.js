@@ -156,7 +156,7 @@ test('fight: a fully correct run beats a level-1 boss and levels it up', () => {
   assert.ok(done.save.chips > s.chips)
 })
 
-test('fight: a wrong answer fumbles the move and deals no damage', () => {
+test('fight: a wrong answer makes the move fizzle and deals no damage', () => {
   const s = newSave()
   const f = startFight(s, 'bio-1', 0)
   const next = resolveRound(s, { ...f, move: movesFor(f.heroId)[0] }, { correct: false, fast: false, rolls: { crit: 0, telegraph: 0 } })
@@ -208,7 +208,7 @@ test('wildcards: evolve with the Leitner box, pay a bonus, and never de-evolve',
   assert.equal(s.wildcards.signed[WK].stage, 3)
 })
 
-test('wildcards: buddy assist scales by stage, home field and restlessness', () => {
+test('wildcards: buddy assist scales by stage, home spring and restlessness', () => {
   assert.equal(buddyAssist(null, 'bio-1'), 0)
   assert.equal(buddyAssist({ key: WK, stage: 3, restless: false }, 'stats-1'), BUDDY_ASSIST[3])
   assert.equal(buddyAssist({ key: WK, stage: 3, restless: false }, 'bio-1'), Math.round(BUDDY_ASSIST[3] * HOME_FIELD))
@@ -268,7 +268,7 @@ test('an unreadable save is backed up before a fresh one replaces it', () => {
 })
 
 // ---------------------------------------------------------------------------
-// Film Room, Red Zone Rush, challenges
+// Journal, written answers, challenges
 // ---------------------------------------------------------------------------
 import { logMistake, retryMistake, mistakePatterns, bumpHistory, frqFinish, challengeFinish, bestOnCode, MISTAKE_CAP, HISTORY_DAYS, FRQ_POINT_CHIPS, FRQ_BONUS, todayKey } from '../src/lib/engine.js'
 
@@ -325,12 +325,12 @@ test('history counts every answer by day and keeps only recent days', () => {
   assert.equal(Object.keys(h).length, HISTORY_DAYS)
 })
 
-test('red zone: rewards follow the drive result and stay bounded', () => {
+test('written answers: rewards follow the drive result and stay bounded', () => {
   const td = frqFinish(newSave(), { templateId: 't', earned: 9, possible: 10, onTime: false }, 1)
   assert.equal(td.reward.drive.kind, 'td')
   assert.equal(td.reward.chips, 9 * FRQ_POINT_CHIPS + FRQ_BONUS.td)
   assert.equal(td.save.frq.best.t, 0.9)
-  assert.equal(td.save.daily.progress.redzone, 1)
+  assert.equal(td.save.daily.progress.write, 1)
   const cheat = frqFinish(newSave(), { templateId: 't', earned: 999, possible: 10, onTime: true }, 1)
   assert.equal(cheat.reward.earned, 10, 'earned is clamped to possible')
   const none = frqFinish(newSave(), { templateId: 't', earned: 2, possible: 10, onTime: false }, 1)
@@ -346,7 +346,7 @@ test('challenges: chips per correct, best run per code', () => {
   assert.equal(bestOnCode(s, 'ZZZZ-ZZZZ-ZZZ'), null)
 })
 
-test('old saves gain empty Film Room / Red Zone / challenge data; junk is dropped', () => {
+test('old saves gain empty journal / written-answer / challenge data; junk is dropped', () => {
   const store = new Map()
   globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) }
   const old = newSave()

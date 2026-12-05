@@ -1,4 +1,4 @@
-// AP Statistics (2026–27 framework) Unit 3: Inference for Categorical Data: Proportions.
+// Statistics (2026–27 framework) Unit 3: Inference for Categorical Data: Proportions.
 // Stop: The Footbath. Rival: Old Hoot the Owl.
 // Every numeric distractor comes from a named mistake (see comments).
 import { factPool, scenario, fmt, round, normCdf, zStar } from '../core.js'

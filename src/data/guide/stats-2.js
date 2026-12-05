@@ -1,4 +1,4 @@
-// Field Guide chapter: AP Statistics (2026–27) Unit 2, Probability, Random Variables, and Probability Distributions.
+// Field Guide chapter: Statistics (2026–27) Unit 2, Probability, Random Variables, and Probability Distributions.
 // Locus: The Sandal Shelf. Rival: Dabble the Duck.
 // 2027 scope: no "trials until first success" distribution and no totals/differences of random variables.
 export default {
@@ -277,7 +277,7 @@ export default {
       'Work one expected value a day from a made-up distribution with a cost, ending with the expected net gain, to lock in Σ x·P(x).',
     ],
     apply: [
-      'Name events with letters and write the probability statement (P(A | B), P(X ≥ 3)) before calculating; AP graders reward correct notation.',
+      'Name events with letters and write the probability statement (P(A | B), P(X ≥ 3)) before calculating; graders reward correct notation.',
       'For conditional probability, identify the given group first and use its total as the denominator.',
       'For independence, show the numerical comparison and state the conclusion in context.',
       'For binomial FRQs, define X, state n and p, verify BINS (and 10%), show the calculator command with labeled inputs, and answer in context.',

@@ -2,7 +2,7 @@
 // Exactly 4 choices per question (A–D, Bluebook 2027 format). Choices are shuffled at render time,
 // and correctness is tracked by choice id, never by letter.
 //
-// The AP Stats bank EXCLUDES the topics the spec lists as removed for 2027: chi-square goodness-of-fit,
+// The Stats bank EXCLUDES the topics the spec lists as removed for 2027: chi-square goodness-of-fit,
 // geometric distributions, combining random variables, departures from linearity, and inference for slope.
 // To be safe it also leaves out all other chi-square tests and influential/high-leverage points.
 

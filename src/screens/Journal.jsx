@@ -23,7 +23,7 @@ const C = {
 const DAY = 86400000
 
 
-export default function FilmRoom({ save, setSave, openStudy, go }) {
+export default function Journal({ save, setSave, openStudy, go }) {
   const [view, setView] = useState('progress')
   const open = save.mistakes.filter((m) => !m.fixed).length
   return (
@@ -86,7 +86,7 @@ function Progress({ save, go }) {
       </Box>
 
       <UnitMastery save={save} />
-      <RedZoneCard save={save} go={go} />
+      <WriteCard save={save} go={go} />
     </>
   )
 }
@@ -231,7 +231,7 @@ function UnitMastery({ save }) {
   )
 }
 
-function RedZoneCard({ save, go }) {
+function WriteCard({ save, go }) {
   const f = save.frq
   const templates = frqTemplates()
   if (!templates.length) return null // no registered course has written-answer questions
@@ -239,7 +239,7 @@ function RedZoneCard({ save, go }) {
     <Box>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <Title color="#e8604c" className="text-[11px]">✍️ THE LONG SOAK</Title>
-        <button className="btn btn-sm btn-red" onClick={() => go('redzone')}>START A SOAK ▸</button>
+        <button className="btn btn-sm btn-red" onClick={() => go('write')}>START A SOAK ▸</button>
       </div>
       {f.runs ? (
         <>
@@ -260,7 +260,7 @@ function RedZoneCard({ save, go }) {
 }
 
 // ---------------------------------------------------------------------------
-// MISTAKE TAPE
+// SECOND-LOOK PILE
 // ---------------------------------------------------------------------------
 function Tape({ save, setSave, openStudy }) {
   const [filter, setFilter] = useState('open')

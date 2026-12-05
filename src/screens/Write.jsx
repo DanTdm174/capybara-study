@@ -14,7 +14,7 @@ const fmtClock = (ms) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
-export default function RedZone({ save, setSave, setLocked, openStudy }) {
+export default function Write({ save, setSave, setLocked, openStudy }) {
   // only courses that are switched on AND bring free-response templates
   const courses = enabledCourses(save.settings).filter((c) => c.frq.length)
   const [pick, setPick] = useState('all')

@@ -32,10 +32,11 @@ export default function Lobby({ save, setSave, go }) {
           <button className="btn btn-lg btn-blue" onClick={() => go('machine')}>🧺 GIFT POND</button>
         </div>
         <div className="mt-2 grid gap-2 sm:grid-cols-3">
-          <button className="btn btn-red" onClick={() => go('redzone')}>✍️ THE LONG SOAK</button>
+          <button className="btn btn-red" onClick={() => go('write')}>✍️ THE LONG SOAK</button>
           <button className="btn btn-violet" onClick={() => go('challenge')}>💌 SEND A POSTCARD</button>
-          <button className="btn btn-dark" onClick={() => go('film')}>📓 JOURNAL{save.mistakes.some((m) => !m.fixed) ? ` (${save.mistakes.filter((m) => !m.fixed).length})` : ''}</button>
+          <button className="btn btn-dark" onClick={() => go('journal')}>📓 JOURNAL{save.mistakes.some((m) => !m.fixed) ? ` (${save.mistakes.filter((m) => !m.fixed).length})` : ''}</button>
         </div>
+        <button className="btn btn-sm btn-dark mt-2" onClick={() => go('legal')}>📜 ABOUT &amp; LEGAL</button>
         {exams.length > 0 && (
           <p className="term mt-3 text-lg text-white/70">
             {exams.map(({ c, days }) => <span key={c.id} className="mr-4 inline-block">⏳ <span className="text-gold">{days}</span> day{days === 1 ? '' : 's'} to your {c.shortLabel} exam</span>)}
@@ -95,7 +96,7 @@ export default function Lobby({ save, setSave, go }) {
       <Box>
         <Title color="#4cc9c0">MEMORY WALK: {PALACE.venue.toUpperCase()}</Title>
         <p className="prose-study mt-2">{PALACE.intro}</p>
-        <button className="btn btn-sm btn-blue mt-3" onClick={() => go('playbook')}>WALK THE VALLEY ▸</button>
+        <button className="btn btn-sm btn-blue mt-3" onClick={() => go('guide')}>WALK THE VALLEY ▸</button>
       </Box>
 
       <Box>

@@ -2,7 +2,7 @@
 
 Read these first:
 - `src/gen/core.js`: the generator contract, plus the `factPool` and `scenario` helpers.
-- `src/data/theme.js`: the theme bible. Its `STYLE_GUIDE` sets the voice and the rename table, `PALACE.route` gives each unit's stop, and `UNIT_THEME[unitId]` holds the unit's rival (boss, bossTitle, sprite, arena, taunt, telegraphs), its `scene`, and its two analogy lenses. **Stay inside this theme.** Do not edit `theme.js` for content work.
+- `src/data/theme.js`: the theme bible. Its `STYLE_GUIDE` sets the voice and the names table, `PALACE.route` gives each unit's stop, and `UNIT_THEME[unitId]` holds the unit's rival (boss, bossTitle, sprite, arena, taunt, telegraphs), its `scene`, and its two analogy lenses. **Stay inside this theme.** Do not edit `theme.js` for content work.
 - `src/data/courses.js`: the course registry, which says what units exist and which terms are banned.
 - `src/data/questions.js`: the hand-written bank. Don't duplicate those items.
 
@@ -26,7 +26,7 @@ Each generator: `{ id, concept, kind, space, make(rng) }` (see core.js). `make` 
 - **Target: `space` sum ≥ 1,000,000 per unit.** It should be big enough that memorizing is impossible. Calc generators get you there honestly.
 - Explanations: 1–3 sentences. Say why the key is right and name the trap.
 
-## 2. `src/data/playbook/<unitId>.js`: the concept chapter
+## 2. `src/data/guide/<unitId>.js`: the concept chapter
 ```js
 export default {
   unitId: '<unitId>',
@@ -57,7 +57,7 @@ export default {
 - The valley and everyday analogies must map parts one-to-one, and the real vocabulary must appear next to the picture. Numbers in analogies are invented and labeled ("say", "suppose").
 - **Unit theme fields** in `UNIT_THEME[unitId]` are `valleyLens` and `valleyBreaks` (the valley picture and where it breaks), and `everydayLens` and `everydayBreaks` (the everyday picture and where it breaks).
 - **AP Stats is the 2026–27 revised framework.** Never teach or quiz these topics, even in passing: chi-square (any), geometric distributions, combining/summing/differencing random variables, transformations, departures from linearity, residual plots, influential points/leverage, or inference for slope. `npm run validate` regex-checks stats files and will fail on these words, including inside analogies.
-- No money-game framing anywhere: no stakes, prize tables, return-to-player figures or "due" or "hot" outcomes. A probability example uses a neutral repeated-chance setting (a sandal flip, a skipped stone, the weather, seeds sprouting). Independent events never change their odds because of past results.
+- No money-game framing anywhere: no stakes, prize tables or "due" or "hot" outcomes (`scripts/trademark-denylist.txt` lists the machine-checked words). A probability example uses a neutral repeated-chance setting (a sandal flip, a skipped stone, the weather, seeds sprouting). Independent events never change their odds because of past results.
 
 ## 3. Friends in `src/data/wildcards.js`
 One entry per concept: `{ key: '<unitId>/<conceptId>', name, blurb }`. Keys must match the generator `concept` fields exactly. Stage labels are SHY, REGULAR and BEST FRIEND.
@@ -70,7 +70,7 @@ Built-in courses ship with the app. Adding one is a checklist, and the validator
    - `name`, `shortLabel`, `units: [{ num, name, range?, weight?, color? }]` (a missing `weight` means every unit counts the same).
    - Optional: `color`, `edition`, `level`, `examName`, `examDate` (turns on the countdown), `disclaimer` (shown only with this course), `bannedTerms` (a RegExp; the validator checks every generator, chapter and friend against it), and `frq` (free-response templates, from `src/gen/frq/`).
 2. **Generators, one file per unit** in `src/gen/units/<unitId>.js`. `src/gen/index.js` loads every file in that folder automatically, so nothing needs importing by hand.
-3. **Chapters, one file per unit** in `src/data/playbook/<unitId>.js`. `src/data/chapters.glob.js` loads that folder automatically.
+3. **Chapters, one file per unit** in `src/data/guide/<unitId>.js`. `src/data/chapters.glob.js` loads that folder automatically.
 4. **Unit themes** in `UNIT_THEME` in `src/data/theme.js`: all of a course's units get one or none. Missing themes are filled with procedural rivals (`src/lib/rivals.js`), so a course still plays without them, but a hand-written course should have its own.
 5. **Friends** in `src/data/wildcards.js`: one per concept. Missing friends are filled with procedural ones (`src/lib/critters.js`) named from the concept key, but write your own.
 6. **Free response (optional)**: templates in `src/gen/frq/<course>.js`, listed on the course's `frq` field.

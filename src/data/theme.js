@@ -2,7 +2,7 @@
 // The design is written down in STYLE_GUIDE (bottom of this file) and everything
 // above it is that design as data. Read the guide before writing any content.
 
-// The one place the product name lives in the web app. (The Mac wrapper reads
+// The one place the product name lives in the web app. (The desktop wrapper reads
 // `productName` from package.json; index.html and the manifest repeat it.)
 export const APP_NAME = "Capybara Study"
 
@@ -21,25 +21,26 @@ export const PALETTE = {
 }
 
 // ---------------------------------------------------------------------------
-// MODES. `id` is the internal screen id (also used by links and the Mac menu);
+// MODES. `id` is the internal screen id (also used by links and the desktop menu);
 // `tab` is the short label on the tab bar; `name` is the full in-world name.
-// This table is the source for the tab bar. See the rename table in STYLE_GUIDE.
+// This table is the source for the tab bar. See the names table in STYLE_GUIDE.
 // ---------------------------------------------------------------------------
 export const MODES = [
   { id: "lobby", icon: "🏡", tab: "PORCH", name: "The Porch" },
   { id: "camp", icon: "♨️", tab: "STUDY", name: "The Study Springs" },
-  { id: "redzone", icon: "✍️", tab: "WRITE", name: "The Long Soak" },
+  { id: "write", icon: "✍️", tab: "WRITE", name: "The Long Soak" },
   { id: "arena", icon: "💬", tab: "RIVALS", name: "The Debate Deck" },
-  { id: "playbook", icon: "📖", tab: "GUIDE", name: "The Field Guide" },
+  { id: "guide", icon: "📖", tab: "GUIDE", name: "The Field Guide" },
   { id: "binder", icon: "🐾", tab: "FRIENDS", name: "The Guest Book" },
-  { id: "film", icon: "📓", tab: "JOURNAL", name: "The Journal" },
+  { id: "journal", icon: "📓", tab: "JOURNAL", name: "The Journal" },
   { id: "machine", icon: "🧺", tab: "POND", name: "The Gift Pond" },
-  { id: "roster", icon: "🛖", tab: "LODGE", name: "The Lodge" },
+  { id: "lodge", icon: "🛖", tab: "LODGE", name: "The Lodge" },
   { id: "workshop", icon: "🧰", tab: "WORKSHOP", name: "The Course Workshop" },
 ]
 // Reachable by button or link, not on the tab bar.
 export const HIDDEN_MODES = [
   { id: "challenge", icon: "💌", tab: "POSTCARDS", name: "Postcards" },
+  { id: "legal", icon: "📜", tab: "LEGAL", name: "About & Legal" },
 ]
 export const MODE_BY_ID = Object.fromEntries([...MODES, ...HIDDEN_MODES].map((m) => [m.id, m]))
 
@@ -123,7 +124,7 @@ export const PALACE = {
     { locus: "The Snow Pool", side: "warm", walk: "Higher up, find the steaming pool ringed with snow." },
     { locus: "The Star Deck", side: "cool", walk: "Lie back on the wooden deck built for watching the sky." },
     { locus: "The Owl Loft", side: "cool", walk: "Climb the ladder into the loft where the owls keep the books." },
-    { locus: "The Sunrise Ledge", side: "warm", walk: "Edge out onto the ledge that catches the first sun." },
+    { locus: "The Sunrise Ledge", side: "warm", walk: "Inch out onto the ledge that catches the first sun." },
     { locus: "The Summit Spring", side: "warm", walk: "Take the last few steps to the spring where the whole valley’s water begins." },
   ],
 }
@@ -738,7 +739,7 @@ export const STYLE_GUIDE = `# Theme: a hot-spring valley where capybaras study
 - Words: rivals make "claims", you make "points". Calm instead of health. A missed answer makes your point "fizzle". A stubborn rival is "digging in", not enraged. You are "flustered", not flagged.
 
 ## No gambling, and say the odds out loud
-- There are no slot machines, reels, spins, jackpots, bets, chips, casinos, cards-for-money, payout tables, return-to-player figures or house edges anywhere: not in mechanics, not in art, not in analogies, not in example questions.
+- Nothing is borrowed from money games: no wagering mechanics, art, wording, analogies or example questions. The machine-checked words are listed in scripts/trademark-denylist.txt.
 - The Gift Pond: the player leaves yuzu at the pond and a gift basket floats back with a companion or an item inside. Yuzu is earned only by studying. Nothing in the game can be bought with real money, and there are no ads.
 - The odds of each gift tier are shown in plain numbers on the Pond screen, next to the button, together with the pond's promise (a guaranteed better gift after a fixed number of baskets) and the exact long-run rates with the promise included.
 - Never suggest a gift is "due", "hot" or "close". Outside the written promise, every basket is independent.
@@ -753,52 +754,34 @@ export const STYLE_GUIDE = `# Theme: a hot-spring valley where capybaras study
 - One friend can sit beside you on the Debate Deck (your "soak buddy") and adds a little to each point you land.
 - Names are original, one or two words, built from the concept. Blurbs are one line and must be accurate for the course.
 
-## The rename table (old name -> new name). Use these everywhere; ids in code stay the same.
-| Old | New (full name) | Tab label | id |
-| Lobby / The Lumen Lobby | The Porch | PORCH | lobby |
-| Reel / The Blue Friday Reel | The Gift Pond | POND | machine |
-| Training Camp | The Study Springs | STUDY | camp |
-| Red Zone Rush | The Long Soak (written answers) | WRITE | redzone |
-| Bosses / Boss Kickoff / Arena | The Debate Deck (rivals) | RIVALS | arena |
-| Playbook | The Field Guide | GUIDE | playbook |
-| Wildcards / the Binder | Friends / The Guest Book | FRIENDS | binder |
-| Film Room | The Journal | JOURNAL | film |
-| Roster | The Lodge (companions) | LODGE | roster |
-| Challenge / challenge codes | Postcards / postcard codes | (button) | challenge |
-| (new) | The Course Workshop | WORKSHOP | workshop |
-| (new) | About & Legal | (button) | legal |
-| Jukebox | Music | | |
-| Hawk Chips | Yuzu | | |
-| Heroes | Companions | | |
-| Boss | Rival | | |
-| Boss taunt / "BOSS LIE" | Rival's claim, shown with "Not so:" and the correction | | |
-| Pull / spin | Float a basket | | |
-| Banner / featured hero | Today's visitor | | |
-| Pity | The pond's promise | | |
-| Paytable / RTP | The odds, in plain numbers | | |
-| COMMON / RARE / EPIC / MYTHIC | SIMPLE / FINE / SPLENDID / MARVELOUS | | |
-| Fever | Warmed up | | |
-| Golden question | Golden yuzu question | | |
-| Scout / Sign / Evolve | Spot / Befriend / Grow closer | | |
-| ROOKIE / STARTER / ALL-PRO | SHY / REGULAR / BEST FRIEND | | |
-| Restless | Misses you | | |
-| Sideline buddy / HOME FIELD | Soak buddy / home spring | | |
-| Mistake tape / re-run the play | The second-look pile / try it again | | |
-| Drill this concept / Study this play | Practice this / Read about this | | |
-| Run the play (apply) / Trap plays | How to use it / Watch out for | | |
-| Game plan | Study plan | | |
-| Helmet / gloves / cleats / charm | Hat / scarf / clogs / charm | | |
-| Element bonus (course-specific) | Home turf: warm side or cool side of the valley | | |
-| TOUCHDOWN! CORRECT | THAT'S IT | | |
-| INTERCEPTED. WRONG | NOT QUITE | | |
-| TOUCHDOWN (80%+ on a written answer) | FULL BASKET | | |
-| FIELD GOAL (50%+) | HALF BASKET | | |
-| TURNOVER ON DOWNS (below 50%) | STILL STEEPING | | |
-| The 20-yard field with a ball | Stepping stones across the pond | | |
-| Drive / drive clock | Soak / soak timer | | |
-| BOSS DEFEATED / DRIVE STALLED | RIVAL CONVINCED / NOT YET | | |
-| Fumbled / flagged / enraged | Fizzled / flustered / digging in | | |
-| Hawks lens / casino lens | Valley lens / everyday lens | | |
+## The names table (id -> name). Use these everywhere.
+| id | Full name | Tab label |
+| lobby | The Porch | PORCH |
+| machine | The Gift Pond | POND |
+| camp | The Study Springs | STUDY |
+| write | The Long Soak (written answers) | WRITE |
+| arena | The Debate Deck (rivals) | RIVALS |
+| guide | The Field Guide | GUIDE |
+| binder | Friends / The Guest Book | FRIENDS |
+| journal | The Journal | JOURNAL |
+| lodge | The Lodge (companions) | LODGE |
+| challenge | Postcards / postcard codes | (button) |
+| workshop | The Course Workshop | WORKSHOP |
+| legal | About & Legal | (button) |
+
+## Words for things (engine id -> what the player reads)
+- music player: Music. chips: Yuzu. heroes: Companions. boss: Rival.
+- taunt: Rival's claim, shown with "Not so:" and the correction.
+- pull: Float a basket. banner / featured hero: Today's visitor. pity: The pond's promise. odds screen: The odds, in plain numbers.
+- common / rare / epic / mythic: SIMPLE / FINE / SPLENDID / MARVELOUS.
+- fever: Warmed up. golden question: Golden yuzu question.
+- wildcards: Friends. scout / sign / evolve: Spot / Befriend / Grow closer. stages 1-3: SHY / REGULAR / BEST FRIEND. restless: Misses you. buddy: Soak buddy / home spring.
+- mistakes: The second-look pile / try it again. drill: Practice this / Read about this. apply and traps: How to use it / Watch out for. strategy: Study plan.
+- gear slots: Hat / scarf / clogs / charm. element bonus (course-specific): Home turf, warm side or cool side of the valley.
+- answer feedback: THAT'S IT / NOT QUITE. written-answer results: FULL BASKET (80% or more) / HALF BASKET (50% or more) / STILL STEEPING (below).
+- written-answer progress: Stepping stones across the pond. drive and its clock: Soak / soak timer.
+- fight end: RIVAL CONVINCED / NOT YET. a missed move, a flustered player, a stubborn rival: Fizzled / flustered / digging in.
+- analogy lenses: Valley lens / everyday lens.
 
 ## Writing an analogy
 - Every concept gets two: a valley picture (something that could happen in Yuzu Hollow) and an everyday picture (ordinary life anywhere: a kitchen, a bus, a phone, a group chat).

@@ -1,4 +1,4 @@
-// Field Guide chapter: AP Statistics (2026–27) Unit 1, Exploring One-Variable Data and Collecting Data.
+// Field Guide chapter: Statistics (2026–27) Unit 1, Exploring One-Variable Data and Collecting Data.
 // Locus: The Gate Curtain. Rival: Honk Loudwater the Goose.
 export default {
   unitId: 'stats-1',
@@ -231,7 +231,7 @@ export default {
     {
       id: 'bias',
       title: 'Bias: When the Method Leans',
-      core: 'A sampling method is biased if it tends to produce estimates that are systematically too high or too low. Bias comes from the method, so increasing the sample size does NOT fix it. Voluntary response bias: people choose to participate, and those with strong (often negative) opinions over-respond. Convenience sampling: individuals easiest to reach are chosen, and they may differ from the population. Undercoverage: part of the population has little or no chance of being selected because of how the sample is drawn (often an incomplete list). Nonresponse bias: individuals who are selected cannot be reached or refuse, and they differ from those who respond. Response bias: individuals respond inaccurately because of question wording, the interviewer, or a sensitive topic. On the AP exam, name the bias, explain how it arises in context, and state the likely direction of the error.',
+      core: 'A sampling method is biased if it tends to produce estimates that are systematically too high or too low. Bias comes from the method, so increasing the sample size does NOT fix it. Voluntary response bias: people choose to participate, and those with strong (often negative) opinions over-respond. Convenience sampling: individuals easiest to reach are chosen, and they may differ from the population. Undercoverage: part of the population has little or no chance of being selected because of how the sample is drawn (often an incomplete list). Nonresponse bias: individuals who are selected cannot be reached or refuse, and they differ from those who respond. Response bias: individuals respond inaccurately because of question wording, the interviewer, or a sensitive topic. On the exam, name the bias, explain how it arises in context, and state the likely direction of the error.',
       keyTerms: [
         ['bias', 'a systematic tendency to over- or underestimate the true value'],
         ['undercoverage', 'part of the population is left out of the selection process'],

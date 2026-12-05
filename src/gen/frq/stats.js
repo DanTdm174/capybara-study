@@ -1,4 +1,4 @@
-// THE LONG SOAK: AP Statistics free-response templates.
+// THE LONG SOAK: Statistics free-response templates.
 // Each template builds ONE multi-part question from a seeded rng (same seed, same
 // question). Parts carry a rubric (self-scored, shown only after you submit) and
 // optional numeric checks (auto-scored within a tolerance). All numbers are
