@@ -704,6 +704,22 @@ export const VOICE = {
     "Nicely done. Keep that pace.",
     "Warm water, clear head.",
   ],
+  // A rival's claim before you answer, and what they say once you have. {a} is the choice they are backing.
+  // Rivals "claim" and are always kind about it: confident, never cruel. They never claim the right answer.
+  rivalClaims: [
+    "I am quite sure it is “{a}”.",
+    "Everyone at the springs says “{a}”.",
+    "I read it once, years ago: “{a}”.",
+    "It is “{a}”. I have always said so.",
+    "Gentle reminder: it is “{a}”.",
+    "Trust me, I have thought about this. “{a}”.",
+  ],
+  rivalConcedes: [
+    "Hm. I had that backwards.",
+    "I was nearly sure. Well done.",
+    "Fair. I will go and read it again.",
+    "You are right. I was only very confident.",
+  ],
   studyTips: [
     "Spaced repetition: three short sessions across a week beat one long cram.",
     "Retrieval practice: close the notes and answer from memory before you peek.",

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { UnitTag } from './ui.jsx'
+import { UnitTag, BossSprite } from './ui.jsx'
+import { claimAfter } from '../lib/claims.js'
 import { WORLD } from '../data/theme.js'
 
 const LETTERS = ['A', 'B', 'C', 'D']
@@ -8,7 +9,7 @@ const LETTERS = ['A', 'B', 'C', 'D']
  * Shows one question. Calls onAnswer(correct, choiceId, ms) once.
  * After answering, shows the explanation and a NEXT button (onNext).
  */
-export function QuestionCard({ q, onAnswer, onNext, nextLabel = 'NEXT ▸', golden = false, onStudy, timerSeconds }) {
+export function QuestionCard({ q, onAnswer, onNext, nextLabel = 'NEXT ▸', golden = false, onStudy, timerSeconds, claim = null }) {
   const [picked, setPicked] = useState(null)
   const [start] = useState(() => performance.now())
   const [elapsed, setElapsed] = useState(0)
@@ -49,6 +50,7 @@ export function QuestionCard({ q, onAnswer, onNext, nextLabel = 'NEXT ▸', gold
         {left != null && !picked && <span className={`pixel text-[9px] ${left > 0 ? 'text-moss' : 'text-white/40'}`}>⏱ {left > 0 ? `${Math.ceil(left)}s BONUS` : 'NO BONUS'}</span>}
       </div>
       <p className="prose-study whitespace-pre-line text-base sm:text-[17px]">{q.prompt}</p>
+      {claim && <RivalClaim claim={claim} q={q} picked={picked} />}
       <div className="mt-4 grid gap-3">
         {q.choices.map((c, i) => {
           const isKey = c.id === q.correctId
@@ -72,6 +74,21 @@ export function QuestionCard({ q, onAnswer, onNext, nextLabel = 'NEXT ▸', gold
           </div>
         </div>
       )}
+    </div>
+  )
+}
+
+/** The rival leans in with a claim before you answer; afterwards they own up, and the correction is shown with the claim. */
+function RivalClaim({ claim, q, picked }) {
+  const after = picked ? claimAfter(claim, q) : null
+  return (
+    <div className="mt-3 flex items-center gap-3 bg-ink px-3 py-2" style={{ boxShadow: '0 0 0 2px rgba(243,234,215,.3)' }} aria-live="polite">
+      <BossSprite unitId={q.unitId} scale={3} />
+      <div className="min-w-0">
+        <div className="pixel text-[9px] text-white/50">{claim.rival.toUpperCase()}</div>
+        <p className="prose-study">{picked ? after.concede : claim.line}</p>
+        {after && <p className="term text-lg leading-tight text-gold">{after.notSo}</p>}
+      </div>
     </div>
   )
 }

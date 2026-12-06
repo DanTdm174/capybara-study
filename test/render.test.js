@@ -267,3 +267,25 @@ test('the Study Springs closes for the day, and the places that stay open say so
   assert.match(await page('/src/screens/Lobby.jsx', s), /VALLEY CLOSES/)
   for (const screen of ['Guide', 'Journal', 'Lodge']) assert.ok((await page(`/src/screens/${screen}.jsx`, s)).length > 200, `${screen} stays open`)
 })
+
+test('the rival speaks on every unit before you answer, and the card stays plain text', async () => {
+  const C = await mod('/src/data/courses.js')
+  const G = await mod('/src/gen/index.js')
+  const L = await mod('/src/lib/claims.js')
+  const Card = (await mod('/src/components/QuestionCard.jsx')).QuestionCard
+  for (const u of C.UNITS) {
+    const q = G.nextQuestion(u.id, { seed: 11 })
+    if (!q) continue
+    const claim = L.rivalClaim(q, { choice: 0.3, line: 0.6 })
+    assert.ok(claim, `${u.id} has no claim`)
+    const text = html(h(Card, { q, claim, onAnswer: noop, onNext: noop })).replaceAll('<!-- -->', '')
+    assert.ok(text.includes(claim.rival.toUpperCase()), `${u.id}: the rival is named`)
+    assert.ok(text.includes(claim.line.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')), `${u.id}: the claim is shown before answering`)
+    assert.doesNotMatch(text, /Not so:/, 'the correction waits for the answer')
+    assert.doesNotMatch(text.replace(/<[^>]+>/g, ' '), /undefined|NaN|\[object Object\]/)
+  }
+  const evil = { unitId: 'stats-1', id: 'e', key: 'e', prompt: 'p', explanation: 'e', correctId: 'c0', choices: [{ id: 'c0', text: 'right' }, { id: 'c1', text: '<img src=x onerror=1>' }, { id: 'c2', text: 'b' }, { id: 'c3', text: 'c' }] }
+  const claim = L.rivalClaim(evil, { choice: 0, line: 0 })
+  assert.equal(claim.text, '<img src=x onerror=1>')
+  assert.doesNotMatch(html(h(Card, { q: evil, claim, onAnswer: noop })), /<img src=x/, 'typed markup is escaped')
+})

@@ -10,6 +10,7 @@ import { Box, Title, HeroSprite, Floaters, CritterSprite, CourseToggles, UnitSel
 import { useFloaters } from '../components/ui-kit.js'
 import { QuestionCard } from '../components/QuestionCard.jsx'
 import * as sfx from '../lib/audio.js'
+import { rivalClaim } from '../lib/claims.js'
 import { artFor } from '../data/art.js'
 
 const GOLDEN_P = 0.04
@@ -19,6 +20,7 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
   const [q, setQ] = useState(null)
   const [draws, setDraws] = useState(0) // the same card can come up twice running: each draw gets a fresh card
   const [golden, setGolden] = useState(false)
+  const [claim, setClaim] = useState(null) // the rival's claim on this card
   const [floaters, pushFloat] = useFloaters()
   const [banner, setBanner] = useState(null)
   const [encounter, setEncounter] = useState(null) // { key, got } while a wild Wildcard is on the field
@@ -58,6 +60,7 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
     // a unit can be empty (a course still being written): fall back to any enabled unit that has questions
     for (let i = 0; !next && i < units.length; i++) next = nextQuestion(units[i].id, { seen })
     setQ(next)
+    setClaim(next ? rivalClaim(next, { choice: Math.random(), line: Math.random() }) : null) // rolled here, in the handler, never during render
     setDraws((n) => n + 1)
     setGolden(Math.random() < GOLDEN_P)
     setBanner(null)
@@ -161,7 +164,7 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
       <div className="relative z-10">
         <Floaters items={floaters} />
         {q ? (
-          <QuestionCard key={`${draws}:${q.key}`} q={q} golden={golden} onAnswer={onAnswer} onNext={() => draw()} onStudy={openStudy} nextLabel={encounter ? `▶ ${WILDCARD_BY_KEY[encounter.key].name.toUpperCase()} QUESTION` : closing ? '🌙 CLOSE FOR TODAY' : undefined} />
+          <QuestionCard key={`${draws}:${q.key}`} q={q} claim={claim} golden={golden} onAnswer={onAnswer} onNext={() => draw()} onStudy={openStudy} nextLabel={encounter ? `▶ ${WILDCARD_BY_KEY[encounter.key].name.toUpperCase()} QUESTION` : closing ? '🌙 CLOSE FOR TODAY' : undefined} />
         ) : (
           <Box className="text-center">
             <button className="btn btn-lg btn-gold" disabled={!units.length} onClick={() => { sfx.unlockAudio(); draw() }}>▶ START</button>

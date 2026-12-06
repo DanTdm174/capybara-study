@@ -2,6 +2,9 @@
 // 1. the valley closes for the day, 2. paste-to-course, 3. a rival's confident claim.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { UNIT_THEME, VOICE } from '../src/data/theme.js'
+import { proceduralRival } from '../src/lib/rivals.js'
+import { rivalClaim, claimAfter, rivalName } from '../src/lib/claims.js'
 import {
   newSave, mergeSave, rollDaily, campAnswer, dueForEnabled, valleyShouldClose, isValleyClosed, closeValley, todaySummary,
   CLOSING_ANSWERS, LEARNED_CAP,
@@ -82,4 +85,69 @@ test('old, odd and imported saves load with a real closed flag and a short list 
   assert.equal(real.daily.learned.length, LEARNED_CAP)
   assert.deepEqual(real.daily.drilled, ['k'], 'other daily fields survive')
   assert.equal(mergeSave(JSON.parse(JSON.stringify(study(fresh(), CLOSING_ANSWERS)))).daily.closed, true, 'a closed day survives a save and load')
+})
+
+// ---------------------------------------------------------------------------
+// 3. THE RIVAL'S CONFIDENT CLAIM
+// ---------------------------------------------------------------------------
+const quiz = (unitId = 'stats-1') => ({
+  unitId, correctId: 'c2', explanation: 'Because.',
+  choices: [{ id: 'c0', text: 'Mean' }, { id: 'c1', text: 'Mode' }, { id: 'c2', text: 'Median' }, { id: 'c3', text: 'Range' }],
+})
+const grid = Array.from({ length: 11 }, (_, i) => i / 10).flatMap((choice) => Array.from({ length: 11 }, (_, j) => ({ choice, line: j / 10 })))
+
+test('the rival backs one of the wrong choices, never the right one, and quotes it', () => {
+  const q = quiz()
+  const backed = new Set()
+  for (const rolls of grid) {
+    const c = rivalClaim(q, rolls)
+    assert.notEqual(c.choiceId, 'c2', 'the right answer is never claimed')
+    assert.equal(q.choices.find((x) => x.id === c.choiceId).text, c.text)
+    assert.ok(c.line.includes(`“${c.text}”`), c.line)
+    assert.doesNotMatch(c.line, /undefined|NaN|\{a\}|\[object/)
+    assert.equal(c.rival, 'Honk Loudwater')
+    backed.add(c.choiceId)
+  }
+  assert.deepEqual([...backed].sort(), ['c0', 'c1', 'c3'], 'any wrong choice can be the one')
+  assert.deepEqual(rivalClaim(q, { choice: 0.4, line: 0.7 }), rivalClaim(q, { choice: 0.4, line: 0.7 }), 'same rolls, same claim')
+  assert.ok(rivalClaim(q, { choice: 1, line: 1 }), 'a roll of exactly 1 stays in range')
+})
+
+test('every line is in the theme voice and uses its choice exactly once', () => {
+  assert.ok(VOICE.rivalClaims.length >= 4 && VOICE.rivalConcedes.length >= 3)
+  for (const line of VOICE.rivalClaims) {
+    assert.equal(line.split('{a}').length, 2, line)
+    assert.doesNotMatch(line, /[A-Z]{4,}|!/, 'no shouting')
+  }
+  for (const line of VOICE.rivalConcedes) { assert.doesNotMatch(line, /[A-Z]{4,}|!/, 'no shouting'); assert.doesNotMatch(line, /fail/i) }
+})
+
+test('whatever the answer text holds, it stays text in the line', () => {
+  const q = { ...quiz(), choices: [{ id: 'c0', text: '$& and $1 <b>x</b>' }, { id: 'c1', text: 'ok' }, { id: 'c2', text: 'right' }, { id: 'c3', text: 'fine' }] }
+  const c = rivalClaim(q, { choice: 0, line: 0 })
+  assert.equal(c.text, '$& and $1 <b>x</b>')
+  assert.ok(c.line.includes('“$& and $1 <b>x</b>”'))
+})
+
+test('after the answer the correction comes with the claim, so a wrong statement is never left alone', () => {
+  const q = quiz()
+  const c = rivalClaim(q, { choice: 0, line: 0 })
+  const after = claimAfter(c, q)
+  assert.match(after.notSo, /^Not so: “Mean” is not the answer here\. It is “Median”\.$/)
+  assert.ok(VOICE.rivalConcedes.includes(after.concede))
+})
+
+test('every kind of rival can make a claim: written, procedural, and none at all', () => {
+  assert.equal(rivalName('stats-2'), 'Dabble')
+  assert.equal(rivalName('bio-3') !== '', true)
+  UNIT_THEME['zz-1'] = proceduralRival({ id: 'zz-1', color: '#ffffff' }, 'The Study Rocks') // what a course made in the Workshop gets
+  try {
+    const c = rivalClaim(quiz('zz-1'), { choice: 0.5, line: 0.5 })
+    assert.match(c.rival, /^[A-Z][a-z]+$/)
+    assert.doesNotMatch(c.line, /undefined/)
+  } finally { delete UNIT_THEME['zz-1'] }
+  assert.equal(rivalClaim(quiz('nowhere-1'), { choice: 0, line: 0 }), null, 'no rival, no claim')
+  assert.equal(rivalClaim({ ...quiz(), choices: [{ id: 'c2', text: 'x' }] }, { choice: 0, line: 0 }), null, 'nothing wrong to back')
+  assert.equal(rivalClaim({ ...quiz(), choices: [{ id: 'c0', text: ' ' }, { id: 'c2', text: 'x' }] }, { choice: 0, line: 0 }), null, 'a blank choice is not backed')
+  assert.equal(rivalClaim(undefined, { choice: 0, line: 0 }), null)
 })
