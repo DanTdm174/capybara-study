@@ -245,3 +245,23 @@ test('the app installs stored courses before it loads the save', async (t) => {
   assert.deepEqual(loaded.settings.courses, [made.id])
   assert.equal(loaded.mistakes.length, 1)
 })
+
+test('the Study Springs closes for the day, and the places that stay open say so', async () => {
+  const E = await mod('/src/lib/engine.js')
+  const at = Date.now()
+  let s = E.rollDaily(E.newSave(), at)
+  const ctx = (save) => ({ save, setSave: noop, go: noop, seen: new Set(), openStudy: noop, setLocked: noop })
+  const page = async (path, save) => html(h((await mod(path)).default, ctx(save)))
+  assert.match(await page('/src/screens/Camp.jsx', s), /START/, 'a fresh day is open')
+  assert.doesNotMatch(await page('/src/screens/Lobby.jsx', s), /VALLEY CLOSES/)
+  for (let i = 0; i < E.CLOSING_ANSWERS; i++) s = E.campAnswer(s, { unitId: 'stats-1', concept: `k${i}`, id: `k${i}` }, true, at).save
+  assert.equal(E.isValleyClosed(s, at), true)
+  const camp = (await page('/src/screens/Camp.jsx', s)).replaceAll('<!-- -->', '') // the renderer splits text at each value
+  assert.match(camp, /THE VALLEY CLOSES FOR TODAY/)
+  assert.match(camp, /10 questions today, 10 right/)
+  assert.match(camp, /asleep in the warm water/)
+  assert.match(camp, /FIELD GUIDE[^]*JOURNAL[^]*LODGE/)
+  assert.doesNotMatch(camp, /START|Exam-weighted/, 'no way to start practice')
+  assert.match(await page('/src/screens/Lobby.jsx', s), /VALLEY CLOSES/)
+  for (const screen of ['Guide', 'Journal', 'Lodge']) assert.ok((await page(`/src/screens/${screen}.jsx`, s)).length > 200, `${screen} stays open`)
+})

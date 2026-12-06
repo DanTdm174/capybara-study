@@ -51,7 +51,7 @@ export function newSave() {
     concepts: {}, // `${unitId}/${conceptId}` -> { box: 1..5, due: ms, correct, attempts }
     bosses: {}, // unitId -> { level, wins, losses, bestTurns }
     combo: { streak: 0, best: 0 },
-    daily: { date: '', progress: {}, claimed: {} },
+    daily: { date: '', progress: {}, claimed: {}, closed: false, learned: [] }, // closed: the valley is shut for this local day; learned: concept keys answered right today
     collectionLog: [], // last 30 pulls
     settings: { muted: false, courses: [], weakness: false }, // courses: enabled course ids; empty means all
     totals: { answered: 0, correct: 0, bossesBeaten: 0, pulls: 0 },
@@ -64,6 +64,7 @@ export function newSave() {
 }
 
 export const MISTAKE_CAP = 80
+export const LEARNED_CAP = 100
 export const HISTORY_DAYS = 180
 
 export function newWildcards() {
@@ -98,7 +99,7 @@ export function mergeSave(s) {
     gear: Object.fromEntries(Object.entries(s.gear || {}).filter(([id]) => GEAR_BY_ID[id])),
     pity: { ...d.pity, ...(s.pity || {}) },
     combo: { ...d.combo, ...(s.combo || {}) },
-    daily: { ...d.daily, ...(s.daily || {}) },
+    daily: mergeDaily(s.daily),
     settings: mergeSettings(s.settings),
     totals: { ...d.totals, ...(s.totals || {}) },
     wildcards: mergeWildcards(s.wildcards),
@@ -119,6 +120,13 @@ function mergeSettings(old) {
   if (!courses) courses = typeof o.subject === 'string' && COURSE_BY_ID[o.subject] ? [o.subject] : []
   courses = [...new Set(courses)].filter((id) => COURSE_BY_ID[id])
   return { muted: !!o.muted, weakness: !!o.weakness, courses }
+}
+
+/** Today's record from any older save: the closed flag is a real boolean and the learned list is short strings. */
+function mergeDaily(old) {
+  const o = old && typeof old === 'object' && !Array.isArray(old) ? old : {}
+  const learned = Array.isArray(o.learned) ? [...new Set(o.learned.filter((k) => typeof k === 'string' && k.length <= 120))].slice(0, LEARNED_CAP) : []
+  return { ...newSave().daily, ...o, closed: o.closed === true, learned }
 }
 
 const num = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0)
@@ -257,7 +265,7 @@ export const questsForSave = (save) => questsFor(save.daily.date, enabledCourseI
 function rollDaily(save, now) {
   const key = todayKey(now)
   if (save.daily.date === key) return save
-  return { ...save, daily: { date: key, progress: {}, claimed: {}, drilled: [] } }
+  return { ...save, daily: { date: key, progress: {}, claimed: {}, drilled: [], closed: false, learned: [] } }
 }
 
 function bumpDaily(save, stat, by = 1, mode = 'add') {
@@ -417,6 +425,37 @@ export function dueConcepts(save, now = Date.now()) {
     .map(([k]) => k)
 }
 
+/** Due concepts in the courses that are switched on. `live`, when given, is the set of concept keys that still have a question to ask. */
+export function dueForEnabled(save, now = Date.now(), live = null) {
+  const on = new Set(enabledCourseIds(save.settings))
+  return dueConcepts(save, now).filter((k) => on.has(UNIT_BY_ID[k.split('/')[0]]?.courseId) && (!live || live.has(k)))
+}
+
+// ----------------------------------------------------------------------------
+// THE VALLEY CLOSES FOR TODAY: once a real session is done and no review is
+// waiting, the Study Springs shut until the next local day. The flag lives in
+// `daily`, so rollDaily clears it at midnight, and nothing else clears it:
+// a later miss does not reopen the day.
+// ----------------------------------------------------------------------------
+export const CLOSING_ANSWERS = 10
+
+/** Enough answered today and nothing due in the courses in play. A fresh save has nothing due, so the answer count matters. */
+export const valleyShouldClose = (save, now = Date.now(), live = null) => (save.daily.progress.answered || 0) >= CLOSING_ANSWERS && !dueForEnabled(save, now, live).length
+
+/** True for the rest of the local day the valley closed on. */
+export const isValleyClosed = (save, now = Date.now()) => save.daily.closed === true && save.daily.date === todayKey(now)
+
+export const closeValley = (save, now = Date.now()) => (isValleyClosed(save, now) ? save : { ...save, daily: { ...save.daily, closed: true } })
+
+/** What the closing screen sums up: answers today, right answers, and the concepts answered right. */
+export const todaySummary = (save) => ({ answered: save.daily.progress.answered || 0, correct: save.daily.progress.correct || 0, learned: save.daily.learned || [] })
+
+function noteLearned(save, key) {
+  const have = save.daily.learned || []
+  if (have.includes(key) || have.length >= LEARNED_CAP) return save
+  return { ...save, daily: { ...save.daily, learned: [...have, key] } }
+}
+
 /** Shared answer bookkeeping for camp + fight + drills. */
 function recordAnswer(save, q, correct, now, { weak = false, picked = null } = {}) {
   const us = save.unitStats[q.unitId] || { correct: 0, attempts: 0 }
@@ -437,6 +476,7 @@ function recordAnswer(save, q, correct, now, { weak = false, picked = null } = {
   s = bumpDaily(s, 'answered')
   if (correct) {
     s = bumpDaily(s, 'correct')
+    if (q.concept) s = noteLearned(s, `${q.unitId}/${q.concept}`)
     const courseId = UNIT_BY_ID[q.unitId]?.courseId
     if (courseId) s = bumpDaily(s, courseStat(courseId))
   }
@@ -456,6 +496,7 @@ export function campAnswer(save, q, correct, now, { golden = false, picked = nul
   s = grantHeroXp({ ...s, _levelUps: 0 }, s.activeHero, xp)
   const levelUps = s._levelUps
   delete s._levelUps
+  if (valleyShouldClose(s, now)) s = closeValley(s, now) // the card on screen can still be finished; the next draw finds the valley closed
   return { save: s, gain: { chips, xp, fever, streak, levelUps, golden } }
 }
 

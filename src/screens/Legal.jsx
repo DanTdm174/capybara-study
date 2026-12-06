@@ -42,6 +42,14 @@ export default function Legal({ go }) {
         <p className="prose-study mt-2">{NOTICE}</p>
       </Box>
       <Box>
+        <Title color="#f6c945">CREDITS</Title>
+        <p className="prose-study mt-2">Some of the pictures and ideas here come from Mini Capybara Study, used with permission.</p>
+        <ul className="term mt-2 text-xl leading-tight">
+          <li>Design: Hemachakrin Nalam</li>
+          <li>Screens (made with Magic Patterns): Xavier Du-Joubert</li>
+        </ul>
+      </Box>
+      <Box>
         <Title color="#b9b2a3">FONT LICENSES</Title>
         <p className="prose-study mt-2">These fonts are licensed under the SIL Open Font License, Version 1.1.</p>
         {FONTS.map((f) => <Font key={f.name} font={f} />)}
