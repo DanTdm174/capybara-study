@@ -399,6 +399,50 @@ export function quickPaste(store, id, conceptId, text) {
   return r.error ? { store, added: 0, errors, error: r.error } : { store: added ? r.store : store, added, errors }
 }
 
+/** Text to hand to a chat assistant, so notes come back in the shape the paste boxes read. Copied word for word. */
+export const FLASHCARD_PROMPT = "Turn my notes into flashcards. One per line: question | answer | wrong | wrong | wrong. Keep answers short and use only what's in my notes."
+
+/** Pasted cards go in as one concept each (each gets its own review box and friend), 25 to a unit. */
+export const PASTE_UNIT = 25
+export const PASTE_CARDS = LIMITS.units * PASTE_UNIT
+
+/**
+ * Make a whole course from pasted lines (see parsePaste). Every good line becomes
+ * its own concept holding one question. If any line is bad nothing is made unless
+ * `skipBad` is set, so the player can fix the lines first. Returns
+ * { store, id, added, errors } or, when nothing was made, { store, added: 0, errors, error?, needsFix? }.
+ */
+export function pasteCourse(store, name, text, { skipBad = false, random } = {}) {
+  if (store.courses.length >= LIMITS.courses) return fail(store, `The Workshop holds ${LIMITS.courses} courses. Delete one to make room.`)
+  const parsed = parsePaste(text)
+  const errors = [...parsed.errors]
+  const n = oneLine(name) ? required(name, LIMITS.name, 'course') : { value: 'Pasted cards' }
+  if (n.error) return { ...fail(store, n.error), added: 0, errors }
+  if (!parsed.questions.length) return { store, added: 0, errors, error: errors.length ? 'None of those lines could be used. Fix the ones listed.' : 'Paste at least one line: question | answer' }
+  if (errors.length && !skipBad) return { store, added: 0, errors, needsFix: true }
+  const id = randomId(new Set(store.courses.map((c) => c.id)), random)
+  const course = { id, name: n.value, nextUnit: 1, nextConcept: 1, nextQuestion: 1, units: [] }
+  let added = 0
+  for (const { line, question } of parsed.questions) {
+    if (added >= PASTE_CARDS) { errors.push({ line, message: `Not added: a pasted course holds ${PASTE_CARDS} cards.` }); continue }
+    let unit = course.units.at(-1)
+    if (!unit || unit.concepts.length >= PASTE_UNIT) {
+      unit = { num: course.nextUnit++, title: '', concepts: [] }
+      course.units.push(unit)
+    }
+    const title = cut(oneLine(question.kind === 'card' ? question.front : question.prompt), LIMITS.title) || 'Untitled card'
+    unit.concepts.push({ id: `c${course.nextConcept++}`, title, note: '', questions: [{ id: `q${course.nextQuestion++}`, ...question }] })
+    added++
+  }
+  let first = 1
+  for (const u of course.units) {
+    u.title = u.concepts.length === 1 ? `Card ${first}` : `Cards ${first} to ${first + u.concepts.length - 1}`
+    first += u.concepts.length
+  }
+  errors.sort((a, b) => a.line - b.line)
+  return { store: { ...store, courses: [...store.courses, course] }, id, added, errors }
+}
+
 // ----------------------------------------------------------------------------
 // EXPORT / IMPORT one course
 // ----------------------------------------------------------------------------

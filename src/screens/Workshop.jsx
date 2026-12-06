@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { WORLD, MODE_BY_ID } from '../data/theme.js'
 import {
   LIMITS, NOTICE, questionCount, flashcardStatus, createCourse, renameCourse, deleteCourse, addUnit, renameUnit, deleteUnit,
-  addConcept, updateConcept, deleteConcept, saveQuestion, deleteQuestion, quickPaste, exportCourse, exportFileName, importCourse,
+  addConcept, updateConcept, deleteConcept, saveQuestion, deleteQuestion, quickPaste, pasteCourse, FLASHCARD_PROMPT, PASTE_UNIT, exportCourse, exportFileName, importCourse,
 } from '../lib/workshop.js'
 import { Box, Title } from '../components/ui.jsx'
 import { exportJson } from '../lib/native.js'
@@ -93,6 +93,61 @@ function Row({ title, detail, onOpen }) {
   )
 }
 
+/** Copies the flashcard prompt. Where the clipboard is blocked, the text is shown to copy by hand. */
+function CopyPrompt() {
+  const [state, setState] = useState('idle') // idle | copied | manual
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(FLASHCARD_PROMPT); setState('copied') } catch { setState('manual') }
+  }
+  return (
+    <>
+      <button type="button" className="btn btn-sm btn-dark" onClick={copy}>{state === 'copied' ? '✓ PROMPT COPIED' : '📋 COPY FLASHCARD PROMPT'}</button>
+      {state === 'manual' && <textarea readOnly rows={3} value={FLASHCARD_PROMPT} onFocus={(e) => e.target.select()} aria-label="Flashcard prompt" className="term mt-2 block w-full min-w-0 bg-ink px-2 py-1 text-lg" style={EDGE} />}
+    </>
+  )
+}
+
+/** Lines listed with their numbers, as the player typed them. */
+function LineProblems({ errors }) {
+  if (!errors.length) return null
+  return (
+    <ul className="term mt-3 text-lg leading-tight text-rust">
+      {errors.slice(0, 20).map((x) => <li key={x.line}>Line {x.line}: {x.message}</li>)}
+      {errors.length > 20 && <li>And {errors.length - 20} more.</li>}
+    </ul>
+  )
+}
+
+/** Paste lines, get a course: one concept per line, so every card has its own review schedule. */
+function PasteCourse({ workshop, apply, open, disabled }) {
+  const [name, setName] = useState('')
+  const [text, setText] = useState('')
+  const [errors, setErrors] = useState([])
+  const make = (skipBad) => {
+    const r = pasteCourse(workshop, name, text, { skipBad })
+    setErrors(r.errors || [])
+    if (r.error || !r.id) { if (r.error) apply(r); return }
+    const left = r.errors.length ? ` Left out: ${r.errors.length} line${r.errors.length === 1 ? '' : 's'}.` : ''
+    if (apply(r, `Made a course from ${plural(r.added, 'line')}.${left}`)) { open({ courseId: r.id }, true); setText(''); setName('') }
+  }
+  return (
+    <Box>
+      <Title color="#4cc9c0">PASTE A COURSE</Title>
+      <p className="term mt-2 text-lg leading-tight text-white/60">One per line. “question | answer” makes a flashcard. “question | answer | wrong | wrong | wrong” makes multiple choice. Each line becomes its own concept, {PASTE_UNIT} to a unit, so each card is reviewed on its own schedule.</p>
+      <form className="mt-3 grid grid-cols-1 gap-3" onSubmit={(e) => { e.preventDefault(); make(false) }}>
+        <Field label="COURSE NAME (OPTIONAL)" value={name} onChange={setName} limit={LIMITS.name} placeholder="Pasted cards" />
+        <Field label="LINES" value={text} onChange={setText} rows={8} placeholder="question | answer" />
+        <div className="flex flex-wrap items-start gap-1">
+          <button type="submit" className="btn btn-sm" disabled={disabled || !text.trim()}>＋ MAKE A COURSE</button>
+          {errors.length > 0 && text.trim() && !disabled && <button type="button" className="btn btn-sm btn-gold" onClick={() => make(true)}>MAKE IT WITHOUT THE {errors.length} BAD LINE{errors.length === 1 ? '' : 'S'}</button>}
+          <CopyPrompt />
+        </div>
+      </form>
+      <LineProblems errors={errors} />
+    </Box>
+  )
+}
+
 function Cards({ course }) {
   const f = flashcardStatus(course)
   if (!f.needed) return null
@@ -136,6 +191,7 @@ function CourseList({ workshop, apply, open, setMessage, problem }) {
         </div>
         <p className="term mt-2 text-base text-white/50">Courses are kept apart from your progress save, so export each one you want to keep or move. Moving to another device? Import the course first, then the save.</p>
       </Box>
+      <PasteCourse workshop={workshop} apply={apply} open={open} disabled={full} />
       {workshop.courses.length === 0
         ? <Box><p className="term text-xl text-white/60">No courses of your own yet. The shelf is clear and waiting.</p></Box>
         : (
@@ -350,7 +406,10 @@ function PasteForm({ onPaste }) {
       <p className="term mt-2 text-lg leading-tight text-white/60">One per line. “question | answer” makes a flashcard. “question | answer | wrong | wrong | wrong” makes multiple choice.</p>
       <form className="mt-3 grid grid-cols-1 gap-3" onSubmit={submit}>
         <Field label="LINES" value={text} onChange={setText} rows={5} placeholder="question | answer" />
-        <button type="submit" className="btn btn-sm w-fit" disabled={!text.trim()}>ADD THESE LINES</button>
+        <div className="flex flex-wrap items-start gap-1">
+          <button type="submit" className="btn btn-sm w-fit" disabled={!text.trim()}>ADD THESE LINES</button>
+          <CopyPrompt />
+        </div>
       </form>
       {errors.length > 0 && (
         <ul className="term mt-3 text-lg leading-tight text-rust">

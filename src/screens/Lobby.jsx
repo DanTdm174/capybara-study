@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { WORLD, VOICE, PALACE } from '../data/theme.js'
-import { bannerFor, questsForSave, claimQuest, dueConcepts, isRestless, HERO_BY_ID, SAVE_KEY } from '../lib/engine.js'
+import { bannerFor, questsForSave, claimQuest, dueConcepts, isValleyClosed, valleyShouldClose, todaySummary, isRestless, HERO_BY_ID, SAVE_KEY } from '../lib/engine.js'
 import { enabledCourses, daysToExam } from '../data/courses.js'
 import { WILDCARDS, WILDCARD_BY_KEY, WILDCARD_STAGES } from '../data/wildcards.js'
 import { bankSize } from '../gen/index.js'
@@ -8,8 +8,6 @@ import { Box, Title, HeroSprite, CritterSprite, Scene } from '../components/ui.j
 import * as sfx from '../lib/audio.js'
 import { exportSave, importSaveText, isNative } from '../lib/native.js'
 import { useInstall } from '../lib/install.js'
-
-const CLOSING_ANSWERS = 10
 
 export default function Lobby({ save, setSave, go }) {
   const banner = bannerFor(save.daily.date)
@@ -45,7 +43,7 @@ export default function Lobby({ save, setSave, go }) {
         <p className="term mt-3 text-lg text-white/50">The question bank currently holds <span className="text-gold">{total.toLocaleString()}</span> distinct questions, generated on the fly. Memorizing it is not an option. Understanding it is.</p>
       </Box>
 
-      <ClosingCard save={save} due={due} />
+      <ClosingCard save={save} />
       <WildcardStrip save={save} go={go} />
       <InstallCard />
 
@@ -115,9 +113,9 @@ export default function Lobby({ save, setSave, go }) {
 }
 
 /** Once reviews are clear and a real session is done, the valley says goodnight. No "one more" hook. */
-function ClosingCard({ save, due }) {
-  const answered = save.daily.progress.answered || 0
-  if (due || answered < CLOSING_ANSWERS) return null
+function ClosingCard({ save }) {
+  const { answered } = todaySummary(save)
+  if (!isValleyClosed(save) && !valleyShouldClose(save)) return null
   return (
     <Box tone="nes-gold">
       <Title color="#f6c945">🌙 THE VALLEY CLOSES FOR TODAY</Title>

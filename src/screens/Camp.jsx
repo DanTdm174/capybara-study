@@ -4,12 +4,14 @@ import { UNIT_BY_ID } from '../data/units.js'
 import { enabledUnits, enabledCourseIds } from '../data/courses.js'
 import { WORLD, VOICE } from '../data/theme.js'
 import { nextQuestion, bankSize, ALL_CONCEPTS } from '../gen/index.js'
-import { campAnswer, pickUnit, dueConcepts, FEVER_AT, HERO_BY_ID, canEncounter, signWildcard, evolutions, ENCOUNTER_P, SIGN_STREAK, SIGN_BONUS, EVOLVE_BONUS } from '../lib/engine.js'
+import { campAnswer, pickUnit, dueConcepts, isValleyClosed, valleyShouldClose, closeValley, todaySummary, FEVER_AT, HERO_BY_ID, canEncounter, signWildcard, evolutions, ENCOUNTER_P, SIGN_STREAK, SIGN_BONUS, EVOLVE_BONUS } from '../lib/engine.js'
 import { WILDCARD_BY_KEY, WILDCARD_STAGES } from '../data/wildcards.js'
 import { Box, Title, HeroSprite, Floaters, CritterSprite, CourseToggles, UnitSelect } from '../components/ui.jsx'
 import { useFloaters } from '../components/ui-kit.js'
 import { QuestionCard } from '../components/QuestionCard.jsx'
 import * as sfx from '../lib/audio.js'
+import { rivalClaim } from '../lib/claims.js'
+import { artFor } from '../data/art.js'
 
 const GOLDEN_P = 0.04
 
@@ -18,9 +20,11 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
   const [q, setQ] = useState(null)
   const [draws, setDraws] = useState(0) // the same card can come up twice running: each draw gets a fresh card
   const [golden, setGolden] = useState(false)
+  const [claim, setClaim] = useState(null) // the rival's claim on this card
   const [floaters, pushFloat] = useFloaters()
   const [banner, setBanner] = useState(null)
   const [encounter, setEncounter] = useState(null) // { key, got } while a wild Wildcard is on the field
+  const [now, setNow] = useState(() => Date.now()) // refreshed on every answer, so the check for "anything due" stays current
   const [moment, setMoment] = useState(null) // { kind: 'signed' | 'evolved', key, stage } celebration card
 
   // no tab-hopping mid-encounter (it would silently drop the Wildcard)
@@ -33,7 +37,15 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
   const unitIds = new Set(units.map((u) => u.id))
   const fresh = ALL_CONCEPTS.filter((k) => !save.concepts[k] && unitIds.has(k.split('/')[0]))
 
+  // Reviews are clear after a real session: the valley shuts for the day. A card already on screen can be finished first.
+  const wouldClose = () => isValleyClosed(save, now) || valleyShouldClose(save, now, quizzable)
+  const closing = !encounter && wouldClose()
+  useEffect(() => {
+    if (!q && closing && !isValleyClosed(save, now)) setSave((s) => closeValley(s))
+  }, [q, closing, save, now, setSave])
+
   const draw = (m = mode, enc = encounter) => {
+    if (!enc && wouldClose()) { setQ(null); setBanner(null); setMoment(null); return }
     let unitId
     let concept
     if (enc) {
@@ -48,6 +60,7 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
     // a unit can be empty (a course still being written): fall back to any enabled unit that has questions
     for (let i = 0; !next && i < units.length; i++) next = nextQuestion(units[i].id, { seen })
     setQ(next)
+    setClaim(next ? rivalClaim(next, { choice: Math.random(), line: Math.random() }) : null) // rolled here, in the handler, never during render
     setDraws((n) => n + 1)
     setGolden(Math.random() < GOLDEN_P)
     setBanner(null)
@@ -55,8 +68,9 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
   }
 
   const onAnswer = (correct, picked) => {
-    const now = Date.now()
-    let { save: s, gain } = campAnswer(save, q, correct, now, { golden, picked })
+    const at = Date.now()
+    setNow(at)
+    let { save: s, gain } = campAnswer(save, q, correct, at, { golden, picked })
     // ---- Wildcards: evolve, sign, or scout ----
     const evo = evolutions(save, s)
     let enc = encounter
@@ -64,7 +78,7 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
       if (correct && `${q.unitId}/${q.concept}` === enc.key) {
         enc = { ...enc, got: enc.got + 1 }
         if (enc.got >= SIGN_STREAK) {
-          s = signWildcard(s, enc.key, now)
+          s = signWildcard(s, enc.key, at)
           setTimeout(() => { sfx.playVictory(); setMoment({ kind: 'signed', key: enc.key, stage: s.wildcards.signed[enc.key].stage }) }, 250)
           confetti({ particleCount: 120, spread: 100, colors: ['#b79cf2', '#f6c945', '#fff'], shapes: ['square'], zIndex: 9999 })
           enc = null
@@ -96,6 +110,8 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
 
   const streak = save.combo.streak
   const fever = streak >= FEVER_AT
+
+  if (!q && !encounter && isValleyClosed(save, now)) return <ClosedValley save={save} go={go} />
 
   return (
     <div className="grid gap-4">
@@ -148,7 +164,7 @@ export default function Camp({ save, setSave, seen, openStudy, setLocked, go }) 
       <div className="relative z-10">
         <Floaters items={floaters} />
         {q ? (
-          <QuestionCard key={`${draws}:${q.key}`} q={q} golden={golden} onAnswer={onAnswer} onNext={() => draw()} onStudy={openStudy} nextLabel={encounter ? `▶ ${WILDCARD_BY_KEY[encounter.key].name.toUpperCase()} QUESTION` : undefined} />
+          <QuestionCard key={`${draws}:${q.key}`} q={q} claim={claim} golden={golden} onAnswer={onAnswer} onNext={() => draw()} onStudy={openStudy} nextLabel={encounter ? `▶ ${WILDCARD_BY_KEY[encounter.key].name.toUpperCase()} QUESTION` : closing ? '🌙 CLOSE FOR TODAY' : undefined} />
         ) : (
           <Box className="text-center">
             <button className="btn btn-lg btn-gold" disabled={!units.length} onClick={() => { sfx.unlockAudio(); draw() }}>▶ START</button>
@@ -179,5 +195,45 @@ function Moment({ moment, onBinder }) {
       </p>
       <button className="btn btn-sm btn-blue mt-2" onClick={onBinder}>🐾 OPEN THE GUEST BOOK</button>
     </Box>
+  )
+}
+
+/** The Study Springs after the valley has closed: a calm summary, and the places that stay open. */
+function ClosedValley({ save, go }) {
+  const { answered, correct, learned } = todaySummary(save)
+  const [titles, setTitles] = useState([])
+  // chapter text loads on demand, so the first screen stays small
+  useEffect(() => {
+    let live = true
+    import('../data/chapters.glob.js').then((m) => { if (live) setTitles(learned.map((k) => m.conceptTitle(...k.split('/'))).filter((t) => typeof t === 'string' && t)) }).catch(() => {})
+    return () => { live = false }
+  }, [learned])
+  const art = artFor('capybara-sleeping')
+  const shown = titles.slice(0, 6)
+  return (
+    <div className="grid gap-4">
+      <Box tone="nes-gold" className="text-center">
+        <Title color="#f6c945">🌙 THE VALLEY CLOSES FOR TODAY</Title>
+        {art ? <img src={art} alt="A capybara asleep in the warm water" className="mx-auto mt-3 w-64 max-w-full" style={{ imageRendering: 'pixelated' }} /> : <div className="mt-3 text-5xl">😴</div>}
+        <p className="prose-study mt-3">{answered} question{answered === 1 ? '' : 's'} today, {correct} right. Nothing is waiting for review, so the capybaras are settling in. Sleep is when this gets saved.</p>
+        {learned.length > 0 && (
+          <div className="mt-3">
+            <p className="term text-xl text-gold">{learned.length} concept{learned.length === 1 ? '' : 's'} you got right today</p>
+            {shown.length > 0 && <p className="term text-lg leading-tight text-white/70">{shown.join(' · ')}{titles.length > shown.length ? ` · and ${titles.length - shown.length} more` : ''}</p>}
+          </div>
+        )}
+        <p className="term mt-3 text-lg text-white/60">Practice opens again tomorrow. Missing a day costs nothing; the water will still be warm.</p>
+      </Box>
+      <Box>
+        <Title className="text-[11px]">STILL OPEN</Title>
+        <p className="term mt-1 text-lg text-white/60">Reading and looking back never close.</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button className="btn btn-blue" onClick={() => go('guide')}>📖 THE FIELD GUIDE</button>
+          <button className="btn btn-dark" onClick={() => go('journal')}>📓 THE JOURNAL</button>
+          <button className="btn btn-dark" onClick={() => go('lodge')}>🛖 THE LODGE</button>
+          <button className="btn btn-dark" onClick={() => go('lobby')}>🏡 THE PORCH</button>
+        </div>
+      </Box>
+    </div>
   )
 }

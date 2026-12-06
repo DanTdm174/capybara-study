@@ -32,6 +32,10 @@ Postcards are shareable codes that rebuild the same questions for another player
 - **In a browser:** a production build can be installed as a web app and then works offline. Phones need the game on an HTTPS address.
 - **On a Mac:** `npm run mac` builds a native app that serves the game from inside the bundle. It is ad-hoc signed, so another Mac has to approve it in System Settings → Privacy & Security.
 
+## Credits
+
+Some pictures and ideas come from Mini Capybara Study, used with permission. Design: Hemachakrin Nalam. Screens (made with Magic Patterns): Xavier Du-Joubert.
+
 ## Saves
 
 Progress is kept in the browser's local storage. Each browser and the Mac app keep separate saves, so use **Export save** and **Import save** on The Porch to move progress between them.

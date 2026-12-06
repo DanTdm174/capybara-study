@@ -27,7 +27,10 @@ two first.
 ## Scenes: wide, about 1600 x 600 (cropped to fit, so keep the subject central)
 scene-porch    home screen
 scene-pond     gift pond
-scene-closing  "the valley closes for today" card
+scene-closing  "the valley closes for today" card (Porch)
+
+## Pictures
+capybara-sleeping  the sleeping capybara on the Study Springs' closing screen (about 400 x 210, transparent)
 
 ## Rules
 Only art you have the right to use. No real brands or existing characters.
