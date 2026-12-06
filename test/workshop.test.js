@@ -444,3 +444,87 @@ test('a new course is switched on for a player who picked their courses', () => 
   assert.deepEqual(W.reconcileSave(picked, t.store, [t.id]).settings.courses, ['bio', t.id])
   assert.deepEqual(W.reconcileSave(E.newSave(), t.store, [t.id]).settings.courses, [], 'empty already means all')
 })
+
+// ---------------------------------------------------------------------------
+// PASTE A COURSE: lines in, a playable course out
+// ---------------------------------------------------------------------------
+test('the flashcard prompt is copied word for word', () => {
+  assert.equal(W.FLASHCARD_PROMPT, "Turn my notes into flashcards. One per line: question | answer | wrong | wrong | wrong. Keep answers short and use only what's in my notes.")
+})
+
+test('pasting lines makes a course: lines with wrong answers are multiple choice, the rest are cards', () => {
+  const text = ['Largest frog? | Goliath', 'Best soak? | Warm | Cold | Dry | None', '', '  Frog young? | Tadpole  ', 'Frog group? | Army', 'Smallest frog? | Paedophryne'].join('\n')
+  const r = W.pasteCourse(W.emptyStore(), '  Pond   Life ', text)
+  assert.equal(r.added, 5)
+  assert.deepEqual(r.errors, [])
+  assert.match(r.id, /^u[a-z0-9]+$/)
+  const c = only(r.store)
+  assert.equal(c.name, 'Pond Life')
+  assert.equal(c.units.length, 1)
+  assert.equal(c.units[0].title, 'Cards 1 to 5')
+  assert.deepEqual(c.units[0].concepts.map((x) => x.id), ['c1', 'c2', 'c3', 'c4', 'c5'], 'one concept per line')
+  assert.deepEqual(c.units[0].concepts.map((x) => x.title), ['Largest frog?', 'Best soak?', 'Frog young?', 'Frog group?', 'Smallest frog?'])
+  assert.deepEqual(c.units[0].concepts.map((x) => x.questions[0].kind), ['card', 'mc', 'card', 'card', 'card'])
+  assert.deepEqual(c.units[0].concepts[1].questions[0], { id: 'q2', ...mc('Best soak?', 'Warm', ['Cold', 'Dry', 'None']) })
+  assert.deepEqual(c.units[0].concepts[2].questions[0], { id: 'q3', ...card('Frog young?', 'Tadpole') })
+  assert.equal(c.nextConcept, 6)
+  assert.equal(c.nextQuestion, 6)
+  assert.equal(W.questionCount(c), 5)
+  assert.equal(W.sanitizeStore(JSON.parse(JSON.stringify(r.store))).dropped, 0, 'it is a course the loader accepts as it is')
+})
+
+test('a pasted course plays, and each line has its own review concept', () => {
+  const r = W.pasteCourse(W.emptyStore(), '', ['A? | one', 'B? | two', 'C? | three', 'D? | four', 'E? | Warm | Cold | Dry | None'].join('\n'))
+  assert.equal(only(r.store).name, 'Pasted cards', 'a blank name gets a plain default')
+  W.installStore(r.store, bank)
+  const unitId = `${r.id}-1`
+  assert.equal(UNIT_BY_ID[unitId].courseId, r.id)
+  const q = bank.nextQuestion(unitId, { seed: 3 })
+  assert.equal(q.choices.length, 4)
+  assert.match(q.concept, /^c[1-5]$/)
+  assert.equal(bank.ALL_CONCEPTS.filter((k) => k.startsWith(`${unitId}/`)).length, 5)
+  assert.ok(UNIT_THEME[unitId].boss, 'a rival comes with it')
+})
+
+test('a bad line stops the paste until it is fixed, or is left out on request', () => {
+  const text = ['A? | one', 'no separator', 'B? | two | x', 'C? | three', ' | empty front', 'D? | same | same | y | z'].join('\n')
+  const store = W.emptyStore()
+  const held = W.pasteCourse(store, 'X', text)
+  assert.equal(held.needsFix, true)
+  assert.equal(held.store, store, 'nothing is made')
+  assert.equal(held.id, undefined)
+  assert.deepEqual(held.errors.map((e) => e.line), [2, 3, 5, 6])
+  const made = W.pasteCourse(store, 'X', text, { skipBad: true })
+  assert.equal(made.added, 2)
+  assert.deepEqual(made.errors.map((e) => e.line), [2, 3, 5, 6])
+  assert.deepEqual(only(made.store).units[0].concepts.map((c) => c.title), ['A?', 'C?'])
+  const none = W.pasteCourse(store, 'X', 'no separator\nstill none')
+  assert.match(none.error, /None of those lines/)
+  assert.equal(none.store, store)
+  assert.match(W.pasteCourse(store, 'X', '  \n\n').error, /Paste at least one line/)
+  assert.match(W.pasteCourse(store, 'x'.repeat(61), 'a | b').error, /too long/)
+})
+
+test('pasted text stays text, and a big paste is cut at the limits', () => {
+  const evil = '<img src=x onerror=alert(1)> What? | <b>bold</b> & more'
+  const r = W.pasteCourse(W.emptyStore(), '<script>x</script>', evil)
+  const c = only(r.store)
+  assert.equal(c.name, '<script>x</script>')
+  assert.equal(c.units[0].concepts[0].questions[0].back, '<b>bold</b> & more', 'stored as typed; the screens print it as text')
+  const lines = Array.from({ length: W.PASTE_CARDS + 3 }, (_, i) => `Card ${i}? | Answer ${i}`).join('\n')
+  const big = W.pasteCourse(W.emptyStore(), 'Big', lines, { skipBad: true })
+  assert.equal(big.added, W.PASTE_CARDS)
+  assert.equal(only(big.store).units.length, W.PASTE_CARDS / W.PASTE_UNIT)
+  assert.equal(big.errors.length, 3)
+  assert.match(big.errors[0].message, /holds 1000 cards/)
+  let full = W.emptyStore()
+  for (let i = 0; i < 20; i++) full = ok(W.createCourse(full, `C${i}`)).store
+  assert.match(W.pasteCourse(full, 'More', 'a | b').error, /holds 20 courses/)
+})
+
+test('the Workshop screen never writes typed text as markup', async () => {
+  const { readFileSync } = await import('node:fs')
+  const source = readFileSync(join(here, '../src/screens/Workshop.jsx'), 'utf8')
+  assert.doesNotMatch(source, /innerHTML|dangerouslySetInnerHTML/)
+  assert.match(source, /FLASHCARD_PROMPT/)
+})

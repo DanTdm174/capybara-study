@@ -213,6 +213,8 @@ test('every screen renders with a course made in the Workshop', async (t) => {
   }
   assert.match(views[1], /Rock Shelf/)
   assert.match(views[3], /QUICK PASTE/)
+  assert.match(views[0], /PASTE A COURSE[^]*COPY FLASHCARD PROMPT/, 'the course list can make a course from pasted lines')
+  assert.match(views[3], /COPY FLASHCARD PROMPT/)
 
   // a half-built course: nothing playable yet, and no screen minds
   let half = W.createCourse(W.emptyStore(), 'Half Built')
